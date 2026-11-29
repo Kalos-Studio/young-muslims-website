@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { useLayoutEffect, useRef, useState } from "react";
 
@@ -19,6 +20,16 @@ const ASSET_WAIT_TIMEOUT_MS = 5_000;
 const REVEAL_SAFETY_MS = 500;
 
 type Stage = "flashing" | "revealing" | "done";
+
+/**
+ * Routes that load without the entry: a Feed article (`/blog/<slug>`),
+ * which The Feed opens in a new tab for a quick read, so a full entry on
+ * every one would be in the way. Decided from the path on the server too,
+ * so the overlay is never painted there (no flash).
+ */
+function skipsEntry(pathname: string | null) {
+  return /^\/blog\/[^/]+\/?$/.test(pathname ?? "");
+}
 
 async function preloadImage(src: string) {
   const image = new window.Image();
@@ -115,7 +126,8 @@ function showEntryPhoto(index: number) {
  * restoration is manual and the page is scrolled to the top unless the URL
  * has a hash, and the overlay carries `data-entry-animation`. All of it is
  * restored on finish. Under reduced motion the overlay is hidden and the
- * sequence finishes immediately.
+ * sequence finishes immediately. A route in `skipsEntry` (a Feed article)
+ * starts finished: no overlay, no scroll lock.
  */
 export function EntryAnimation({
   children,
@@ -124,10 +136,15 @@ export function EntryAnimation({
   children: ReactNode;
   screen: ReactNode;
 }) {
-  const [stage, setStage] = useState<Stage>("flashing");
+  // Read once, at the first load: later client navigations never replay
+  // the entry anyway.
+  const pathname = usePathname();
+  const [skipped] = useState(() => skipsEntry(pathname));
+  const [stage, setStage] = useState<Stage>(skipped ? "done" : "flashing");
   const finishRef = useRef(() => {});
 
   useLayoutEffect(() => {
+    if (skipped) return;
     const shouldResetScroll = window.location.hash === "";
     const previousScrollRestoration = window.history.scrollRestoration;
     const isLandingPage = Boolean(
@@ -226,7 +243,7 @@ export function EntryAnimation({
       document.documentElement.style.overflow = previousOverflow;
       window.history.scrollRestoration = previousScrollRestoration;
     };
-  }, []);
+  }, [skipped]);
 
   return (
     <>
