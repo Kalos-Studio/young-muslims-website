@@ -82,6 +82,44 @@
   background-color: var(--color-brand-obsidian);
 }
 
+/* The outline tone (the Feed hero's "Read article", Figma 456:3923): a
+   Warm Snow box on a photo. No underline at rest, so the fill starts wholly
+   clipped and rises to fill it on hover and focus (the shared rules above),
+   the text turning Obsidian. */
+.outline::before {
+  background-color: var(--color-brand-warm-snow);
+  clip-path: inset(100% 0 0 0);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .outline:hover {
+    color: var(--color-brand-obsidian);
+  }
+}
+
+.outline:focus-visible {
+  color: var(--color-brand-obsidian);
+}
+
+/* The outline-ink tone (a Feed article's "The Feed" back button, Figma
+   706:226): the outline box in Obsidian on Warm Snow. The Obsidian fill
+   starts wholly clipped and rises on hover and focus, the text and chevron
+   turning Warm Snow. */
+.outlineInk::before {
+  background-color: var(--color-brand-obsidian);
+  clip-path: inset(100% 0 0 0);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .outlineInk:hover {
+    color: var(--color-brand-warm-snow);
+  }
+}
+
+.outlineInk:focus-visible {
+  color: var(--color-brand-warm-snow);
+}
+
 /* StandardButtonStatic: only the resting underline (Royal, or Warm Snow on
    the dark tone), never the fill. */
 .static::before {

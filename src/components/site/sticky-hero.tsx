@@ -71,9 +71,18 @@ export function StickyHero({
    * hero's, the Stories hero's or the About hero's, each with its own band
    * height and peek; or `"none"`, when the content after the hero brings its
    * own wavy top (the Store page's closing CTA): it follows the hero
-   * directly, with nothing peeking at load.
+   * directly, with nothing peeking at load; or `"flat"`, no wave at all:
+   * the content after the hero (opaque from its top, as The Feed's listing
+   * is) meets it at a flat edge, flush, and still pins and dims the hero.
    */
-  wave?: "landing" | "neighbornets" | "stories" | "about" | "support" | "none";
+  wave?:
+    | "landing"
+    | "neighbornets"
+    | "stories"
+    | "about"
+    | "support"
+    | "none"
+    | "flat";
   /**
    * Keep the hero pinned while the footer scrolls up too, for a page whose
    * content after the hero is shorter than the viewport (the Store page):
@@ -154,7 +163,7 @@ export function StickyHero({
           wave === "stories" && styles.followingStories,
           wave === "about" && styles.followingAbout,
           wave === "support" && styles.followingSupport,
-          wave === "none" && styles.followingFlush,
+          (wave === "none" || wave === "flat") && styles.followingFlush,
           !fullHeight &&
             {
               landing: styles.riseLanding,
@@ -163,10 +172,11 @@ export function StickyHero({
               about: styles.riseAbout,
               support: styles.riseSupport,
               none: undefined,
+              flat: undefined,
             }[wave],
         )}
       >
-        {wave === "none" ? null : wave === "neighbornets" ? (
+        {wave === "none" || wave === "flat" ? null : wave === "neighbornets" ? (
           <NeighborNetsHeroWave />
         ) : wave === "stories" ? (
           <StoriesHeroWave />
@@ -181,7 +191,9 @@ export function StickyHero({
             is opaque. With no wave, the content's own top is clear above its
             wavy edge (ClosingCta's overHero), so the hero still shows there
             after that top has passed: the sentinel goes after the content,
-            so the hero is hidden only once it has all scrolled past. */}
+            so the hero is hidden only once it has all scrolled past. A flat
+            edge (`"flat"`): the content is opaque from its top, so the
+            sentinel goes first. */}
         {wave === "none" ? null : <StickyHeroCover />}
         {children}
         {wave === "none" ? <StickyHeroCover /> : null}

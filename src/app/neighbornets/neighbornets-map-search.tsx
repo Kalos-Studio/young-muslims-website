@@ -11,6 +11,7 @@ import {
   type KeyboardEvent,
 } from "react";
 
+import { DropdownOption, DropdownPanel } from "@/components/ui/dropdown-menu";
 import standardButton from "@/components/ui/standard-button.module.css";
 import { readRootToken } from "@/lib/shape-motion";
 import { cn } from "@/lib/utils";
@@ -230,39 +231,37 @@ export function NeighborNetsMapSearch() {
             <Image src={clearIcon} alt="" className="size-4.5" />
           </button>
         )}
-        <ul
+        <DropdownPanel
+          as="ul"
           id={listId}
           role="listbox"
           aria-label="Suggestions"
           hidden={!showList}
-          className="absolute inset-x-0 top-full z-20 mt-1 bg-brand-pure-white py-2 shadow-neighbornets-search"
+          className="inset-x-0"
         >
           {suggestions.map((suggestion, index) => (
-            <li
+            <DropdownOption
+              as="li"
               key={`${suggestion.kind}:${suggestion.label}:${index}`}
               id={optionId(index)}
               role="option"
               aria-selected={index === active}
+              highlighted={index === active}
               // Keep the field's focus (and the list) through the click.
               onMouseDown={(event) => event.preventDefault()}
               onClick={() => choose(suggestion)}
               onMouseMove={() => setActive(index)}
-              className={cn(
-                "flex cursor-pointer items-baseline justify-between gap-3 px-4 py-2.5",
-                index === active && "bg-neighbornets-search-active",
-              )}
+              className="flex items-baseline justify-between gap-3"
             >
-              <span className="min-w-0 truncate text-nav font-bold text-brand-obsidian">
-                {suggestion.label}
-              </span>
+              <span className="min-w-0 truncate">{suggestion.label}</span>
               {suggestion.detail && (
                 <span className="shrink-0 text-article-meta font-medium text-caption">
                   {suggestion.detail}
                 </span>
               )}
-            </li>
+            </DropdownOption>
           ))}
-        </ul>
+        </DropdownPanel>
       </div>
       {/* Figma 370:120: the standard button's underline, rising into a Royal
           fill on hover or focus, and its arrow on a Royal tile that merges

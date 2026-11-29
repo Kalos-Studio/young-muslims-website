@@ -407,6 +407,10 @@ A short hero (the default) is finished for being in view whole:
   before it: the content is clear above its wavy edge, so the hero still
   shows there after the content's top has passed, and hiding it then would
   flash the page's Warm Snow through.
+- `wave="flat"`: no hero wave, no peek and no rise: the content after the
+  hero is opaque from its top and meets it at a flat edge, flush (The
+  Feed's listing). The hero still pins and dims (StickyHeroTint), and the
+  cover sentinel goes first, as the content's top already covers it.
 - `fit`: for an overlay too tall to pin on every screen (the Support
   hero's, which holds the donation form). The hero is at least
   `--sticky-hero-height` tall (its overlay too, so short overlays centre as
@@ -489,10 +493,21 @@ CTAs and the end-of-page CTA sections, which keep their own styles. Pass
   Same mechanics, timing and reduced-motion behaviour as the default `light`
   tone. Used by the principles section's "Learn more" buttons, and by the
   stories snippet's "View the full story" on dark colours.
+- **Outline tone (`tone="outline"`, Figma 456:3923):** a Warm Snow box on
+  a photo (the Feed hero's "Read article"). Resting: Warm Snow text and a
+  1px Warm Snow border, `py-4`, and a → arrow (`arrow_forward`, 18px) on no
+  square. Hover and focus: a Warm Snow fill rises from the foot (no
+  underline to seed it) as the text turns Obsidian, the label rolls and the
+  arrow slides on to the right (`.ym-cta-arrow--horizontal`). Same timing
+  and reduced-motion behaviour.
 - **Static (`StandardButtonStatic`):** for something not yet available
   (the Store page's "Coming soon"): the label and its resting underline in
   the tone's colours, as text (`<p>`), no arrow; never focusable, clickable,
   filled or rolled. `srLabel` gives screen readers the whole statement.
+- **Outline ink (`tone="outline-ink"`, with `direction="back"`):** a Feed
+  article's "The Feed" (Figma 706:226): the outline tone's box in Obsidian
+  on Warm Snow, a chevron-left before the label; an Obsidian fill rises on
+  hover and focus as the text and chevron turn Warm Snow.
 - **Back link (`direction="back"`, with `tone="ink"`):** the story pages'
   "All Stories". A chevron-left (`chevron_left`) before the label, on no
   square; Obsidian text, chevron and 2px underline. Hover and focus: the
@@ -2321,12 +2336,13 @@ Plain SVG, no map library and no runtime fetch.
   that merges into the fill as the arrow rolls through: out to the right,
   its copy in from the left (`.ym-cta-arrow--horizontal`, the shared arrow
   roll on the horizontal axis). Under reduced motion it fills at once and the
-  arrow stays. The suggestions float 4px under the field on
-  `shadow-neighbornets-search`, with no outline. A combobox: a
+  arrow stays. The suggestions open 4px under the field in the site's
+  shared dropdown (`DropdownPanel` / `DropdownOption`, as The Feed's sort):
+  a 1px `border` panel on `popover`, the field's width. A combobox: a
   listbox of up to `--neighbornets-map-search-suggestions` suggestions
   (states, places, NeighborNets, ZIPs), each with what it would find ("16
   NeighborNets nearby"); arrow keys move through them
-  (`neighbornets-search-active`), Enter or a click takes one, Escape closes
+  (`bg-muted`, as under the pointer), Enter or a click takes one, Escape closes
   the list. All local, no geocoding service:
   - **Index** (`scripts/neighbornets-context.mjs`, beside the labels): every
     Census place and New England, New Jersey and Pennsylvania town (2023
@@ -2454,11 +2470,11 @@ Plain SVG, no map library and no runtime fetch.
 | `--neighbornets-map-label-city-size`            | `var(--text-article-title)` (18px)                             | Cities over 250,000 (Semibold), with its tracking (`--neighbornets-map-label-city-tracking`)                                                           |
 | `--neighbornets-map-label-place-size`           | `var(--text-article-meta)` (12px)                              | Every other label (Medium), with its tracking (`--neighbornets-map-label-place-tracking`)                                                              |
 | `--neighbornets-map-label-gap`                  | `0.25rem`                                                      | Clear space the declutter keeps around each label                                                                                                      |
-| `--color-neighbornets-search-active`            | `--color-neighbornets-map-hover` (Obsidian 10% into Warm Snow) | The search suggestion under the arrow keys or the pointer                                                                                              |
+| `--color-neighbornets-search-active`            | `--color-neighbornets-map-hover` (Obsidian 10% into Warm Snow) | Unused (kept): was the search suggestion under the arrow keys or pointer; the search now uses the shared dropdown                                      |
 | `--neighbornets-map-search-radius`              | `25`                                                           | Miles around a searched place within which NeighborNets are its results                                                                                |
 | `--neighbornets-map-search-nearest`             | `3`                                                            | How many nearest NeighborNets a place with none in reach offers                                                                                        |
 | `--neighbornets-map-search-suggestions`         | `6`                                                            | The most suggestions the search lists                                                                                                                  |
-| `--shadow-neighbornets-search`                  | Obsidian 8% at 2/4px, 14% at 12/24px                           | The search suggestions, floating over the map                                                                                                          |
+| `--shadow-neighbornets-search`                  | Obsidian 8% at 2/4px, 14% at 12/24px                           | Unused (kept): was the search suggestions' float; the search now uses the shared dropdown                                                              |
 | `--duration-neighbornets-map-zoom-hint`         | `1500ms`                                                       | How long "Use ⌘ + scroll to zoom" stays after the last plain scroll over the map                                                                       |
 | `--duration-neighbornets-map-zoom-hint-fade`    | `240ms`                                                        | The zoom hint's fade in and out (standard button ease)                                                                                                 |
 
@@ -2649,6 +2665,111 @@ and `closing-cta.module.css`. Shared by every page, each with its own photo.
 | `--closing-cta-low-height-mobile` / `-tablet`                                                     | 130% / 150%             | `imageFocus="low"`: the photo box's height against its layer on mobile / tablet                                                                        |
 | `--closing-cta-low-focus-desktop`                                                                 | calc(14.4375rem - 87vw) | `imageFocus="low"` on desktop: the photo's top against its box, keeping the subject fixed as the frame widens (1440 unchanged; heads in frame at 2560) |
 | `--duration-standard-button` / `--ease-standard-button` / `--duration-standard-button-swap-delay` | (Standard button)       | The buttons' fill, roll and launch timing                                                                                                              |
+
+## The Feed
+
+The `/blog` page, shown as "The Feed" (Figma 456:3918 hero and 461:4024
+listing; tablet 465:643 / 465:847; mobile 467:1202 / 467:1357). Posts come
+from Sanity (`getBlogContent`, unchanged) merged with the older posts in
+`src/lib/blog.ts`. Built in `src/app/blog/`: `featured-blog-carousel.tsx`
+(client: the hero's media), `blog-interactions.tsx` (client: the listing),
+`category-tag.tsx` and `blog-cover-image.tsx` (covers).
+
+- **Hero:** a `StickyHero` (`wave="flat"`), `--sticky-hero-height`
+  (85dvh): pinned while the listing rises over it at a flat edge (no wave),
+  dimming to `--sticky-hero-tint-max` as it is covered, hidden once covered
+  (StickyHeroCover). The header is transparent over it. One full-bleed
+  slide per featured post (Sanity's `featured`): the cover under a static
+  legibility gradient (`bg-linear-to-t`, Obsidian/64 at the foot, /40 at
+  25%, clear by 55%, so the hero's top stays clear and, as the listing
+  covers the hero from the foot, the gradient goes before the dimming
+  deepens), the category tag, the
+  title (Boldonse uppercase: `text-item-display-mobile` /
+  `text-item-display` / `text-tablet-display`), the summary (Figtree Medium:
+  `text-body` / `text-article-title` / `text-landing-copy`, clamped to
+  Figma's 7 / 4 / 5 lines, 569 wide from tablet) and "Read article"
+  (`StandardButton` `outline`, new tab). The block sits 160 above the foot;
+  gaps 16 / 20 / 16 between tag, title and summary and 32 / 36 / 40 to the
+  button.
+- **Covers** (`BlogCoverImage`): a Sanity cover is requested from Sanity at
+  each srcset width, cropped to the frame's own shape (a Next `loader`), so
+  the browser picks a crisp one for the size and DPR; a local image goes
+  through Next's optimizer with `sizes` that allow for `object-cover`
+  (a 3:2 photo fills a frame taller than its shape at 1.5 x its height).
+- **Carousel:** gated on more than one featured post (with one, the hero is
+  that slide alone; the carousel's state, timers and controls never
+  mount). Then 16px square indicators
+  (Warm Snow outline, the active one filled) 104 above the foot, and
+  chevrons (Material `chevron_left`, mirrored for forward): 64px at the
+  sides on desktop, 48px on tablet, 32px beside the indicators on phones.
+  It advances every 7s (`AUTOPLAY_MS`), sliding (`translate`, 300ms);
+  paused while the pointer is over it, focus is in it, the listing covers
+  it (`data-covered`) or the tab is hidden; not at all under reduced motion, where the controls
+  switch slides instantly. Slide changes are announced only when the
+  reader makes them. With one featured post it is a still hero: no
+  indicators, chevrons or autoplay.
+- **Category tag** (`CategoryTag`, Figma 463:53): `text-article-meta`
+  SemiBold white on Obsidian/24 with a 12px backdrop blur, `px-1.5 py-1`.
+  Figma has one style; a 6px square before the label tells the categories
+  apart: Article `landing-cyan`, Resource `sisters-buttercup`, Toolkit
+  `brothers-sky`.
+- **Listing:** Warm Snow, in normal flow under the hero. The heading
+  (`text-mobile-section` / `text-tablet-section` / `text-landing-section`
+  ExtraBold) and its line (`text-body` / `text-article-title` /
+  `text-landing-copy` Medium) in `TextReveal`; top padding 53 / 75 / 105.
+  The filter: tabs on desktop (`bg-muted` track, `p-1.5`, `gap-4`; the
+  active tab Bold on a Warm Snow tile that slides to the tab picked, by
+  transform alone, 300ms, at once under reduced motion), below desktop a menu in the shared dropdown, as the sort (full width on
+  phones, 158 on tablet; Escape or a click outside closes it). The search ("Search the Feed…", an Obsidian
+  underline, 236 wide on desktop; on tablet an icon that opens the field)
+  and the sort (Newest / Oldest / A–Z) in 1px Obsidian boxes, opening the
+  shared dropdown (`DropdownPanel` / `DropdownOption`,
+  `src/components/ui/dropdown-menu.tsx`: a `border` panel on `popover`,
+  `p-1`, 4px under its trigger; options `text-nav`, `p-3`, SemiBold, Bold
+  when chosen, `bg-muted` under the pointer, focus or the arrow keys). Figma's tab
+  track is `#F1EDED`, which has no token: it uses `muted`, the theme's
+  filter track.
+- **Cards** (Figma 463:13): the cover 378 tall with the tag at 20 / 20 and a
+  105% zoom on hover; the date and read time (`text-article-meta` Medium,
+  Jade; a CMS post's read time is counted from its body at 200 words a
+  minute); the title (`text-article-title` SemiBold); the summary
+  (`text-nav` Medium, `text-caption`); the author (a 24px `brothers-slate`
+  circle with Material `person`, `text-article-meta` SemiBold). Three
+  columns 68 apart on desktop, two 40 apart on tablet, one on phones; rows
+  64 apart (40 on phones). Links open in a new tab.
+- **Article page** (`/blog/[slug]`, Figma 705:48, tablet 706:266, mobile
+  706:585; `src/app/blog/[slug]/page.tsx`): the cover alone as a short
+  `StickyHero` (`wave="flat"`, pinned and dimming, header transparent over
+  it; Sanity covers requested per srcset width). Then on Warm Snow, in the
+  page's column (296 / 640) and 972 centred on desktop: "The Feed"
+  (`StandardButton tone="outline-ink" direction="back"`, to `/blog`), 56
+  above the category tag, title (Boldonse uppercase:
+  `text-item-display-mobile` / `text-item-display` / `text-tablet-display`)
+  and details (the author on a `brothers-slate` avatar, 20 / 24, the date,
+  the read time; Figtree Medium `text-footer-legal` on phones,
+  `text-article-meta` from tablet, 32 apart), 24 apart, over a 1px
+  `border` rule (Figma's #c3c3c3, as on the story pages); the body 72
+  below (`article-body.tsx`): the story pages' body rules (Medium,
+  `text-body` / `text-article-title` / `text-landing-copy`, blocks 20 / 22
+  / 24 apart), headings as bold paragraph headers, quotes bold a step larger
+  on a 4px Landing Cyan rule, lists, bold, italic, underlined links (Royal
+  on hover; external ones in a new tab); blank paragraphs from the editor
+  are dropped. "More from The Feed." (Figma 709:927; `text-mobile-section`
+  / `text-tablet-section` / `text-landing-section` ExtraBold, 70 from the
+  top): the newest other posts as Feed cards (`PostCard wholeCard`: the
+  whole card one link, a new tab), three columns on desktop, the newest two
+  on tablet (two columns) and phones, as in the frames. Then `ClosingCta`
+  (Get involved to `/neighbornets`, Support us to `/support`) with the
+  brothers on the beach (`design-assets/figma/blog/article/`, Figma
+  706:243's source photo). The page title is "<post> | The Feed".
+  Figma's desktop column is the full 1280; it is 972 here, as briefed, for
+  a readable measure. The header's category tag is darkened from Figma's
+  Obsidian/24 to Obsidian/64 (`CategoryTag onLight`) so its white text
+  reads on Warm Snow (about 5.5:1); over photos it keeps 24%.
+- **Article pages load without the entry animation** (`skipsEntry` in
+  `entry-animation.tsx`, decided from the path on the server, so the overlay
+  is never painted); every other page keeps it.
+- **Not yet:** the rest of the site still says "Blog" in places.
 
 ## Word on the street
 

@@ -37,6 +37,18 @@ const TONES = {
     arrow: "",
     module: styles.ink,
   },
+  outline: {
+    button:
+      "border border-brand-warm-snow pb-4 text-brand-warm-snow focus-visible:ring-brand-warm-snow focus-visible:ring-offset-brand-obsidian",
+    arrow: "",
+    module: styles.outline,
+  },
+  "outline-ink": {
+    button:
+      "border border-brand-obsidian pb-4 text-brand-obsidian focus-visible:ring-brand-obsidian focus-visible:ring-offset-brand-warm-snow",
+    arrow: "",
+    module: styles.outlineInk,
+  },
 } as const;
 
 type StandardButtonProps = Omit<
@@ -49,7 +61,10 @@ type StandardButtonProps = Omit<
   /**
    * `light` (the default) for light backgrounds; `dark` for dark ones, such
    * as photos under a dark overlay; `ink` for an Obsidian fill on light
-   * backgrounds (the story pages' back button).
+   * backgrounds (the story pages' back button); `outline` for a Warm Snow
+   * box over a photo (the Feed hero's "Read article"); `outline-ink` for the
+   * same box in Obsidian on a light background (a Feed article's "The
+   * Feed" back button, with `direction="back"`).
    */
   tone?: keyof typeof TONES;
   /**
@@ -82,6 +97,13 @@ type StandardButtonProps = Omit<
  * a chevron-left before the label, Obsidian with an Obsidian underline that
  * rises into an Obsidian fill as the text and chevron turn Warm Snow, the
  * label rolling and the chevron rolling out to the left.
+ *
+ * `tone="outline"` (the Feed hero, Figma 456:3923) is a Warm Snow box on a
+ * photo: Warm Snow text, a 1px Warm Snow border and a → arrow on no square;
+ * on hover the Warm Snow fill rises from the foot as the text turns
+ * Obsidian, the label rolls and the arrow slides on to the right.
+ * `tone="outline-ink"` (a Feed article, Figma 706:226) is that box in
+ * Obsidian on Warm Snow: an Obsidian fill rises as the text turns Warm Snow.
  *
  * On mobile it spans its container's width (label and arrow centred), for a
  * bigger tap target and a clean stacked layout; from `md` it sizes to its
@@ -128,9 +150,17 @@ export function StandardButton({
       ) : (
         <>
           {labelRoll}
-          <span className={colours.arrow}>
-            <AnimatedArrow size={16} className="ym-cta-arrow--diagonal" />
-          </span>
+          {tone === "outline" ? (
+            <AnimatedArrow
+              size={18}
+              icon="arrow_forward"
+              className="ym-cta-arrow--horizontal"
+            />
+          ) : (
+            <span className={colours.arrow}>
+              <AnimatedArrow size={16} className="ym-cta-arrow--diagonal" />
+            </span>
+          )}
         </>
       )}
     </Link>

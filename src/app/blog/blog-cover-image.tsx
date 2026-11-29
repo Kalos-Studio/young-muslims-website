@@ -1,6 +1,6 @@
 "use client";
 
-import Image, { type ImageProps } from "next/image";
+import Image, { type ImageLoader, type ImageProps } from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { SanityImageObject } from "@sanity/image-url";
 import { sanityImageUrl } from "@/lib/sanity-image";
@@ -33,13 +33,34 @@ export function BlogCoverImage({
     return () => observer.disconnect();
   }, [coverImage]);
 
-  const width = wide ? 1600 : 800;
-  const height = Math.max(1, Math.round(width / (ratio ?? (wide ? 8 / 3 : 1))));
+  // Each srcset candidate is requested from Sanity at its own width (and
+  // the frame's height for it), so the browser picks a crisp one for the
+  // rendered size and DPR. Before, one fixed crop (1600px wide, 800 for a
+  // card) went through Next's optimizer, which cannot add pixels: a full-
+  // bleed hero at DPR 2 (2880px) or a card at DPR 3 drew it upscaled.
+  const aspect = ratio ?? (wide ? 8 / 3 : 1);
+  const loader: ImageLoader | undefined = coverImage
+    ? ({ width, quality }) =>
+        `${sanityImageUrl(
+          coverImage,
+          width,
+          Math.max(1, Math.round(width / aspect)),
+        )}&auto=format&q=${quality ?? 75}`
+    : undefined;
   return (
     <Image
       {...props}
       ref={ref}
-      src={coverImage ? sanityImageUrl(coverImage, width, height) : src}
+      loader={loader}
+      src={
+        coverImage
+          ? sanityImageUrl(
+              coverImage,
+              1600,
+              Math.max(1, Math.round(1600 / aspect)),
+            )
+          : src
+      }
       alt={alt}
     />
   );
