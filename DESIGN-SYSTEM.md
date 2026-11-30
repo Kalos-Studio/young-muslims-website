@@ -2769,7 +2769,9 @@ from Sanity (`getBlogContent`, unchanged) merged with the older posts in
 - **Article pages load without the entry animation** (`skipsEntry` in
   `entry-animation.tsx`, decided from the path on the server, so the overlay
   is never painted); every other page keeps it.
-- **Not yet:** the rest of the site still says "Blog" in places.
+- **Naming:** every visible label says "The Feed" (the nav, drawer and footer
+  link, page titles, the Studio's "Feed post"); the `/blog` URLs, the route
+  folder and the Sanity type `blogPost` keep their names.
 
 ## Word on the street
 

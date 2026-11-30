@@ -66,13 +66,8 @@ const DESTINATIONS = {
   },
   blog: {
     href: "/blog",
-    label: "Blog",
+    label: "The Feed",
     currentRoute: "prefix",
-    labels: {
-      "header-primary": "The Feed",
-      "drawer-secondary": "The Feed",
-      "footer-secondary": "The Feed",
-    },
   },
   contact: {
     href: "/contact",

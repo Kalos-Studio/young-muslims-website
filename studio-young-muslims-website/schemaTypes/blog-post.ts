@@ -2,7 +2,7 @@ import {defineArrayMember, defineField, defineType} from 'sanity'
 
 export const blogPost = defineType({
   name: 'blogPost',
-  title: 'Blog post',
+  title: 'Feed post',
   type: 'document',
   fields: [
     defineField({name: 'title', type: 'string', validation: (rule) => rule.required()}),
@@ -10,7 +10,8 @@ export const blogPost = defineType({
       name: 'slug',
       type: 'slug',
       options: {source: 'title', maxLength: 96},
-      description: 'Click Generate to create the blog URL. Keep this unchanged after publishing.',
+      description:
+        'Click Generate to create the post’s URL on The Feed. Keep this unchanged after publishing.',
       validation: (rule) =>
         rule
           .required()
@@ -62,7 +63,7 @@ export const blogPost = defineType({
       name: 'featured',
       type: 'boolean',
       initialValue: false,
-      description: 'Include this post in the featured carousel on the blog page.',
+      description: 'Include this post in the featured carousel at the top of The Feed.',
     }),
     defineField({
       name: 'body',
