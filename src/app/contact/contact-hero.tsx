@@ -1,69 +1,85 @@
-import Image from "next/image";
-import contactPhoto from "../../../design-assets/photos/10-24 photo 3732c992-31fc-4c67-8d1c-abe434b1a996.jpg";
-import { ContactForm } from "./contact-form";
+import { getImageProps } from "next/image";
+import type { ReactNode } from "react";
 
-export function ContactHero() {
+import {
+  StickyHero,
+  stickyHeroMediaClassName,
+} from "@/components/site/sticky-hero";
+
+import heroDesktop from "../../../design-assets/figma/contact/hero-desktop.jpg";
+import heroMobile from "../../../design-assets/figma/contact/hero-mobile.jpg";
+import heroTablet from "../../../design-assets/figma/contact/hero-tablet.jpg";
+
+const ALT =
+  "A large group of Young Muslims sisters together at a gathering, under an arch of blue, gold and white balloons";
+
+/**
+ * The photo, art-directed: each frame's crop of the sisters' gathering
+ * (scripts/contact-assets.mjs), desktop from `xl`, tablet from `md`,
+ * mobile below. It covers the hero.
+ */
+function HeroPhoto() {
+  const common = { alt: ALT, sizes: "100vw", loading: "eager" as const };
+  const {
+    props: { srcSet: desktop },
+  } = getImageProps({ ...common, src: heroDesktop });
+  const {
+    props: { srcSet: tablet },
+  } = getImageProps({ ...common, src: heroTablet });
+  const {
+    props: { srcSet: mobile, ...img },
+  } = getImageProps({ ...common, src: heroMobile });
   return (
-    <section
-      aria-labelledby="contact-title"
-      data-header-hero
-      className="relative isolate overflow-hidden bg-primary text-primary-foreground"
-    >
-      <Image
-        src={contactPhoto}
-        alt="Sisters embracing beside a lake"
-        fill
-        preload
-        sizes="100vw"
-        className="-z-20 object-cover"
+    <picture>
+      <source media="(width >= 80rem)" srcSet={desktop} />
+      <source media="(width >= 48rem)" srcSet={tablet} />
+      <source srcSet={mobile} />
+      <img
+        {...img}
+        alt={ALT}
+        fetchPriority="high"
+        className={stickyHeroMediaClassName}
       />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-primary/60"
-      />
-      <div className="mx-auto flex max-w-screen-2xl flex-col items-center gap-20 px-8 pt-40 pb-40 md:px-20 lg:pt-60 lg:pb-60">
-        <div className="flex w-full flex-col items-center text-center">
+    </picture>
+  );
+}
+
+/**
+ * The Contact hero (Figma 479:135, tablet 711:1716, mobile 711:2123): the
+ * site's sticky shell (StickyHero, 85dvh, pinned and dimming as the page
+ * covers it) with the sisters' gathering under Figma's 32% Obsidian tint,
+ * "IT STARTS WITH A SALAAM" (Boldonse) and its subline centred over it.
+ * The page rises over it behind the Contact wave (ContactHeroWave), the
+ * wavier band drawn for this page. The header goes clear over it
+ * (StickyHero's `data-header-hero` marker).
+ */
+export function ContactHero({ children }: { children: ReactNode }) {
+  return (
+    <StickyHero
+      label="It starts with a salaam"
+      wave="contact"
+      media={
+        <>
+          <HeroPhoto />
+          <div aria-hidden className="absolute inset-0 bg-brand-obsidian/32" />
+        </>
+      }
+      overlay={
+        <div className="mx-auto flex w-full max-w-360 flex-col items-center gap-3 px-8 text-center text-brand-pure-white md:px-16 xl:gap-4 xl:px-20">
           <h1
             id="contact-title"
-            className="max-w-5xl font-display text-mobile-display uppercase lg:text-display"
+            className="max-w-173 font-display text-mobile-display text-balance uppercase xl:text-landing-display short:text-mobile-display"
           >
-            It starts
-            <br />
-            with a salaam.
+            It starts with a salaam
           </h1>
-          <p className="mt-6 max-w-2xl text-nav font-semibold lg:text-lead">
-            Looking for your people? Have an idea for your community? Let&apos;s
-            help you take the next step.
+          <p className="max-w-137.75 text-nav font-semibold text-balance md:text-body xl:max-w-173 xl:text-landing-hero-subtitle">
+            Looking for your people? Have an idea for your community? Let’s help
+            you take the next step.
           </p>
         </div>
-        <section
-          aria-labelledby="contact-form-heading"
-          className="flex min-h-160 w-full max-w-2xl flex-col rounded-card bg-background p-6 text-foreground md:p-8"
-        >
-          <h2
-            id="contact-form-heading"
-            className="text-card-title font-semibold"
-          >
-            Tell us what you need.
-          </h2>
-          <p className="mt-4 text-body text-muted-foreground">
-            A question, an idea, or your first hello. We&apos;re glad
-            you&apos;re here.
-          </p>
-          <ContactForm />
-        </section>
-      </div>
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 1440 170"
-        preserveAspectRatio="none"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-20 w-full text-muted lg:h-40"
-      >
-        <path
-          d="M0 32C345 119 1028 126 1440 78V170H0V32Z"
-          fill="currentColor"
-        />
-      </svg>
-    </section>
+      }
+    >
+      {children}
+    </StickyHero>
   );
 }

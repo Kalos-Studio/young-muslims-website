@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 
 import { TextReveal } from "@/components/site/text-reveal";
 import { DropdownOption, DropdownPanel } from "@/components/ui/dropdown-menu";
+import { fieldLine, fieldText } from "@/components/ui/field-line";
 import { MaterialIcon } from "@/components/ui/material-icon";
 import type { BlogPost } from "@/lib/blog";
 import { cn } from "@/lib/utils";
@@ -51,7 +52,8 @@ function SearchField({
   return (
     <label
       className={cn(
-        "flex min-w-0 items-center gap-3 border-b border-brand-obsidian p-4 text-brand-obsidian transition-colors focus-within:border-brand-royal motion-reduce:transition-none",
+        "flex min-w-0 items-center gap-3 p-4 text-brand-obsidian",
+        fieldLine,
         className,
       )}
     >
@@ -64,7 +66,10 @@ function SearchField({
         onChange={(event) => onQuery(event.target.value)}
         onBlur={onBlur}
         placeholder="Search the Feed…"
-        className="min-w-0 flex-1 bg-transparent text-nav font-bold text-brand-obsidian outline-none placeholder:text-brand-obsidian"
+        className={cn(
+          "min-w-0 flex-1 bg-transparent text-nav font-bold text-brand-obsidian outline-none",
+          fieldText,
+        )}
       />
     </label>
   );

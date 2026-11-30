@@ -275,7 +275,7 @@ rounded to whole pixels because the content after the hero, and every
 section edge in it, starts at this height less the wave's peek; a
 fractional edge lets a hairline of the hero show through. `fullHeight`
 keeps the full viewport (`h-dvh`): the landing's video hero and the Store's
-split use it. The About, Stories, NeighborNets and Support heroes (and any
+split use it. The About, Stories, NeighborNets, Support and Contact heroes (and any
 new hero, such as the coming blog hero) take the default.
 
 A short hero (the default) is finished for being in view whole:
@@ -407,6 +407,21 @@ A short hero (the default) is finished for being in view whole:
   before it: the content is clear above its wavy edge, so the hero still
   shows there after the content's top has passed, and hiding it then would
   flash the page's Warm Snow through.
+- `wave="contact"` swaps in `ContactHeroWave` (the Contact page): **drawn
+  for the site, not from Figma** (the Contact frame reuses the Support
+  hero's blobs). Two gentle swells across the width (crests near x 270 and
+  1000, troughs near 640 and 1330; crest to trough about 58 of the band's
+  160 units), an S-curve that reads apart from the other heroes' single
+  arch or slope without being busy (a first, three-swell version was too
+  wavy). Two edges, as the blobs give the others: the photo's curve and
+  the pale edge, the same curve 30 units on and 70 lower, so the pale band
+  is 63-70 thick (0.40 of the band or more, over the 0.24 drift) and dips
+  to 92.5% of the band. Same build and mechanics as every other band
+  (`HeroWaveBand`, rise-only drift, overhang), so no seam opens at the end
+  of the hand-off. `--contact-hero-wave-height` (160/1440 of the width,
+  4rem minimum, as the Stories band), `--contact-hero-peek`,
+  `--contact-hero-rise` (0.4877 + 0.04 = 0.53). For Zain to review and
+  tune: `CONTACT_PHOTO_EDGE` / `CONTACT_PALE_EDGE` in `hero-wave.tsx`.
 - `wave="flat"`: no hero wave, no peek and no rise: the content after the
   hero is opaque from its top and meets it at a flat edge, flush (The
   Feed's listing). The hero still pins and dims (StickyHeroTint), and the
@@ -517,6 +532,11 @@ CTAs and the end-of-page CTA sections, which keep their own styles. Pass
   timing and reduced-motion behaviour; its own width (`className="w-auto"`)
   at every size.
 - The hover is CSS only, so the component is a Server Component.
+- **`StandardSubmitButton`**: the same button as a form's submit
+  `<button>` (the Contact form's "Submit", Figma 710:1384), light tone,
+  with a → arrow on its Royal square rolling through horizontally
+  (`.ym-cta-arrow--horizontal`). While disabled (the form sending) it
+  rests filled, with the wait cursor.
 
 | Token                                   | Value                            | Use                                                                     |
 | --------------------------------------- | -------------------------------- | ----------------------------------------------------------------------- |
@@ -524,6 +544,34 @@ CTAs and the end-of-page CTA sections, which keep their own styles. Pass
 | `--duration-standard-button-swap-delay` | 40ms                             | How long after the fill starts the roll and launch begin                |
 | `--ease-standard-button`                | `cubic-bezier(0.22, 1, 0.36, 1)` | The one easing for the whole hover: quick start, soft settle, no bounce |
 | `--standard-button-underline`           | 0.125rem                         | The resting underline, which grows into the fill                        |
+
+## Fields
+
+Every text field on the site (the Contact form's name, email and message,
+The Feed's search, the NeighborNets search) sits on one shared line,
+`fieldLine` (`src/components/ui/field-line.ts`, `field-line.module.css`),
+put on the box that holds the input. Both lines are the standard button's
+underline weight (`--standard-button-underline`, 2px):
+
+- **At rest (empty, unfocused):** a grey line, Obsidian at 64%
+  (`before:bg-brand-obsidian/64`), and the placeholder (the field's label
+  text) in the same grey (`fieldText`, on the input): about 5.3:1 on Warm
+  Snow, so it reads comfortably while staying clearly lighter than the
+  focused Obsidian.
+- **On focus** (focus within the box): an Obsidian line grows over it from
+  the centre out to both edges on the standard button's timing
+  (`--duration-standard-button`, `--ease-standard-button`): a `scaleX`
+  transform from the centre on its own pseudo-element, composited; it
+  the placeholder turns Obsidian while focused.
+- **Filled (has a value, unfocused):** the Obsidian line stays (a
+  completed field), read from `:placeholder-shown`, so every field on the
+  line needs a placeholder (each has one: its visible label). Emptied and
+  unfocused, it shrinks back to the centre. Obsidian over the light grey is an obvious change (the
+  earlier Royal sweep over Obsidian was too subtle).
+- **Reduced motion:** the Obsidian line switches on and off at once.
+- **Errors** (the Contact form): "* This field is required" under the
+  field, `text-article-meta` SemiBold in `system-danger`.
+- The FRU donation form is a third-party iframe and keeps its own fields.
 
 ## Text reveal
 
@@ -2328,8 +2376,8 @@ Plain SVG, no map library and no runtime fetch.
 - **Search** (`NeighborNetsMapSearch`, `map-search.ts`; Figma 371:394 /
   401:2181 / 401:3214): under the heading, 60px down from `md` (32px on
   phones). "Search for city or ZIP": the 18px search icon, the query in
-  `text-nav` Bold, a clear button once there is text, all over a 1px
-  Obsidian underline (Royal while focused). The submit button (Figma 370:120, at every width; full width
+  `text-nav` Bold, a clear button once there is text, all on the shared
+  field line (`fieldLine`, see "Fields"). The submit button (Figma 370:120, at every width; full width
   on phones): a `<button>` ("Search", pointer cursor) with the standard
   button's 2px Royal underline, rising into a Royal fill on hover or focus
   (its CSS-module mechanic and timing), and the arrow on an 18px Royal tile
@@ -2666,6 +2714,86 @@ and `closing-cta.module.css`. Shared by every page, each with its own photo.
 | `--closing-cta-low-focus-desktop`                                                                 | calc(14.4375rem - 87vw) | `imageFocus="low"` on desktop: the photo's top against its box, keeping the subject fixed as the frame widens (1440 unchanged; heads in frame at 2560) |
 | `--duration-standard-button` / `--ease-standard-button` / `--duration-standard-button-swap-delay` | (Standard button)       | The buttons' fill, roll and launch timing                                                                                                              |
 
+## Contact page
+
+`/contact` (Figma 479:2, tablet 711:1517, mobile 711:1924;
+`src/app/contact/`):
+
+- **Hero** (`ContactHero`; 479:135): the sticky shell (85dvh, pinned,
+  dimming to `--sticky-hero-tint-max`) with the sisters' gathering,
+  art-directed per breakpoint (`scripts/contact-assets.mjs`, from the
+  Figma fill's image transforms), under Figma's 32% Obsidian tint;
+  "IT STARTS WITH A SALAAM" in Boldonse (`text-mobile-display`,
+  `text-landing-display` from `xl`; Figma's tablet 34px has no role, so
+  tablet stays at 32) and the subline (`text-nav` / `text-body` /
+  `text-landing-hero-subtitle` SemiBold). The page rises over it behind
+  the Contact wave (`wave="contact"`, see "Sticky hero"). The header goes
+  clear over it (`data-header-hero`).
+- **Get in touch** (`GetInTouchSection`; 479:56): the heading
+  (`text-mobile-section` / `text-tablet-section` / `text-landing-section`
+  ExtraBold) and line (`text-body` / `text-article-title` /
+  `text-landing-copy` Medium) in `TextReveal`, and Aqib's Resend form
+  (`ContactForm`, `actions.ts`; logic and tests unchanged), restyled: the
+  "Who would you like to contact?" toggle (Bold, `text-body` /
+  `text-article-title`; two boxes, 1px `brand-obsidian/50` borders, Figma's
+  #89898E; the chosen side fills with its signature colour, Brothers Royal
+  and Sisters Jade, with Warm Snow text; the radios
+  stay the form's `team` field), the fields on the shared field line
+  ("Fields"; 56 tall, 16 in, the label as Bold Obsidian placeholder text
+  with a visually hidden `<label>`; 16px on phones so iOS doesn't zoom,
+  Figma's 14px from tablet; the message one line, growing as it's typed)
+  and `StandardSubmitButton`. Aqib's form has one Name field where Figma
+  has First and Last: Name and Email share the two-column row from
+  tablet. **Inline errors:** on submit, each empty required field (the
+  side, name, email, message; blank after trimming, as `actions.ts`
+  checks) shows "* This field is required" under it (an email the browser
+  rejects, "* Please enter a valid email address"), the first takes focus,
+  and nothing is sent; the browser's bubbles are suppressed; an error
+  clears once its field is filled; the server's reply still shows under
+  the button. On desktop two columns (copy 624, form 546 at x 782); the
+  copy pins at the viewport's vertical centre as the form scrolls past
+  (`CenteredSticky`, `src/components/site/centered-sticky.tsx`: sticky
+  `top` = (viewport − copy height) / 2, the landing all-about copy's
+  treatment), released as the section ends. The frames stack tablet and
+  phones, with nothing pinned.
+- **Find your way in** (`FindYourWaySection`; 711:1440): the heading
+  (Jade) and line side by side on desktop; two cards (white, and
+  Obsidian with Warm Snow text; titles `text-lead` / `text-card-title` /
+  `text-mobile-display` Bold, copy `text-body` / `text-article-title`;
+  `p-8`, `p-12` from tablet; 56 apart) with `StandardButton`s ("Find a
+  chapter" to `/neighbornets`; "expansion@ymsite.com", `tone="dark"`, a
+  mailto); a `border` rule; "Still getting to know us?" with "Explore the
+  FAQs" (`/about#faq`). Behind, the About FAQ's pale shape at 1.875x
+  (Landing Pale for Figma's #F9F3ED) drifts with the scroll (ScrollDrift,
+  `--about-faq-shape-drift`, paint-contained). As in Figma it bleeds past
+  the section: up behind "Get in touch" and on under the closing CTA
+  (which covers it). Neither section has a background or clip of its own;
+  the page's wrapper is the Warm Snow behind them, `isolate` (the shape,
+  `-z-10`, stacks under every section's content) and `overflow-clip` (it
+  never widens the page or runs past the CTA). The CTA is `overHero`
+  (clear above its wavy top), so the shape runs on behind the wave rather
+  than stopping at the CTA's top edge; its photo and foot cover the rest. **Card morph:** under a
+  fine pointer, a card's surface (its own layer behind the content) eases
+  from `--contact-card-square` to its own blob, so the two read as
+  different shapes: the chapter card `--contact-card-blob-chapter` (`20%
+30% 24% 16% / 52% 44% 56% 48%`, swelling at the bottom right), the
+  expansion card `--contact-card-blob-expansion` (`20% 36% 30% 14% / 44%
+58% 42% 56%`, sweeping at the top right): each side's vertical radii make
+  100%, so the left and right ends curve all the way round rather than
+  ending in a flat cut; below tablet, where the cards are narrow and the
+  button full width, `14% 18% 16% 12% / 50% 44% 56% 50%` and `12% 22% 18%
+10% / 44% 58% 42% 56%`; gentle enough that every line of the card's text and
+  its button stay on the blob at every width) as a `border-radius`
+  transition over `--duration-contact-card-morph` (700ms) on
+  `--ease-blob-reveal` (a soft start). Border radius, not clip-path: a
+  clip-path transition on the button's front-loaded ease put half the
+  morph in its first ~100ms, which often fell before the first painted
+  frame, so it read as a jump. Shape only, no colour, size or lift; none
+  under reduced motion.
+- **Closing CTA**: `ClosingCta` with the brothers' circle in the masjid
+  (art-directed crops from the same script), "Get involved" to
+  `/neighbornets`, "Support us" to `/support`. Then the shared footer.
+
 ## The Feed
 
 The `/blog` page, shown as "The Feed" (Figma 456:3918 hero and 461:4024
@@ -2720,8 +2848,8 @@ from Sanity (`getBlogContent`, unchanged) merged with the older posts in
   The filter: tabs on desktop (`bg-muted` track, `p-1.5`, `gap-4`; the
   active tab Bold on a Warm Snow tile that slides to the tab picked, by
   transform alone, 300ms, at once under reduced motion), below desktop a menu in the shared dropdown, as the sort (full width on
-  phones, 158 on tablet; Escape or a click outside closes it). The search ("Search the Feed…", an Obsidian
-  underline, 236 wide on desktop; on tablet an icon that opens the field)
+  phones, 158 on tablet; Escape or a click outside closes it). The search ("Search the Feed…", on the
+  shared field line, `fieldLine`, see "Fields"; 236 wide on desktop; on tablet an icon that opens the field)
   and the sort (Newest / Oldest / A–Z) in 1px Obsidian boxes, opening the
   shared dropdown (`DropdownPanel` / `DropdownOption`,
   `src/components/ui/dropdown-menu.tsx`: a `border` panel on `popover`,
@@ -2769,7 +2897,9 @@ from Sanity (`getBlogContent`, unchanged) merged with the older posts in
 - **Article pages load without the entry animation** (`skipsEntry` in
   `entry-animation.tsx`, decided from the path on the server, so the overlay
   is never painted); every other page keeps it.
-- **Not yet:** the rest of the site still says "Blog" in places.
+- **Naming:** every visible label says "The Feed" (the nav, drawer and footer
+  link, page titles, the Studio's "Feed post"); the `/blog` URLs, the route
+  folder and the Sanity type `blogPost` keep their names.
 
 ## Word on the street
 

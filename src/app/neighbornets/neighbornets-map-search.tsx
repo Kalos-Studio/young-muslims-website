@@ -12,6 +12,7 @@ import {
 } from "react";
 
 import { DropdownOption, DropdownPanel } from "@/components/ui/dropdown-menu";
+import { fieldLine, fieldText } from "@/components/ui/field-line";
 import standardButton from "@/components/ui/standard-button.module.css";
 import { readRootToken } from "@/lib/shape-motion";
 import { cn } from "@/lib/utils";
@@ -180,7 +181,12 @@ export function NeighborNetsMapSearch() {
       onSubmit={submit}
       className="relative mt-8 flex flex-col gap-4 md:mt-15 md:flex-row"
     >
-      <div className="relative flex min-w-0 flex-1 items-center gap-3 border-b border-brand-obsidian p-4 focus-within:border-brand-royal">
+      <div
+        className={cn(
+          "relative flex min-w-0 flex-1 items-center gap-3 p-4",
+          fieldLine,
+        )}
+      >
         <Image src={searchIcon} alt="" className="size-4.5 shrink-0" />
         <label htmlFor={`${id}-input`} className="sr-only">
           Search for a city, state, ZIP or NeighborNet
@@ -214,7 +220,10 @@ export function NeighborNetsMapSearch() {
           }}
           onBlur={() => setExpanded(false)}
           onKeyDown={onKeyDown}
-          className="min-w-0 flex-1 bg-transparent text-nav font-bold text-brand-obsidian outline-none placeholder:font-medium placeholder:text-caption"
+          className={cn(
+            "min-w-0 flex-1 bg-transparent text-nav font-bold text-brand-obsidian outline-none placeholder:font-medium",
+            fieldText,
+          )}
         />
         {value && (
           <button

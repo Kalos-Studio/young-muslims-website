@@ -611,6 +611,17 @@
     1px
   );
   --support-hero-rise: round(calc(var(--support-hero-wave-height) * 0.62), 1px);
+  /* The Contact hero's wave (ContactHeroWave: drawn for the site, two
+     gentle swells across): a 160-unit band (of 1440), with a 4rem minimum
+     (the Stories band's), peeking above the fold by the same share as the
+     others. Its photo edge dips to 0.4877 of the band; the rise adds 0.04,
+     as the others do. */
+  --contact-hero-wave-height: max(4rem, round(calc(100vw * 0.111111), 1px));
+  --contact-hero-peek: round(
+    calc(var(--contact-hero-wave-height) * 0.1557),
+    1px
+  );
+  --contact-hero-rise: round(calc(var(--contact-hero-wave-height) * 0.53), 1px);
   /* The NeighborNets map (Figma 301:2121, 374:621, 401:1582). Its state
      borders stay 1.75px at every width and zoom (non-scaling stroke). */
   --neighbornets-map-outline-width: 1.75px;
@@ -1599,6 +1610,40 @@
  */
 :root {
   --duration-about-partners-loop: 90s;
+}
+
+/*
+ * Contact "Find your way in." (Figma 711:1440; DESIGN-SYSTEM.md, "Contact
+ * page"): on hover (a fine pointer, motion allowed) each card's surface
+ * morphs from its rectangle into an organic blob: its four corners eased
+ * to these unequal elliptical radii, gentle enough that the blob keeps all
+ * the card's text and its button on its surface at every width (checked
+ * against each line's box). Each side's two vertical radii make 100%
+ * (52 + 48 on the left, 44 + 56 on the right), so the left and right ends
+ * curve all the way round, never a flat cut; the wide top and bottom keep
+ * a straight run, as a wide card should. Its pale background shape drifts as the About
+ * FAQ's does (`--about-faq-shape-drift`).
+ */
+:root {
+  /* Each card its own blob: the chapter card's swells at the bottom
+     right, the expansion card's sweeps at the top right. */
+  --contact-card-blob-chapter: 20% 30% 24% 16% / 52% 44% 56% 48%;
+  --contact-card-blob-expansion: 20% 36% 30% 14% / 44% 58% 42% 56%;
+  /* The rectangle it morphs from: the same eight-value list at zero, so
+     every corner interpolates from its own square start. */
+  --contact-card-square: 0% 0% 0% 0% / 0% 0% 0% 0%;
+  --duration-contact-card-morph: 700ms;
+}
+
+/* Below tablet the cards are narrow (296 wide inside the gutters) with
+   their button full width, so the blob's corners are narrower there, each
+   side's vertical radii still making 100%, to keep the button and text on
+   it. */
+@media (width < 48rem) {
+  :root {
+    --contact-card-blob-chapter: 14% 18% 16% 12% / 50% 44% 56% 50%;
+    --contact-card-blob-expansion: 12% 22% 18% 10% / 44% 58% 42% 56%;
+  }
 }
 
 /*

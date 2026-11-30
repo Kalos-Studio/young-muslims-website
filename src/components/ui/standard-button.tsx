@@ -168,6 +168,49 @@ export function StandardButton({
 }
 
 /**
+ * The standard button as a form's submit `<button>` (the Contact form's
+ * "Submit", Figma 710:1384), in the light tone: the label, then a → arrow
+ * on its Royal square, which rolls through on hover or focus (out to the
+ * right, in from the left) as the underline rises into the Royal fill and
+ * the label rolls; the same mechanics, timing and reduced-motion
+ * behaviour as StandardButton. While `disabled` (the form sending) it
+ * rests filled, without the pointer.
+ */
+export function StandardSubmitButton({
+  label,
+  className,
+  ...props
+}: Omit<ComponentProps<"button">, "children" | "type"> & { label: string }) {
+  const colours = TONES.light;
+  return (
+    <button
+      type="submit"
+      className={cn(
+        BASE_CLASSES,
+        colours.button,
+        styles.button,
+        "cursor-pointer disabled:cursor-wait",
+        className,
+      )}
+      {...props}
+    >
+      <span className="ym-cta-roll">
+        <span className="ym-cta-roll__text" data-text={label}>
+          {label}
+        </span>
+      </span>
+      <span className={colours.arrow}>
+        <AnimatedArrow
+          size={16}
+          icon="arrow_forward"
+          className="ym-cta-arrow--horizontal"
+        />
+      </span>
+    </button>
+  );
+}
+
+/**
  * The standard button's look for something not yet available (the Store
  * page's sisters' store, "Coming soon"): the label and its underline in
  * the tone's colours, at rest, with no arrow (an arrow promises somewhere

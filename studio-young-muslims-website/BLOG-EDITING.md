@@ -1,13 +1,13 @@
-# Managing the YM blog
+# Managing The Feed (the YM website’s posts)
 
 Open [Young Muslims Studio](https://young-muslims-website.sanity.studio/) and sign in with the account invited to the Young Muslims Sanity project. No local installation is needed to edit articles. A project administrator can invite editors through [Sanity Manage](https://www.sanity.io/manage/project/mygi3vn8).
 
-1. In Studio, select **Blog post**, then create a document.
+1. In Studio, select **Feed post**, then create a document.
 2. Fill in the title and click **Generate** beside Slug. This becomes `/blog/your-slug` on the website; keep it stable after publication.
 3. Add a summary, author, publication date, category, cover image and alternative text. Open the image editor to crop unwanted edges and move the hotspot over the subject to keep visible. The website applies these settings to cards, featured images, and article banners.
 4. Write the article body. Paragraphs, headings, quotes, bold, italic, links and lists are supported.
-5. Enable **Featured** to include the post in the blog's top carousel.
-6. Click **Publish**, then refresh the website's `/blog` page.
+5. Enable **Featured** to include the post in The Feed’s top carousel.
+6. Click **Publish**, then refresh The Feed (the website’s `/blog` page).
 
 Drafts are not displayed. The publication date is a display field, not a scheduler. Published posts are fetched on each visit, so a site rebuild is not required for content edits. A page already open must be refreshed. Unpublishing removes a CMS-only article from the website.
 
