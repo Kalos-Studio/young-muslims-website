@@ -1,0 +1,46 @@
+/*
+ * The site's text field line (DESIGN-SYSTEM.md, "Fields"): every text,
+ * search and message field sits on it. Two lines at the standard button's
+ * underline weight (`--standard-button-underline`), coloured by fieldLine's
+ * utilities: at rest a grey line (Obsidian at 64%), so an empty field reads
+ * as a field; on focus an Obsidian line grows over it from the centre out
+ * to both edges on the standard button's timing (transform alone, on its
+ * own layer). Once the field holds something (its placeholder no longer
+ * shown) the Obsidian line stays after focus leaves: a completed field.
+ * Emptied and unfocused, it shrinks back to the centre. Under reduced
+ * motion it switches at once.
+ *
+ * "Filled" is read from `:placeholder-shown`, so every field on this line
+ * needs a placeholder (they all have one: it is their visible label).
+ */
+.field {
+  position: relative;
+}
+
+.field::before,
+.field::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: var(--standard-button-underline);
+  pointer-events: none;
+}
+
+.field::after {
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform var(--duration-standard-button)
+    var(--ease-standard-button);
+}
+
+.field:focus-within::after,
+.field:has(:is(input, textarea):not(:placeholder-shown))::after {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .field::after {
+    transition: none;
+  }
+}

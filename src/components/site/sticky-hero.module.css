@@ -76,6 +76,19 @@
   pointer-events: none;
 }
 
+/* The Contact hero's wave and peek (the wavier band; see
+   ContactHeroWave). */
+.followingContact {
+  margin-top: calc(-1 * var(--contact-hero-peek));
+}
+
+.waveContact {
+  display: block;
+  width: 100%;
+  height: var(--contact-hero-wave-height);
+  overflow: visible;
+}
+
 /* `fit`: at least the hero's height (`--sticky-hero-height`), growing to
    its overlay. A plain section until StickyHeroFit has measured it (so
    without script nothing is ever cut off); then sticky, pinned by its
@@ -141,6 +154,10 @@
 
 .riseSupport {
   margin-top: calc(-1 * var(--support-hero-rise));
+}
+
+.riseContact {
+  margin-top: calc(-1 * var(--contact-hero-rise));
 }
 
 /* A hero's wave (HeroWaveBand): the band's box clips its two

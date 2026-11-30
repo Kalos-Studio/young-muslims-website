@@ -303,3 +303,41 @@ export function SupportHeroWave({ className }: { className?: string }) {
     />
   );
 }
+
+/*
+ * The Contact hero's wave (drawn for the site, not from Figma: its frame
+ * reuses the Support hero's blobs; for Zain to review and tune). Two gentle
+ * swells across the width (crests near x 270 and 1000, troughs near 640
+ * and 1330), crest to trough about 58 of the band's 160 units: an S-curve,
+ * so it reads apart from the other heroes' single arch or slope without
+ * being busy. Two edges, as the blobs give the other bands: the photo's
+ * (the curve) and the pale band's, the same curve 30 units on and 70
+ * lower, so the pale band is 63-70 thick everywhere (0.40 of the band or
+ * more, over `--hero-wave-drift-share`). Each path closes far above the
+ * band, so its fill is everything above its edge. Band units: x 0-1440,
+ * y 0-160 (the edges between 19.5 and 148).
+ */
+const CONTACT_PHOTO_EDGE =
+  "M-40 50C48.3 43.7 156.7 15.3 270 20C383.3 24.7 518.3 76.7 640 78C761.7 79.3 885 29.3 1000 28C1115 26.7 1236.7 67 1330 70C1423.3 73 1488.3 48.7 1560 46L1560 -1200L-40 -1200Z";
+const CONTACT_PALE_EDGE =
+  "M-10 120C78.3 113.7 186.7 85.3 300 90C413.3 94.7 548.3 146.7 670 148C791.7 149.3 915 99.3 1030 98C1145 96.7 1266.7 137 1360 140C1453.3 143 1518.3 118.7 1590 116L1590 -1200L-10 -1200Z";
+
+/**
+ * The Contact hero's bottom wave band, built as HeroWave is: clear above
+ * the photo's edge (the hero shows through), the Landing Pale band down
+ * to the pale edge, and Warm Snow below, scaled with
+ * `--contact-hero-wave-height`. It drifts as HeroWaveBand's do (the Warm
+ * Snow only ever rising from its place, so no seam opens at the band's
+ * foot as the page finishes covering the hero).
+ */
+export function ContactHeroWave({ className }: { className?: string }) {
+  return (
+    <HeroWaveBand
+      id="contact"
+      viewBox={[0, 0, 1440, 160]}
+      photo={{ d: CONTACT_PHOTO_EDGE, transform: "translate(0 0)" }}
+      pale={{ d: CONTACT_PALE_EDGE, transform: "translate(0 0)" }}
+      className={cn(styles.waveContact, className)}
+    />
+  );
+}

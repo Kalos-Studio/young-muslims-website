@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 
 import {
   AboutHeroWave,
+  ContactHeroWave,
   HeroWave,
   NeighborNetsHeroWave,
   StoriesHeroWave,
@@ -68,8 +69,9 @@ export function StickyHero({
   overlay?: ReactNode;
   /**
    * The bottom wave: the landing hero's blob (default), the NeighborNets
-   * hero's, the Stories hero's or the About hero's, each with its own band
-   * height and peek; or `"none"`, when the content after the hero brings its
+   * hero's, the Stories hero's, the About hero's, the Support hero's or the
+   * Contact hero's (the wavier one), each with its own band height and
+   * peek; or `"none"`, when the content after the hero brings its
    * own wavy top (the Store page's closing CTA): it follows the hero
    * directly, with nothing peeking at load; or `"flat"`, no wave at all:
    * the content after the hero (opaque from its top, as The Feed's listing
@@ -81,6 +83,7 @@ export function StickyHero({
     | "stories"
     | "about"
     | "support"
+    | "contact"
     | "none"
     | "flat";
   /**
@@ -163,6 +166,7 @@ export function StickyHero({
           wave === "stories" && styles.followingStories,
           wave === "about" && styles.followingAbout,
           wave === "support" && styles.followingSupport,
+          wave === "contact" && styles.followingContact,
           (wave === "none" || wave === "flat") && styles.followingFlush,
           !fullHeight &&
             {
@@ -171,6 +175,7 @@ export function StickyHero({
               stories: styles.riseStories,
               about: styles.riseAbout,
               support: styles.riseSupport,
+              contact: styles.riseContact,
               none: undefined,
               flat: undefined,
             }[wave],
@@ -184,6 +189,8 @@ export function StickyHero({
           <AboutHeroWave />
         ) : wave === "support" ? (
           <SupportHeroWave />
+        ) : wave === "contact" ? (
+          <ContactHeroWave />
         ) : (
           <HeroWave />
         )}

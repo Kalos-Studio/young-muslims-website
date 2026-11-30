@@ -82,9 +82,11 @@ const BUTTON =
  * - `image` / `alt`: the page's photo (a static import) and its alt text.
  * - `imageFocus`: how to frame the photo: `"center"` (the default) or
  *   `"low"`, for a tall photo whose subject sits low in it (CSS module).
- * - `overHero`: for a page whose CTA follows a pinned hero directly (the
- *   Store page's): the section is clear above the shape's wavy top, so the
- *   hero shows there and the wave rises over it as the page scrolls.
+ * - `overHero`: the section is clear above the shape's wavy top (no Warm
+ *   Snow of its own), so what lies behind it shows there: a pinned hero the
+ *   CTA follows directly (the Store page's), the wave rising over it as the
+ *   page scrolls; or the page's own background art running on behind the
+ *   wave (the Contact page's "Find your way in." shape).
  * - `artDirection`: optional tablet and mobile crops (`image` is then the
  *   desktop crop), each the strip of the photo its frames show, rendered
  *   for dense screens; the About page's (scripts/about-cta-assets.mjs).

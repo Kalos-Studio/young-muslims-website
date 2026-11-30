@@ -1,0 +1,53 @@
+/*
+ * The "Find your way in." cards' blob morph (DESIGN-SYSTEM.md, "Contact
+ * page"). The card's surface is its own layer behind its content; on hover
+ * its corners ease from square to its own blob (`--contact-card-blob-
+ * chapter` for the white card, `--contact-card-blob-expansion` for the
+ * Obsidian one: two different shapes), so the surface
+ * becomes an organic blob while the content, colours and size stay put.
+ *
+ * Border radius, not a clip-path: Chrome may hand a clip-path transition
+ * to the compositor, whose first frames can arrive late, and with a
+ * front-loaded curve the blob then appeared all at once. The radius is
+ * interpolated on every frame; both ends are eight-value percentage lists,
+ * so each corner eases from its own zero; and the curve starts softly
+ * (`--ease-blob-reveal`), so the first frames move the least. Only this
+ * paint-contained layer repaints. A fine pointer only (no hover on touch),
+ * and none under reduced motion.
+ */
+.card {
+  position: relative;
+  isolation: isolate;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  contain: paint;
+  border-radius: var(--contact-card-square);
+}
+
+.light::before {
+  background-color: var(--color-brand-pure-white);
+}
+
+.dark::before {
+  background-color: var(--color-brand-obsidian);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .card::before {
+    transition: border-radius var(--duration-contact-card-morph)
+      var(--ease-blob-reveal);
+  }
+
+  .light:hover::before {
+    border-radius: var(--contact-card-blob-chapter);
+  }
+
+  .dark:hover::before {
+    border-radius: var(--contact-card-blob-expansion);
+  }
+}

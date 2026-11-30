@@ -133,3 +133,13 @@
 .staticDark::before {
   background-color: var(--color-brand-warm-snow);
 }
+
+/* A submit button while its form sends (StandardSubmitButton, disabled):
+   it rests filled, as on hover. */
+.button:disabled {
+  color: var(--color-brand-warm-snow);
+}
+
+.button:disabled::before {
+  clip-path: inset(0);
+}
