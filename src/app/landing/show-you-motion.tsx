@@ -229,13 +229,16 @@ export function ShowYouMotion() {
 
       {/* The lettering, clipped to the section's sides. */}
       <div className="absolute inset-0 overflow-x-clip">
-        {/* Rows start 336 / 316 / 143 below the card's top (Figma y 570 /
-            603 / 501 in the three frames). Desktop moves up with the card;
-            phones and tablet moved up with their tightened sections (gap
-            and foot trimmed), so the last row still ends as far above the
-            section's foot as before the trim (82 / 41), clear of the bottom
-            cap's edge. */}
-        <div className="absolute top-126.75 left-1/2 flex flex-col md:top-126.5 xl:top-81.75">
+        {/* Desktop: the rows start 143 below the card's top, behind its
+            middle (Figma 53:73, y 501). Phones and tablet: the top row
+            tucks under the card's bottom edge, 17 / 29.5 up it, as in
+            Figma (294:1136, y 570; 279:208, y 603). The card's bottom is
+            the section's foot padding up (ShowYouSection), so the rows hang
+            from the foot: the last row ends 42 above it, clear of the
+            bottom cap's edge, and the top row lands at Figma's overlap at
+            any phone width, though the full-width card grows with the
+            screen. */}
+        <div className="absolute bottom-10.5 left-1/2 flex flex-col xl:top-81.75 xl:bottom-auto">
           {ROWS.map((row, index) => (
             <div
               key={index}

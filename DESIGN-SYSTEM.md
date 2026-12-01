@@ -678,7 +678,12 @@ generate:show-you-blob`; edit the script, not its output; reference renders `blo
   SERVICE. TARBIYYAH., from Figma's vector rows: solid Warm Snow, outlined
   (a 1.5px Warm Snow line outside the letters), solid. Each row repeats one
   four-phrase tile (`design-assets/figma/landing-2026/show-you/`) so it never
-  shows an end, and bleeds off both sides.
+  shows an end, and bleeds off both sides. On desktop the rows start 143px
+  below the card's top, behind its middle; on phones and tablet the top row
+  tucks under the card's bottom edge, 17 / 29.5px up it, as in Figma. There
+  they hang from the section's foot (the card's bottom is the foot padding,
+  168 / 216px, up), the last row ending 42px above it, so they keep Figma's
+  overlap however tall the full-width phone card grows.
 - **The highlight-reel card** (`show-you-reel.tsx`): the Figma photo under a
   40% Obsidian overlay, the `play_arrow` Material Symbol (66px, 100px on
   desktop), "2 MIN WATCH" (the reel runs 1:55; `text-xs`, `text-body` on desktop) and "Young
@@ -1662,16 +1667,23 @@ with its motion in `everywhere-motion.tsx`.
   markers' positions are generated as percentages into
   `everywhere-markers.module.css`, numbered left to right.
 - **Shape-photos:** four, each a tinted rim and a masked group photo
-  composited into one image by the same script. On desktop at their Figma
-  places, anchored to the screen's corners and drawn above the map's fade.
-  Tablet (0.72x) and phones (0.5x) bleed them off the sides less than
-  their earlier offsets did: tablet at its frame's placements (62 / 65 /
-  86 / 100% of each in view; the top-left 65%, not Figma's 77, where the
-  heading meets it at 768), phones at 62 / 64 / 70 / 70% (the two top ones
-  raised into the band beside the narrow stats, clear of the subline and
-  "10,000s"). Each was placed by sweep: its box, grown by the pointer
-  drift, meets no line of the section's text at any scroll position at
-  360, 390, 768, 1024 and 1279.
+  composited into one image by the same script, drawn above the map's
+  fade. On desktop at their Figma places on a centred frame 1440 wide (or
+  the screen's width, when wider): from 1440 up they sit at the screen's
+  corners; between 1280 and 1440 they keep their 1440 distance from the
+  centred text and bleed off the sides instead of sliding over it.
+  Below desktop, each tier's shapes are the largest that clear the text,
+  towards the tablet and mobile frames' sizes (which, as drawn, overlap
+  the stats and subline). Widths, then share in view (top-left / top-right
+  / bottom-left / bottom-right): phones to `sm` 194 / 201 / 239 / 173px,
+  50 / 50 / 100 / 50%; `sm` 266 / 215 / 239 / 203, 89 / 100 / 100 / 100%;
+  `md` 292 / 251 / 269 / 224, 53 / 63 / 100 / 100% (the top-left bleeds
+  where the heading meets it at 768); `lg` the same sizes, 97 / 100 / 100
+  / 100%. They were solved over every width from 360 to 1279, 10px
+  apart, and checked to 1920: each box, grown by its full scroll and
+  pointer drift, stays 7.5px or more clear of every text line, stat and
+  the button at every width; the top two start above the map and the
+  bottom two end below it, and no two shapes meet.
 - **Motion,** all on the compositor (one-shot Web Animations of transform and
   opacity, created paused on their first frame and played as each part
   comes 15% into view; scroll parallax written straight to `translate3d`; no
