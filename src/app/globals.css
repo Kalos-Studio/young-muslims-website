@@ -1429,21 +1429,20 @@
   --stories-pop-from-scale: 0.74;
   --duration-stories-pop: 420ms;
   /* The story view fits the screen: the text keeps its natural height and
-     the photo band takes the rest, up to its height here and down to its
-     minimum (shorter screens shrink the photo first). Its wavy edges' height,
-     and the content's fade. */
-  --stories-photo-height: 22rem;
+     the photo band takes the rest, up to its height here (the Figma story
+     views' photo foot: 350 / 484 / 600) and down to its minimum (shorter
+     screens shrink the photo first); and the content's fade. */
+  --stories-photo-height: 21.875rem;
   --stories-photo-min: 6.25rem;
-  --stories-edge-height: max(2.5rem, round(calc(100vw * 0.045), 1px));
-  /* The wavy edge's mask and the plain part's overlap, so no hairline shows
+  /* The wavy edges' masks and the plain part's overlap, so no hairline shows
      where they meet. */
   --stories-edge-seam: 1px;
-  /* Desktop's layered edges: the frame holding the hero wave's two-blob pair
-     (246 units): 11% of the width, but no more than 14% of the screen's
-     height, so short screens keep most of the photo (143px at 1440 x 1024,
-     101px at 1280 x 720). */
+  /* The layered edges' frame at the photo's foot (story-view masks
+     edge-pair-*): mobile, Figma 296:1307's two blobs as drawn, 81 units of
+     its 360 width (81px at 360); no more than 14% of the screen's height,
+     so short screens keep most of the photo. */
   --stories-pair-height: min(
-    round(calc(100vw * 0.11), 1px),
+    round(calc(100vw * 0.225), 1px),
     round(calc(100dvh * 0.14), 1px)
   );
   --duration-stories-fade: 400ms;
@@ -1451,13 +1450,24 @@
 
 @media (width >= 48rem) {
   :root {
-    --stories-photo-height: 28rem;
+    --stories-photo-height: 30.25rem;
+    /* Tablet: 279:519's pair, 142 units of its 768 (142px at 768). */
+    --stories-pair-height: min(
+      round(calc(100vw * 0.184896), 1px),
+      round(calc(100dvh * 0.14), 1px)
+    );
   }
 }
 
 @media (width >= 80rem) {
   :root {
     --stories-photo-height: 37.5rem;
+    /* Desktop: the hero wave's two-blob pair (246 units): 11% of the
+       width (143px at 1440 x 1024, 101px at 1280 x 720). */
+    --stories-pair-height: min(
+      round(calc(100vw * 0.11), 1px),
+      round(calc(100dvh * 0.14), 1px)
+    );
   }
 }
 

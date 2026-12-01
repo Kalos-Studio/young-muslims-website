@@ -32,14 +32,16 @@ const REPORT_URL =
  *
  * Below desktop, each tier's shapes are the largest that clear the text,
  * towards the tablet (279:437) and mobile (296:1237) frames' sizes, which
- * would overlap it as drawn: phones up to `sm` 194-239 wide (50-100% in
- * view; the top two beside the stats, the bottom two beside and under the
- * button), `sm` 203-266 (89-100%), tablet 224-292 (`md` 53-100%, the
- * top-left bleeding where the heading meets it at 768; `lg` 97-100%).
- * Solved over every width from 360 to 1279 (10px apart) and checked from
- * there to 1920: each box, grown by its full scroll and pointer drift
- * (`depth` scales both), stays 7.5px or more clear of every text line, stat and
- * the button at every width; the top two start above the map and the
+ * would overlap it as drawn: phones up to `sm` 194-208 wide (50-78% in
+ * view; the top two beside the stats; the bottom two a matched pair under
+ * the button, 208 wide and 78% in view each, centred on one line), `sm`
+ * 208-266 (89-100%; the bottom pair 208, fully in view), tablet 224-292
+ * (`md` 53-100%, the top-left bleeding where the heading meets it at 768;
+ * `lg` 97-100%). Solved over every width from 360 to 1279 (10px apart) and
+ * checked from there to 1920: each box, grown by its full scroll and
+ * pointer drift (`depth` scales both), stays 7.5px or more clear of every
+ * text line, stat and the button at every width; the top two start above
+ * the map and the
  * bottom two end below it, the top-left overlapping the map no more than
  * in Figma, and no two shapes meet.
  */
@@ -64,13 +66,13 @@ const SHAPES: {
     image: shapeBottomLeft,
     depth: 1,
     className:
-      "bottom-10 left-0 w-59.75 md:w-67.25 xl:bottom-14.5 xl:left-18.5 xl:w-85.5",
+      "bottom-14 -left-11.5 w-52 sm:left-0 md:bottom-10 md:w-67.25 xl:bottom-14.5 xl:left-18.5 xl:w-85.5",
   },
   {
     image: shapeBottomRight,
     depth: 0.75,
     className:
-      "bottom-11.75 -right-21.5 w-43.25 sm:bottom-9.25 sm:right-0 sm:w-50.75 md:bottom-18 md:w-56 xl:bottom-6.25 xl:right-21.5 xl:w-77.75",
+      "bottom-8 -right-11.5 w-52 sm:right-0 md:bottom-18 md:w-56 xl:bottom-6.25 xl:right-21.5 xl:w-77.75",
   },
 ];
 

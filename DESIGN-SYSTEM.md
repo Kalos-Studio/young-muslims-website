@@ -1675,8 +1675,10 @@ with its motion in `everywhere-motion.tsx`.
   Below desktop, each tier's shapes are the largest that clear the text,
   towards the tablet and mobile frames' sizes (which, as drawn, overlap
   the stats and subline). Widths, then share in view (top-left / top-right
-  / bottom-left / bottom-right): phones to `sm` 194 / 201 / 239 / 173px,
-  50 / 50 / 100 / 50%; `sm` 266 / 215 / 239 / 203, 89 / 100 / 100 / 100%;
+  / bottom-left / bottom-right): phones to `sm` 194 / 201 / 208 / 208px,
+  50 / 50 / 78 / 78% (the bottom two a matched pair, the same size, bleed
+  and share, their centres on one line); `sm` 266 / 215 / 208 / 208, 89 /
+  100 / 100 / 100%;
   `md` 292 / 251 / 269 / 224, 53 / 63 / 100 / 100% (the top-left bleeds
   where the heading meets it at 768); `lg` the same sizes, 97 / 100 / 100
   / 100%. They were solved over every width from 360 to 1279, 10px
@@ -1773,17 +1775,25 @@ mobile frames), built in `src/app/landing/people-stories-section.tsx`,
   wider desktop crop each (art-directed from `xl`), 2.4:1 with the face 30%
   down and shown at `object-position: 50% 30%`, keeping the face above the
   wavy edge at any desktop band height.
-- **Layered edges (desktop):** the hero wave's own pair, as in `HeroWave`:
-  one blob, and the same blob bigger and offset below it, drawn in one frame
-  `--stories-pair-height` tall at the photo's foot (masks `edge-pair-photo`
-  and `edge-pair-band`). The photo shows above the smaller copy's edge, the
-  random colour between the two, and the lighter band (Warm Snow at 10% over
-  the colour) below the bigger copy's edge: the site's two-tone layered
-  depth, with no new shade. Tablet and mobile keep their single-edge masks.
-  The photo band is cut along a wavy edge, then the colour with a lighter band (Warm Snow at 10%) under
-  a mirrored wavy edge (both edges the site's hero-blob edge, as masks), the
-  quote mark (Figma's vector, white at 6%), the pull-quote, the narrative and
-  the attribution. Desktop sets the quote beside the narrative; tablet stacks
+- **Layered edges:** two wavy edges in one frame `--stories-pair-height`
+  tall at the photo's foot: the photo shows above the first, the random
+  colour between the two, and the lighter band (Warm Snow at 10% over the
+  colour) below the second: the site's two-tone layered depth, with no new
+  shade. Desktop draws the hero wave's own pair, as in `HeroWave` (one blob,
+  and the same blob bigger and offset below it; masks `edge-pair-photo` and
+  `edge-pair-band`). Tablet and mobile draw the Figma story views' own pair
+  (279:519, 296:1307: the colour's blob and the band's, at Figma's places,
+  cropped to the frame's width; masks `edge-pair-*-tablet` / `-mobile`, from
+  `scripts/story-view-edges.mjs`), so the two edges follow each other as in
+  Figma. (They had two unrelated single-edge masks, the band's a mirrored
+  hero edge, so its wave never followed the photo's.) Every story uses the
+  same pair, as on desktop (Figma draws Mustafa's views with an arc of its
+  own). Then the quote mark (Figma's vector, white at 6%), the pull-quote,
+  the narrative and the attribution. On mobile and tablet the quote mark sits
+  with the quote as in Figma (98 / 146 wide, its top 38 / 70 above the
+  quote's, at the text's left edge, behind the text), and the text starts
+  Figma's 34 / 60 below the photo's foot; the story is centred in whatever
+  room the screen leaves, the mark moving with it. Desktop sets the quote beside the narrative; tablet stacks
   them (the quote centred); mobile centres everything, with a full-width
   button. The close button is the site's shared `.ym-close` (Material
   `close` on a white square, turning 90deg on hover, as in the menu; no turn
@@ -1792,17 +1802,17 @@ mobile frames), built in `src/app/landing/people-stories-section.tsx`,
   sliding; the overlay opens and closes at once. The DOM is the same either
   way, so the server and client agree.
 
-| Token                                                                        | Value                            | Use                                                                                                                                                       |
-| ---------------------------------------------------------------------------- | -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--duration-stories-shape` / `--stories-shape-from-scale`                    | 900ms / 0.92                     | A headshot's grow-and-fade entrance (the everywhere section's values)                                                                                     |
-| `--stories-pointer-drift` / `--duration-stories-pointer`                     | 0.875rem / 700ms                 | A headshot's furthest drift towards the cursor (times its depth), and how long it trails                                                                  |
-| `--stories-float-distance` / `--duration-stories-float`                      | 0.5rem / 6s                      | The idle float's rise and period (each headshot 0.9 to 1.2 times it, out of step)                                                                         |
-| `--stories-pop-size` / `--stories-pop-from-scale` / `--duration-stories-pop` | 135% / 0.74 / 420ms              | The pop's size behind the headshot (1.35x, subtler than Figma's 1.54x), its resting scale (about 1 / 1.35, hidden behind the portrait), and its slide-out |
-| `--ease-stories`                                                             | `cubic-bezier(0.22, 1, 0.36, 1)` | The pop, the drift and the content fade                                                                                                                   |
-| `--stories-photo-height` / `--stories-photo-min`                             | 22rem / 28rem / 37.5rem; 6.25rem | The story view's photo band at most (mobile / tablet / desktop), and at least when the text needs the room                                                |
-| `--stories-edge-height` / `--stories-edge-seam`                              | max(2.5rem, 4.5vw rounded) / 1px | The wavy edges' height, and their masks' overlap so no hairline shows                                                                                     |
-| `--stories-pair-height`                                                      | min(11vw, 14dvh), rounded        | Desktop's layered-edge frame (143px at 1440 x 1024, 101px at 1280 x 720)                                                                                  |
-| `--duration-stories-fade`                                                    | 400ms                            | The story's content fading in once covered, and out before the blob leaves                                                                                |
+| Token                                                                        | Value                                        | Use                                                                                                                                                       |
+| ---------------------------------------------------------------------------- | -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--duration-stories-shape` / `--stories-shape-from-scale`                    | 900ms / 0.92                                 | A headshot's grow-and-fade entrance (the everywhere section's values)                                                                                     |
+| `--stories-pointer-drift` / `--duration-stories-pointer`                     | 0.875rem / 700ms                             | A headshot's furthest drift towards the cursor (times its depth), and how long it trails                                                                  |
+| `--stories-float-distance` / `--duration-stories-float`                      | 0.5rem / 6s                                  | The idle float's rise and period (each headshot 0.9 to 1.2 times it, out of step)                                                                         |
+| `--stories-pop-size` / `--stories-pop-from-scale` / `--duration-stories-pop` | 135% / 0.74 / 420ms                          | The pop's size behind the headshot (1.35x, subtler than Figma's 1.54x), its resting scale (about 1 / 1.35, hidden behind the portrait), and its slide-out |
+| `--ease-stories`                                                             | `cubic-bezier(0.22, 1, 0.36, 1)`             | The pop, the drift and the content fade                                                                                                                   |
+| `--stories-photo-height` / `--stories-photo-min`                             | 21.875rem / 30.25rem / 37.5rem; 6.25rem      | The story view's photo band at most (mobile / tablet / desktop), and at least when the text needs the room                                                |
+| `--stories-edge-seam`                                                        | 1px                                          | The wavy edges' masks' overlap with the plain part, so no hairline shows                                                                                  |
+| `--stories-pair-height`                                                      | min(22.5vw / 18.49vw / 11vw, 14dvh), rounded | The layered edges' frame (mobile / tablet / desktop): 81px at 360, 142px at 768, 143px at 1440 x 1024, 101px at 1280 x 720                                |
+| `--duration-stories-fade`                                                    | 400ms                                        | The story's content fading in once covered, and out before the blob leaves                                                                                |
 
 ## Stories gallery
 
