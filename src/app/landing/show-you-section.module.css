@@ -15,12 +15,36 @@
 
 .capTop {
   bottom: 100%;
-  margin-bottom: calc(-1 * max(var(--show-blob-overlap), 9.7222%));
+  margin-bottom: calc(
+    -1 * max(var(--show-blob-overlap), var(--show-blob-overlap-share))
+  );
 }
 
 .capBottom {
   top: 100%;
-  margin-top: calc(-1 * max(var(--show-blob-overlap), 9.7222%));
+  margin-top: calc(
+    -1 * max(var(--show-blob-overlap), var(--show-blob-overlap-share))
+  );
+}
+
+/* Which outline a cap draws: the flattened set up to 1920 wide, the
+   wide-screen set beyond (show-you-blob.ts). */
+.capSet {
+  display: block;
+}
+
+.capSetWide {
+  display: none;
+}
+
+@media (width > 120rem) {
+  .capSet {
+    display: none;
+  }
+
+  .capSetWide {
+    display: block;
+  }
 }
 
 .capTopShape {

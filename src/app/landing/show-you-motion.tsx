@@ -12,10 +12,24 @@ import marqueeRowOutline from "../../../design-assets/figma/landing-2026/show-yo
 import {
   BLOB_BOTTOM_OBSIDIAN,
   BLOB_BOTTOM_TWILIGHT,
+  BLOB_FLATTEN,
   BLOB_TOP_OBSIDIAN,
   BLOB_TOP_TWILIGHT,
+  BLOB_WIDE_BOTTOM_OBSIDIAN,
+  BLOB_WIDE_BOTTOM_TWILIGHT,
+  BLOB_WIDE_FLATTEN,
+  BLOB_WIDE_TOP_OBSIDIAN,
+  BLOB_WIDE_TOP_TWILIGHT,
 } from "./show-you-blob";
 import styles from "./show-you-section.module.css";
+
+/*
+ * Each cap's view box, in Figma units scaled by its set's factor: the top
+ * cap 460 above the section's edge and 140 back into it, the bottom one 140
+ * back and 380 below (Figma's full-depth frame).
+ */
+const viewBox = (top: boolean, f: number) =>
+  top ? `-720 ${-460 * f} 1440 ${600 * f}` : `-720 ${-140 * f} 1440 ${520 * f}`;
 
 /** The Twilight rims move this much more than the Obsidian outline. */
 const RIM_DEPTH = 1.5;
@@ -42,23 +56,40 @@ const ROWS = [
  * The blob's caps. Each is its own layer, moved by the GPU compositor only
  * (translate3d), so scrolling never repaints them. `edge` is -1 for the top
  * edge and 1 for the bottom one; the outline breathes: as the page scrolls
- * down the top edge rises and the bottom edge falls.
+ * down the top edge rises and the bottom edge falls. `d` is the outline
+ * flattened by BLOB_FLATTEN, drawn up to 1920 wide; `wide` the same outline
+ * flattened less (BLOB_WIDE_FLATTEN), drawn beyond, where the caps scale
+ * with the width (--show-edge-drift and the cap sizes follow each).
  */
 const CAPS = [
   {
     d: BLOB_TOP_TWILIGHT,
+    wide: BLOB_WIDE_TOP_TWILIGHT,
     fill: "fill-landing-twilight",
     edge: -1,
     depth: RIM_DEPTH,
   },
-  { d: BLOB_TOP_OBSIDIAN, fill: "fill-brand-obsidian", edge: -1, depth: 1 },
+  {
+    d: BLOB_TOP_OBSIDIAN,
+    wide: BLOB_WIDE_TOP_OBSIDIAN,
+    fill: "fill-brand-obsidian",
+    edge: -1,
+    depth: 1,
+  },
   {
     d: BLOB_BOTTOM_TWILIGHT,
+    wide: BLOB_WIDE_BOTTOM_TWILIGHT,
     fill: "fill-landing-twilight",
     edge: 1,
     depth: RIM_DEPTH,
   },
-  { d: BLOB_BOTTOM_OBSIDIAN, fill: "fill-brand-obsidian", edge: 1, depth: 1 },
+  {
+    d: BLOB_BOTTOM_OBSIDIAN,
+    wide: BLOB_WIDE_BOTTOM_OBSIDIAN,
+    fill: "fill-brand-obsidian",
+    edge: 1,
+    depth: 1,
+  },
 ] as const;
 
 /**
@@ -168,15 +199,29 @@ export function ShowYouMotion() {
             }}
             className={cn(styles.cap, top ? styles.capTop : styles.capBottom)}
           >
+            {/* The flattened outline up to 1920 wide; the wide-screen
+                set beyond (styles.capSet / capSetWide). */}
             <svg
-              viewBox={top ? "-720 -460 1440 600" : "-720 -140 1440 520"}
+              viewBox={viewBox(top, BLOB_FLATTEN)}
               preserveAspectRatio={top ? "xMidYMax slice" : "xMidYMin slice"}
               className={cn(
-                "block h-auto w-full",
+                "h-auto w-full",
+                styles.capSet,
                 top ? styles.capTopShape : styles.capBottomShape,
               )}
             >
               <path className={cap.fill} d={cap.d} />
+            </svg>
+            <svg
+              viewBox={viewBox(top, BLOB_WIDE_FLATTEN)}
+              preserveAspectRatio={top ? "xMidYMax slice" : "xMidYMin slice"}
+              className={cn(
+                "h-auto w-full",
+                styles.capSetWide,
+                top ? styles.capTopShape : styles.capBottomShape,
+              )}
+            >
+              <path className={cap.fill} d={cap.wide} />
             </svg>
           </div>
         );
@@ -184,9 +229,13 @@ export function ShowYouMotion() {
 
       {/* The lettering, clipped to the section's sides. */}
       <div className="absolute inset-0 overflow-x-clip">
-        {/* Rows start 380 / 367 / 143 below the card's top (Figma y 570 /
-            603 / 501 in the three frames; desktop moves up with the card). */}
-        <div className="absolute top-142.5 left-1/2 flex flex-col md:top-150.75 xl:top-104.75">
+        {/* Rows start 336 / 316 / 143 below the card's top (Figma y 570 /
+            603 / 501 in the three frames). Desktop moves up with the card;
+            phones and tablet moved up with their tightened sections (gap
+            and foot trimmed), so the last row still ends as far above the
+            section's foot as before the trim (82 / 41), clear of the bottom
+            cap's edge. */}
+        <div className="absolute top-126.75 left-1/2 flex flex-col md:top-126.5 xl:top-81.75">
           {ROWS.map((row, index) => (
             <div
               key={index}

@@ -190,46 +190,92 @@ function checkOrganic(name, shape, samples) {
  * behind the Obsidian cap's own inner edge, so R <= OVERLAP. At the far left
  * Figma's bottom shape (165:1227) curves back into the section (e < 0
  * there), which the bottom rim's depth allows for.
+ *
+ * FLATTEN: the site draws the caps flattened (FLATTEN, 0.6, at every width
+ * up to 1920): every contour's distance from the section's edge, both
+ * overlaps and both drifts scaled by it, so every inequality here holds as
+ * it does at full depth, and is checked again at that scale.
+ *
+ * WIDE_FLATTEN: above 1920 the caps scale with the width, and at 0.6 their
+ * gentlest stretch (the top wave's far-left crest) reads as a level shelf,
+ * 205-210px long at 2560 (still 205 at 0.75; gone from 0.8, by
+ * bun run test:show-you); wide screens draw them flattened less
+ * (WIDE_FLATTEN, 0.85, with margin), so that crest keeps its curve. Its
+ * overlaps and drift scale with it.
+ *
+ * The full-depth set (Figma's own) is still built and checked, for the
+ * reference renders.
  */
-const bottomEdge = sample("bottomObsidian", SHAPES.bottomObsidian);
-const closestBottom = Math.min(...bottomEdge.map(([, y]) => y));
-const BOTTOM_RIM_OVERLAP = Math.ceil(
-  RIM_DRIFT - EDGE_DRIFT - closestBottom + 8,
+const FLATTEN = 0.6;
+const WIDE_FLATTEN = Number(process.env.WIDE_FLATTEN ?? 0.85);
+const samplesByName = Object.fromEntries(
+  Object.entries(SHAPES).map(([name, shape]) => [name, sample(name, shape)]),
 );
-if (BOTTOM_RIM_OVERLAP > OVERLAP || EDGE_DRIFT >= OVERLAP)
-  throw new Error(
-    `Overlaps too small for the parallax: the bottom rim needs ${BOTTOM_RIM_OVERLAP}, the Obsidian overlap is ${OVERLAP}.`,
-  );
 
-const contours = {};
-for (const [name, shape] of Object.entries(SHAPES)) {
-  const samples = sample(name, shape);
-  // A smooth curve through the samples (Catmull-Rom as cubic Béziers).
-  let d = `M${round(samples[0][0])} ${round(samples[0][1])}`;
-  for (let k = 0; k < samples.length - 1; k++) {
-    const p0 = samples[Math.max(0, k - 1)];
-    const p1 = samples[k];
-    const p2 = samples[k + 1];
-    const p3 = samples[Math.min(samples.length - 1, k + 2)];
-    d +=
-      `C${round(p1[0] + (p2[0] - p0[0]) / 6)} ${round(p1[1] + (p2[1] - p0[1]) / 6)} ` +
-      `${round(p2[0] - (p3[0] - p1[0]) / 6)} ${round(p2[1] - (p3[1] - p1[1]) / 6)} ` +
-      `${round(p2[0])} ${round(p2[1])}`;
-  }
-  const depth =
-    name === "bottomTwilight"
-      ? BOTTOM_RIM_OVERLAP
-      : name.endsWith("Twilight")
-        ? RIM_OVERLAP
-        : OVERLAP;
-  const inner = shape.edge === "top" ? depth : -depth;
-  d += `L${X_TO} ${inner}L${X_FROM} ${inner}Z`;
-  const ys = samples.map(([, y]) => y);
-  contours[name] = d;
-  console.log(
-    `${name.padEnd(15)} ${shape.node}  reaches back ${depth}, outer edge ${round(Math.min(...ys))} to ${round(Math.max(...ys))}`,
+function build(f) {
+  const overlap = Math.round(OVERLAP * f);
+  const rimOverlap = Math.round(RIM_OVERLAP * f);
+  const edgeDrift = EDGE_DRIFT * f;
+  const rimDrift = RIM_DRIFT * f;
+  const scaled = Object.fromEntries(
+    Object.entries(samplesByName).map(([name, samples]) => [
+      name,
+      samples.map(([x, y]) => [x, y * f]),
+    ]),
   );
+  for (const [name, samples] of Object.entries(scaled))
+    checkOrganic(name, SHAPES[name], samples);
+  const closestBottom = Math.min(...scaled.bottomObsidian.map(([, y]) => y));
+  const bottomRimOverlap = Math.ceil(rimDrift - edgeDrift - closestBottom + 8);
+  if (bottomRimOverlap > overlap || edgeDrift >= overlap)
+    throw new Error(
+      `Overlaps too small for the parallax at ${f}: the bottom rim needs ${bottomRimOverlap}, the Obsidian overlap is ${overlap}.`,
+    );
+  // The top rim, the same rule: its depth must cover the rim's extra drift
+  // past the Obsidian edge at that edge's closest approach (the top edge
+  // runs above the section, at negative y), and sit behind the Obsidian.
+  const closestTop = -Math.max(...scaled.topObsidian.map(([, y]) => y));
+  if (rimOverlap < rimDrift - edgeDrift - closestTop || rimOverlap > overlap)
+    throw new Error(
+      `The top rim's depth ${rimOverlap} cannot stay hidden at ${f} (needs ${round(rimDrift - edgeDrift - closestTop)} to ${overlap}).`,
+    );
+
+  const contours = {};
+  for (const [name, shape] of Object.entries(SHAPES)) {
+    const samples = scaled[name];
+    // A smooth curve through the samples (Catmull-Rom as cubic Béziers).
+    let d = `M${round(samples[0][0])} ${round(samples[0][1])}`;
+    for (let k = 0; k < samples.length - 1; k++) {
+      const p0 = samples[Math.max(0, k - 1)];
+      const p1 = samples[k];
+      const p2 = samples[k + 1];
+      const p3 = samples[Math.min(samples.length - 1, k + 2)];
+      d +=
+        `C${round(p1[0] + (p2[0] - p0[0]) / 6)} ${round(p1[1] + (p2[1] - p0[1]) / 6)} ` +
+        `${round(p2[0] - (p3[0] - p1[0]) / 6)} ${round(p2[1] - (p3[1] - p1[1]) / 6)} ` +
+        `${round(p2[0])} ${round(p2[1])}`;
+    }
+    const depth =
+      name === "bottomTwilight"
+        ? bottomRimOverlap
+        : name.endsWith("Twilight")
+          ? rimOverlap
+          : overlap;
+    const inner = shape.edge === "top" ? depth : -depth;
+    d += `L${X_TO} ${inner}L${X_FROM} ${inner}Z`;
+    const ys = samples.map(([, y]) => y);
+    contours[name] = d;
+    console.log(
+      `${f === 1 ? "full" : `x${f}`} ${name.padEnd(15)} ${shape.node}  reaches back ${depth}, outer edge ${round(Math.min(...ys))} to ${round(Math.max(...ys))}`,
+    );
+  }
+  return { contours, overlap, rimOverlap, bottomRimOverlap };
 }
+
+const full = build(1);
+const flat = build(FLATTEN);
+const wide = build(WIDE_FLATTEN);
+const { contours } = full;
 
 const svgDir = path.join(root, "design-assets/figma/landing-2026/show-you");
 writeFileSync(
@@ -249,26 +295,48 @@ writeFileSync(
  * section: each shape's outer edge across x = -800..800 (Figma units from the
  * section's centre), closed straight back into the section. Top contours are
  * measured from the section's top edge, bottom ones from its bottom edge.
- * Reference renders: design-assets/figma/landing-2026/show-you/blob-top.svg
- * and blob-bottom.svg. Regenerate rather than edit by hand.
+ * Reference renders (Figma's full depth):
+ * design-assets/figma/landing-2026/show-you/blob-top.svg and blob-bottom.svg.
+ * Regenerate rather than edit by hand.
+ *
+ * Both sets are Figma's outlines flattened: every distance from the
+ * section's edge, the overlaps and the drift scaled by their factor (pair
+ * each with its --show-edge-drift). BLOB_FLATTEN up to 1920 wide;
+ * BLOB_WIDE_FLATTEN beyond, where the caps scale with the width and the
+ * gentler set would read as a shelf.
  */
 
+export const BLOB_FLATTEN = ${FLATTEN};
 /** How far the Obsidian caps reach back into the section, in Figma units. */
-export const BLOB_OVERLAP = ${OVERLAP};
+export const BLOB_OVERLAP = ${flat.overlap};
 /** How far the Twilight rims reach back into the section. */
-export const BLOB_RIM_OVERLAP = ${RIM_OVERLAP};
+export const BLOB_RIM_OVERLAP = ${flat.rimOverlap};
 /** How far the bottom Twilight rim reaches back: deeper, because Figma's
  * bottom shape curves back into the section at the far left. */
-export const BLOB_BOTTOM_RIM_OVERLAP = ${BOTTOM_RIM_OVERLAP};
+export const BLOB_BOTTOM_RIM_OVERLAP = ${flat.bottomRimOverlap};
 
 export const BLOB_TOP_TWILIGHT =
-  "${contours.topTwilight}";
+  "${flat.contours.topTwilight}";
 export const BLOB_TOP_OBSIDIAN =
-  "${contours.topObsidian}";
+  "${flat.contours.topObsidian}";
 export const BLOB_BOTTOM_TWILIGHT =
-  "${contours.bottomTwilight}";
+  "${flat.contours.bottomTwilight}";
 export const BLOB_BOTTOM_OBSIDIAN =
-  "${contours.bottomObsidian}";
+  "${flat.contours.bottomObsidian}";
+
+export const BLOB_WIDE_FLATTEN = ${WIDE_FLATTEN};
+export const BLOB_WIDE_OVERLAP = ${wide.overlap};
+export const BLOB_WIDE_RIM_OVERLAP = ${wide.rimOverlap};
+export const BLOB_WIDE_BOTTOM_RIM_OVERLAP = ${wide.bottomRimOverlap};
+
+export const BLOB_WIDE_TOP_TWILIGHT =
+  "${wide.contours.topTwilight}";
+export const BLOB_WIDE_TOP_OBSIDIAN =
+  "${wide.contours.topObsidian}";
+export const BLOB_WIDE_BOTTOM_TWILIGHT =
+  "${wide.contours.bottomTwilight}";
+export const BLOB_WIDE_BOTTOM_OBSIDIAN =
+  "${wide.contours.bottomObsidian}";
 `,
 );
 console.log(

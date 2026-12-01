@@ -11,7 +11,15 @@
 // - long straight HORIZONTAL boundaries (200+ px on one row; organic crests
 //   stay flat for less), such as an exposed inner edge of a cap or rim;
 // - SQUARED corners: a flat run of 10+ px that turns abruptly steep (0.4+ px
-//   per px over the next 12 px), such as a contour flattened into a shelf;
+//   per px over the next 12 px), such as a contour flattened into a shelf.
+//   The boundary is read per column (the first change of colour from the top,
+//   or from the bottom), so where one wave leaves the frame that reading
+//   jumps to another wave far away: a turn is only steep along one curve
+//   (no jump over MAX_STEP between neighbouring columns), and a flat run on
+//   the frame's own top or bottom row is the frame cutting a curve, not a
+//   shelf. (The flattened blob, 0.6, shows both its caps in one frame far
+//   more often, which is where these readings came from; the thresholds
+//   themselves are unchanged.)
 // and for any horizontal page overflow. Exits non-zero on any finding.
 
 import { spawn } from "node:child_process";
@@ -36,6 +44,8 @@ const OBSIDIAN = [23, 23, 37];
 const TWILIGHT = [52, 52, 76];
 /** A strip at the right left alone (an overlay scrollbar, when present). */
 const SCROLLBAR = 20;
+/* The largest step between neighbouring columns that is still one curve. */
+const MAX_STEP = 40;
 
 function waitForBrowserUrl(child) {
   return new Promise((resolve, reject) => {
@@ -196,20 +206,38 @@ function straightEdges({ rows, width, height }) {
         }
         ys.push(found);
       }
-      const slope = (a, b) =>
-        a >= 0 &&
-        b >= 0 &&
-        a < width - SCROLLBAR &&
-        b < width - SCROLLBAR &&
-        ys[a] !== null &&
-        ys[b] !== null
-          ? Math.abs(ys[b] - ys[a]) / Math.abs(b - a)
-          : 0;
+      const atFrameEdge = (y) => y <= 1 || y >= height - 2;
+      // How steep the boundary turns from column a to b, along one curve: 0
+      // where the reading jumps to another curve or leaves the frame.
+      const slope = (a, b) => {
+        if (
+          a < 0 ||
+          b < 0 ||
+          a >= width - SCROLLBAR ||
+          b >= width - SCROLLBAR ||
+          ys[a] === null ||
+          ys[b] === null
+        )
+          return 0;
+        for (let k = Math.min(a, b); k < Math.max(a, b); k++)
+          if (
+            ys[k] === null ||
+            ys[k + 1] === null ||
+            atFrameEdge(ys[k + 1]) ||
+            Math.abs(ys[k + 1] - ys[k]) > MAX_STEP
+          )
+            return 0;
+        return Math.abs(ys[b] - ys[a]) / Math.abs(b - a);
+      };
       for (let x = 0; x < width; x++) {
         if (ys[x] === null) continue;
         const start = x;
         while (x + 1 < width && ys[x + 1] === ys[start]) x++;
-        if (x - start + 1 >= 10 && start < width - SCROLLBAR - 4)
+        if (
+          x - start + 1 >= 10 &&
+          start < width - SCROLLBAR - 4 &&
+          !atFrameEdge(ys[start])
+        )
           if (slope(x, x + 12) >= 0.4 || slope(start - 12, start) >= 0.4)
             findings.push(
               `squared corner (${target === 1 ? "Obsidian" : "Twilight"}) at x=${start}-${x}, y=${ys[start]}`,
