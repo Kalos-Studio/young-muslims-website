@@ -159,7 +159,7 @@ export function HistorySection() {
           {/* The two 2025 annual reports, side by side (stacked on phones). */}
           <div
             {...textRevealUnit}
-            className="mt-8 flex flex-col items-start gap-4 md:flex-row"
+            className="mt-8 flex flex-col items-start gap-4 md:flex-row md:gap-6"
           >
             {REPORTS.map((report) => (
               <StandardButton

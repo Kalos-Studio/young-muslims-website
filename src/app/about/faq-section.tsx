@@ -1,6 +1,7 @@
 import { Fragment, type ReactNode } from "react";
 
 import { Accordion } from "@/components/site/accordion";
+import { CenteredSticky } from "@/components/site/centered-sticky";
 import { ScrollDrift } from "@/components/site/scroll-drift";
 import { TextReveal } from "@/components/site/text-reveal";
 import { textRevealUnit } from "@/components/site/text-reveal-unit";
@@ -117,7 +118,8 @@ const QUESTIONS: { question: string; answer: ReactNode }[] = [
  * us" button (TextReveal); on the right seven
  * accordions, all closed at first, with dividers between. The left column
  * is `position: sticky` (never fixed: the footer's Easter egg transforms
- * the page) below the header, so it stays beside the questions as the
+ * the page) at the viewport's vertical centre (CenteredSticky, as the
+ * Contact "Get in touch" copy), so it stays beside the questions as the
  * reader scrolls through the open ones, released as the list ends. Phones
  * stack the two, with nothing pinned.
  *
@@ -152,7 +154,7 @@ export function FaqSection() {
         </ScrollDrift>
       </div>
       <div className="relative mx-auto flex max-w-360 flex-col gap-12 px-8 pt-14 pb-20 md:grid md:grid-cols-2 md:items-start md:gap-8 md:px-16 md:pt-20 xl:px-20">
-        <div className="relative md:sticky md:top-36">
+        <CenteredSticky media="(width >= 48rem)" className="relative md:sticky">
           <TextReveal className="relative">
             <h2
               id="faq-heading"
@@ -170,7 +172,7 @@ export function FaqSection() {
               className="mt-8"
             />
           </TextReveal>
-        </div>
+        </CenteredSticky>
         <div className="relative flex flex-col gap-10 text-body md:text-article-title xl:text-landing-copy">
           {QUESTIONS.map(({ question, answer }, index) => (
             <Fragment key={question}>

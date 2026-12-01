@@ -1037,7 +1037,7 @@ background years.
   2026 as four photo digits (Figma's 2x exports, the numeral cut out of each
   photo, `digit-*.webp`) over its big background year (Royal at 4%,
   `2026-watermark.svg`), and its paragraph with two `StandardButton`s, side by side
-  (stacked on phones), 16 apart: "Read the Brothers 2025 annual report" (the
+  (stacked on phones), 24 apart (16 stacked): "Read the Brothers 2025 annual report" (the
   PDF) and "Read the Sisters 2025 annual report" (the Google Drive file),
   each in a new tab. Paragraphs
   Figtree Medium, `text-body` / `text-article-title` / `text-landing-copy`.
@@ -1191,7 +1191,8 @@ sequence and the Shura handoff follow.
   of the sequence on screen. As soon as the section is out of view, or the
   reader turns back up, it takes `data-played` and drops to the static
   layout for good: its default state (the two logos side by side and the
-  copy), no pin, no runway, and the Shura section's overlap gone. The
+  copy, with the hover reveal: `data-phase` is "default" again), no pin,
+  no runway, and the Shura section's overlap gone. The
   scroll position shifts by the height that removed (`shiftScroll`, which
   carries Lenis's momentum with it), so nothing on screen moves; if the
   section is in view then, its default state fades in over
@@ -1360,8 +1361,9 @@ capped at 1440, 80 / 64 / 32 side insets.
   slightly), so the copy pins over a background that keeps moving. Static
   under reduced motion.
 - **Sticky:** from tablet the left column is `position: sticky` (never
-  fixed: the footer's Easter egg transforms the page) at `top-36` (144px,
-  47 below the 97px header), so the heading, line and button, with the
+  fixed: the footer's Easter egg transforms the page) at the viewport's
+  vertical centre (`CenteredSticky`, as the Contact "Get in touch" copy:
+  its top (viewport height − its height) / 2), so the heading, line and button, with the
   shape, stay beside the questions while the reader scrolls through open
   answers, and are released as the list ends (the grid's bottom). Phones
   stack the two, header first, 48 apart, nothing pinned.

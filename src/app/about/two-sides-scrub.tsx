@@ -179,7 +179,8 @@ type Parts = {
  * end of the sequence), and as soon as the section is out of view, or the
  * reader turns back up, the section takes `data-played` and drops to the
  * static layout for good (its default state: the two logos side by side,
- * the copy; no pin, no runway; the Shura section's overlap goes with it).
+ * the copy; no pin, no runway; the Shura section's overlap goes with it),
+ * its stage's `data-phase` back to "default", so the hover reveal works.
  * The scroll position shifts by the height that took away, so nothing on
  * screen moves (Lenis's momentum carries on). If the section is in view
  * then, its default state fades in over `--duration-two-sides-hover`.
@@ -364,6 +365,9 @@ export function TwoSidesScrub() {
       const before = shura?.getBoundingClientRect().top ?? 0;
       clear();
       section.dataset.played = "";
+      // Static from here, in its default state: the hover reveal is back.
+      const settled = one("stage");
+      if (settled) settled.dataset.phase = "default";
       const after = shura?.getBoundingClientRect().top ?? 0;
       if (box.top < window.innerHeight) shiftScroll(after - before);
       const stage = one("stage");
