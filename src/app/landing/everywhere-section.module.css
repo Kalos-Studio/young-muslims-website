@@ -19,11 +19,28 @@
 }
 
 /* A marker's 32 x 32 art box (24 x 24 pin plus its shadow), in map-frame
-   percentages; it pins on from its tip. */
+   percentages; it pins on from its tip. Laid out --everywhere-marker-
+   supersample times its size about the same tip (the margins, which resolve
+   against the map's width on both axes, as the box is square) and scaled
+   back down, as the NeighborNets map's markers are: a marker on its own
+   small layer (as each is while it pins on) is rastered at its layout size,
+   so at 1x it is rough on high-density screens. Its entrance moves only the
+   individual `translate` and `scale`, which apply after this transform. */
 .marker {
   position: absolute;
-  width: 2.2222%;
+  width: calc(
+    var(--everywhere-marker-size) * var(--everywhere-marker-supersample)
+  );
+  margin-left: calc(
+    var(--everywhere-marker-size) * (1 - var(--everywhere-marker-supersample)) /
+      2
+  );
+  margin-top: calc(
+    var(--everywhere-marker-size) * (1 - var(--everywhere-marker-supersample)) *
+      0.75
+  );
   aspect-ratio: 1;
+  transform: scale(calc(1 / var(--everywhere-marker-supersample)));
   transform-origin: 50% 75%;
 }
 

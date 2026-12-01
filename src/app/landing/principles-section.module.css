@@ -103,12 +103,15 @@
     will-change: transform, opacity;
   }
 
-  /* The title stands alone, centred in the band above the first
-     principle's peek (half its peek down the stage, pulled up by half its
-     own height; `translate` composes with the script's transform on the
-     heading copy). */
+  /* The title stands alone where Figma centres it, above the first
+     principle's peek (--principles-heading-centre down the stage, pulled up
+     by half its own height; `translate` composes with the script's
+     transform on the heading copy). Its own token, not the peek's half, so
+     raising the peek leaves it in place, clear of the header. */
   .headingBlock {
-    top: calc(var(--principles-stage-height) * var(--principles-peek) / 2);
+    top: calc(
+      var(--principles-stage-height) * var(--principles-heading-centre)
+    );
   }
 
   .headingText {

@@ -1,6 +1,16 @@
 /* Sizes and motion come from the stories tokens in globals.css
    (DESIGN-SYSTEM.md, "Stories snippet"). */
 
+/* The section's Warm Snow, ending `--stories-switcher-overlap` above its
+   foot: the NeighborNet switcher rises under that much of it, and its own
+   Warm Snow headroom (and its edges, drifting up) shows through, under the
+   headshots. */
+.backdrop {
+  position: absolute;
+  inset: 0 0 var(--stories-switcher-overlap);
+  z-index: -1;
+}
+
 /* --- The floating headshots ------------------------------------------- */
 
 /* With a fine pointer, the drift layer trails the cursor: the script sets
@@ -157,40 +167,54 @@
   justify-content: center;
 }
 
-/* The photo band, cut along a wavy bottom edge (the overlay's colour shows
-   below it). */
+/* The layered wavy edges, in one frame `--stories-pair-height` tall at the
+   photo's foot: the photo shows above the first edge, the story's colour
+   between the two, and the lighter band (Warm Snow at 10% over the colour,
+   reaching up into the frame) below the second. Mobile and tablet draw the
+   Figma story views' own pair (296:1307, 279:519; scripts/
+   story-view-edges.mjs), cropped to the frame's width as in Figma. */
 .photo {
   flex: 0 1 var(--stories-photo-height);
   min-height: var(--stories-photo-min);
   mask-image:
     linear-gradient(black, black),
-    url("../../../design-assets/figma/landing-2026/stories/edge-photo.svg");
+    url("../../../design-assets/figma/landing-2026/stories/edge-pair-photo-mobile.svg");
   mask-size:
-    100% calc(100% - var(--stories-edge-height) + var(--stories-edge-seam)),
-    100% var(--stories-edge-height);
+    100% calc(100% - var(--stories-pair-height) + var(--stories-edge-seam)),
+    100% var(--stories-pair-height);
   mask-position: top, bottom;
   mask-repeat: no-repeat;
 }
 
-/* The lighter band (Warm Snow at 10% over the colour), with a wavy top
-   edge. */
 .band {
+  top: calc(-1 * var(--stories-pair-height));
   mask-image:
-    url("../../../design-assets/figma/landing-2026/stories/edge-band.svg"),
+    url("../../../design-assets/figma/landing-2026/stories/edge-pair-band-mobile.svg"),
     linear-gradient(black, black);
   mask-size:
-    100% var(--stories-edge-height),
-    100% calc(100% - var(--stories-edge-height) + var(--stories-edge-seam));
+    100% var(--stories-pair-height),
+    100% calc(100% - var(--stories-pair-height) + var(--stories-edge-seam));
   mask-position: top, bottom;
   mask-repeat: no-repeat;
 }
 
-/* Desktop: the layered edges, the hero wave's own pair (one blob, and the
-   same blob bigger and offset below it, in one frame
-   `--stories-pair-height` tall at the photo's foot). The photo shows above
-   the smaller copy's edge; the lighter band (Warm Snow at 10%, reaching up
-   into that frame) below the bigger copy's edge; the colour between. Photos
-   with a desktop crop keep their face, 30% down, in view. */
+@media (width >= 48rem) {
+  .photo {
+    mask-image:
+      linear-gradient(black, black),
+      url("../../../design-assets/figma/landing-2026/stories/edge-pair-photo-tablet.svg");
+  }
+
+  .band {
+    mask-image:
+      url("../../../design-assets/figma/landing-2026/stories/edge-pair-band-tablet.svg"),
+      linear-gradient(black, black);
+  }
+}
+
+/* Desktop: the hero wave's own pair (one blob, and the same blob bigger and
+   offset below it). Photos with a desktop crop keep their face, 30% down,
+   in view. */
 @media (width >= 80rem) {
   .photoFramed {
     object-position: 50% 30%;
@@ -200,19 +224,12 @@
     mask-image:
       linear-gradient(black, black),
       url("../../../design-assets/figma/landing-2026/stories/edge-pair-photo.svg");
-    mask-size:
-      100% calc(100% - var(--stories-pair-height) + var(--stories-edge-seam)),
-      100% var(--stories-pair-height);
   }
 
   .band {
-    top: calc(-1 * var(--stories-pair-height));
     mask-image:
       url("../../../design-assets/figma/landing-2026/stories/edge-pair-band.svg"),
       linear-gradient(black, black);
-    mask-size:
-      100% var(--stories-pair-height),
-      100% calc(100% - var(--stories-pair-height) + var(--stories-edge-seam));
   }
 }
 

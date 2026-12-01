@@ -253,6 +253,7 @@ function Rigs() {
 export function TwoSidesSection() {
   return (
     <section
+      data-two-sides-section
       aria-labelledby="two-sides-heading"
       className={cn("relative text-brand-obsidian", styles.section)}
     >

@@ -26,9 +26,24 @@ const REPORT_URL =
 /*
  * The four shape-photos (each a tinted rim and a masked group photo,
  * composited by scripts/everywhere-assets.mjs). Desktop places them as in
- * Figma (73:164), anchored to the screen's corners; tablet (0.72x) and
- * mobile (0.6x) follow their frames' placements, bleeding off the sides.
- * `depth` scales each one's scroll and pointer drift.
+ * Figma (73:164) on a centred 1440 frame (the shapes layer below), so from
+ * 1440 up they sit at the screen's corners and below it they keep their
+ * 1440 distance from the centred text, bleeding off the sides.
+ *
+ * Below desktop, each tier's shapes are the largest that clear the text,
+ * towards the tablet (279:437) and mobile (296:1237) frames' sizes, which
+ * would overlap it as drawn: phones up to `sm` 194-208 wide (50-78% in
+ * view; the top two beside the stats; the bottom two a matched pair under
+ * the button, 208 wide and 78% in view each, centred on one line), `sm`
+ * 208-266 (89-100%; the bottom pair 208, fully in view), tablet 224-292
+ * (`md` 53-100%, the top-left bleeding where the heading meets it at 768;
+ * `lg` 97-100%). Solved over every width from 360 to 1279 (10px apart) and
+ * checked from there to 1920: each box, grown by its full scroll and
+ * pointer drift (`depth` scales both), stays 7.5px or more clear of every
+ * text line, stat and the button at every width; the top two start above
+ * the map and the
+ * bottom two end below it, the top-left overlapping the map no more than
+ * in Figma, and no two shapes meet.
  */
 const SHAPES: {
   image: StaticImageData;
@@ -39,25 +54,25 @@ const SHAPES: {
     image: shapeTopLeft,
     depth: 0.9,
     className:
-      "top-93.75 -left-31.75 w-50 md:top-11 md:-left-23 md:w-60 xl:top-29.75 xl:left-24 xl:w-83",
+      "top-78.5 -left-24.25 w-48.5 sm:top-48.5 sm:-left-7.5 sm:w-66.5 md:top-9.25 md:-left-34.5 md:w-73 lg:-left-2 xl:top-29.75 xl:left-24 xl:w-83",
   },
   {
     image: shapeTopRight,
     depth: 0.6,
     className:
-      "top-47 -right-27.25 w-52 md:top-13 md:-right-25.75 md:w-62.5 xl:top-29 xl:right-25 xl:w-86.75",
+      "top-51.75 -right-25 w-50.25 sm:top-47 sm:right-0 sm:w-53.75 md:top-13 md:-right-23.5 md:w-62.75 lg:right-0 xl:top-29 xl:right-25 xl:w-86.75",
   },
   {
     image: shapeBottomLeft,
     depth: 1,
     className:
-      "bottom-28 -left-25.5 w-51.25 md:bottom-21.25 md:-left-24.5 md:w-61.5 xl:bottom-14.5 xl:left-18.5 xl:w-85.5",
+      "bottom-14 -left-11.5 w-52 sm:left-0 md:bottom-10 md:w-67.25 xl:bottom-14.5 xl:left-18.5 xl:w-85.5",
   },
   {
     image: shapeBottomRight,
     depth: 0.75,
     className:
-      "bottom-13.25 -right-17.25 w-46.75 md:bottom-14.5 md:-right-8 md:w-56 xl:bottom-6.25 xl:right-21.5 xl:w-77.75",
+      "bottom-8 -right-11.5 w-52 sm:right-0 md:bottom-18 md:w-56 xl:bottom-6.25 xl:right-21.5 xl:w-77.75",
   },
 ];
 
@@ -176,9 +191,14 @@ export function EverywhereSection() {
                 {stat.number}
                 {stat.plus ? (
                   <>
-                    {/* A "+" in Boldonse below xl; Figma's add icon from it
-                        (the "+" stays for screen readers). */}
-                    <span className="xl:sr-only">+</span>
+                    {/* Figma's add icon at every width, as the About stats
+                        draw their "+": 60px beside the 54px number on
+                        desktop, 36px (the same ratio) beside the 32px one
+                        below. The "+" is for screen readers. */}
+                    <span className="sr-only">+</span>
+                    <span aria-hidden className="xl:hidden">
+                      <MaterialIcon name="add" size={36} />
+                    </span>
                     <span aria-hidden className="hidden xl:block">
                       <MaterialIcon name="add" size={60} />
                     </span>
@@ -242,8 +262,13 @@ export function EverywhereSection() {
         </TextReveal>
       </div>
 
-      {/* The shape-photos, above the map's fade, as in Figma. */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+      {/* The shape-photos, above the map's fade, as in Figma. From desktop
+          they're placed on a centred frame 1440 wide, or the screen's
+          width when wider (see SHAPES). */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 left-0 w-full xl:left-1/2 xl:w-360 xl:min-w-full xl:-translate-x-1/2"
+      >
         {SHAPES.map((shape, index) => (
           <div
             key={index}
@@ -256,7 +281,7 @@ export function EverywhereSection() {
                 data-everywhere="shape-art"
                 src={shape.image}
                 alt=""
-                sizes="(width >= 80rem) 350px, 260px"
+                sizes="(width >= 80rem) 350px, 300px"
                 className="h-auto w-full"
               />
             </div>

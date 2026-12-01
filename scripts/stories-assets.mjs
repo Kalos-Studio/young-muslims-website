@@ -4,10 +4,6 @@
 // - mask-*.png: each headshot's own silhouette (its alpha, in white, about
 //   300px wide), the CSS mask for its coloured hover pop, so the pop echoes
 //   that headshot's exact outline without loading the portrait twice;
-// - edge-photo.svg / edge-band.svg: masks for the story view's wavy edges,
-//   from the site's hero blob edge (Figma 27:253, as in HeroWave and the
-//   everywhere section's top edge): the photo shows above the edge; the
-//   lighter band (mirrored, for variety) shows below it;
 // - photo-rahmah-k.jpg: Rahmah's photo (design-assets/figma/stories/
 //   rahmah-photo.jpeg, a tall portrait) cropped as in the Figma story view:
 //   the two sisters among the flowers, the sign out of frame, at a 1.6:1
@@ -28,7 +24,8 @@
 //   layered edges, the hero wave's own pair (HeroWave: the photo blob and the
 //   same blob, bigger and offset below it) in one 246-unit frame: the photo
 //   shows above the smaller copy's edge, the lighter band below the bigger
-//   copy's edge, the colour between.
+//   copy's edge, the colour between. (Mobile and tablet draw the Figma
+//   story views' own pair: scripts/story-view-edges.mjs.)
 //
 //   node scripts/stories-assets.mjs [figma-photo-folder]
 import { readFileSync, writeFileSync } from "node:fs";
@@ -65,17 +62,6 @@ const blob = hero.match(/HERO_BLOB =\s*"([^"]+)"/)[1];
 const rotation = hero.match(/ROTATION = "([^"]+)"/)[1];
 const placement = `matrix(${rotation} -122.2947 -985.8739) scale(0.811688)`;
 const palePlacement = `matrix(${rotation} -377.2776 -1322.5624)`;
-const box = 'viewBox="0 984 1440 101" preserveAspectRatio="none"';
-writeFileSync(
-  `${DIR}/edge-photo.svg`,
-  `<svg xmlns="http://www.w3.org/2000/svg" ${box}><path fill="#fff" transform="${placement}" d="${blob}"/></svg>\n`,
-);
-writeFileSync(
-  `${DIR}/edge-band.svg`,
-  `<svg xmlns="http://www.w3.org/2000/svg" ${box}><defs><mask id="m" maskUnits="userSpaceOnUse" x="0" y="984" width="1440" height="101"><rect x="0" y="984" width="1440" height="101" fill="#fff"/><path fill="#000" transform="translate(1440 0) scale(-1 1) ${placement}" d="${blob}"/></mask></defs><rect x="0" y="984" width="1440" height="101" fill="#fff" mask="url(#m)"/></svg>\n`,
-);
-console.log("edge-photo.svg, edge-band.svg");
-
 const pairBox = 'viewBox="0 984 1440 246" preserveAspectRatio="none"';
 writeFileSync(
   `${DIR}/edge-pair-photo.svg`,

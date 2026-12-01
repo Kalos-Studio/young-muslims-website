@@ -105,24 +105,26 @@ The Store mobile frame (`456:3697`) also uses these mobile display and section-h
 
 These values are exact and must not be altered.
 
-| Tailwind token      | Brand name        | Value     | Intended use                         |
-| ------------------- | ----------------- | --------- | ------------------------------------ |
-| `brand-obsidian`    | Deep Obsidian     | `#171725` | General dark foundation and text     |
-| `brand-warm-snow`   | Warm Snow         | `#FCFAF8` | General light foundation             |
-| `brand-royal`       | Royal Blue        | `#234080` | General or Brothers accent and text  |
-| `brand-jade`        | Jade Foliage      | `#397451` | General or Sisters accent and text   |
-| `brand-pure-white`  | Pure White        | `#FFFFFF` | Reversed content and clean surfaces  |
-| `brothers-midnight` | Midnight Blue     | `#16294F` | Brothers dark foundation and text    |
-| `brothers-slate`    | Cool Slate        | `#99ADC8` | Brothers large fills and accents     |
-| `brothers-sky`      | Sky Blue          | `#4A90D9` | Brothers large fills and accents     |
-| `sisters-forest`    | Deep Forest Green | `#043222` | Sisters dark foundation and text     |
-| `sisters-brass`     | Warm Brass        | `#D8AA45` | Sisters large fills and accents      |
-| `sisters-buttercup` | Buttercup Yellow  | `#EBD255` | Sisters large fills and accents      |
-| `landing-cyan`      | Landing Cyan      | `#23B8C0` | Highlighted words on the homepage    |
-| `landing-blush`     | Landing Blush     | `#E3D6D6` | Homepage story-card surfaces         |
-| `landing-twilight`  | Landing Twilight  | `#34344C` | Homepage highlight-reel outer curves |
-| `landing-card-ink`  | Card Ink          | `#000000` | Homepage story-card text             |
-| `landing-pale`      | Landing Pale      | `#F7F3F0` | Pale band of the hero's bottom wave  |
+| Tailwind token               | Brand name                 | Value     | Intended use                                                          |
+| ---------------------------- | -------------------------- | --------- | --------------------------------------------------------------------- |
+| `brand-obsidian`             | Deep Obsidian              | `#171725` | General dark foundation and text                                      |
+| `brand-warm-snow`            | Warm Snow                  | `#FCFAF8` | General light foundation                                              |
+| `brand-royal`                | Royal Blue                 | `#234080` | General or Brothers accent and text                                   |
+| `brand-jade`                 | Jade Foliage               | `#397451` | General or Sisters accent and text                                    |
+| `brand-pure-white`           | Pure White                 | `#FFFFFF` | Reversed content and clean surfaces                                   |
+| `brothers-midnight`          | Midnight Blue              | `#16294F` | Brothers dark foundation and text                                     |
+| `brothers-slate`             | Cool Slate                 | `#99ADC8` | Brothers large fills and accents                                      |
+| `brothers-sky`               | Sky Blue                   | `#4A90D9` | Brothers large fills and accents                                      |
+| `sisters-forest`             | Deep Forest Green          | `#043222` | Sisters dark foundation and text                                      |
+| `sisters-brass`              | Warm Brass                 | `#D8AA45` | Sisters large fills and accents                                       |
+| `sisters-buttercup`          | Buttercup Yellow           | `#EBD255` | Sisters large fills and accents                                       |
+| `landing-cyan`               | Landing Cyan               | `#23B8C0` | Highlighted words on the homepage                                     |
+| `landing-blush`              | Landing Blush              | `#E3D6D6` | Homepage story-card surfaces                                          |
+| `landing-twilight`           | Landing Twilight           | `#34344C` | Homepage highlight-reel outer curves                                  |
+| `landing-card-ink`           | Card Ink                   | `#000000` | Homepage story-card text                                              |
+| `landing-pale`               | Landing Pale               | `#F7F3F0` | Pale band of the hero's bottom wave                                   |
+| `about-mission-shape`        | About Mission Shape        | `#24BEC7` | About mission and vision: the bigger background shape on Landing Cyan |
+| `about-mission-shape-bright` | About Mission Shape Bright | `#1DC7D0` | About mission and vision: the smaller shape over it                   |
 
 Slate, Sky, Brass, and Buttercup do not have enough contrast for normal-sized
 text on white or Warm Snow. Use them for fills, decoration, and large graphical
@@ -642,16 +644,16 @@ the hero wave.
 
 Mobile values first; tablet from `md`, desktop from `xl`:
 
-| Token                                | Mobile / tablet / desktop         | Use                                                                                                                                                                                           |
-| ------------------------------------ | --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--belonging-ring-width`             | 109.696 / 116.811 / 143.75rem     | The ring SVG (2300 Figma units) at scale 0.7631 / 0.8126 / 1                                                                                                                                  |
-| `--belonging-stage-height`           | 70.0625 / 62.8125 / 77.8125rem    | The area the ring and copy are centred in (twice the hero wave's bottom to the copy's centre)                                                                                                 |
-| `--belonging-wave-band`              | 14.5625 / 24.875 / 28.75rem       | The band the next section's top edge is drawn over                                                                                                                                            |
-| `--duration-belonging-swirl`         | 1400ms                            | Each face's stream-in. The longest path at 1440px takes this, which sets the pace; a longer on-screen path (wider screens) takes proportionally longer at that pace, shorter ones take 1400ms |
-| `--duration-belonging-swirl-fade`    | 700ms                             | Each face's fade-in, over the first half of its stream-in                                                                                                                                     |
-| `--duration-belonging-swirl-stagger` | 60ms                              | Delay between one face's stream-in and the next (about 2.5s in all at 1440: 1.4s + 19 x 60ms; a little longer on wide screens)                                                                |
-| `--ease-belonging-swirl`             | `cubic-bezier(0.3, 0.6, 0.25, 1)` | Each face's stream-in: already moving as it enters (about twice its average speed), settling softly                                                                                           |
-| `--belonging-ring-drift`             | 36deg                             | The ring's drift across the section's whole scroll, starting from zero at the handoff                                                                                                         |
+| Token                                | Mobile / tablet / desktop                      | Use                                                                                                                                                                                                                                                                |
+| ------------------------------------ | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `--belonging-ring-width`             | 109.696 / 116.811 / 143.75rem                  | The ring SVG (2300 Figma units) at scale 0.7631 / 0.8126 / 1                                                                                                                                                                                                       |
+| `--belonging-stage-height`           | 60.9375 / 62.8125 / 77.8125rem                 | The area the ring and copy are centred in (twice the hero wave's bottom to the copy's centre); on phones trimmed from 1121 to 975, the empty margin the faces never reach across the drift (they keep 16 / 24 clear); tablet and desktop have none to spare (1-16) |
+| `--belonging-wave-band`              | 8.75 / 14.9375 / 17.25rem (24.4375 above 1920) | The band the next section's top edge is drawn over: 0.6 of Figma's 233 / 398 / 460, as the show-you blob is flattened (0.85 of 460 above 1920)                                                                                                                     |
+| `--duration-belonging-swirl`         | 1400ms                                         | Each face's stream-in. The longest path at 1440px takes this, which sets the pace; a longer on-screen path (wider screens) takes proportionally longer at that pace, shorter ones take 1400ms                                                                      |
+| `--duration-belonging-swirl-fade`    | 700ms                                          | Each face's fade-in, over the first half of its stream-in                                                                                                                                                                                                          |
+| `--duration-belonging-swirl-stagger` | 60ms                                           | Delay between one face's stream-in and the next (about 2.5s in all at 1440: 1.4s + 19 x 60ms; a little longer on wide screens)                                                                                                                                     |
+| `--ease-belonging-swirl`             | `cubic-bezier(0.3, 0.6, 0.25, 1)`              | Each face's stream-in: already moving as it enters (about twice its average speed), settling softly                                                                                                                                                                |
+| `--belonging-ring-drift`             | 36deg                                          | The ring's drift across the section's whole scroll, starting from zero at the handoff                                                                                                                                                                              |
 
 ## Show you section
 
@@ -668,7 +670,7 @@ warm-to-dark handoff and the page's first deliberate parallax moment.
 generate:show-you-blob`; edit the script, not its output; reference renders `blob-top.svg` and
   `blob-bottom.svg` in `design-assets/figma/landing-2026/show-you/`): each
   shape's outer edge across the full width, so no notch, lobe or straight
-  edge shows at any width. The contours follow Figma exactly, including the bottom shape curving back into the section at the far left (visible on 1440px+ screens), where the Twilight rim shows through. Each Obsidian cap reaches 140 units back into the section, the top rim 64 and the bottom rim 134 (sized by the script for that curve-back and the drift), more than they ever move, so no straight inner edge shows. The generator refuses a contour with a vertical jump or a flattened shelf near either side, and `bun run test:show-you` (against a running server, like `test:footer`) checks the rendered blob at five widths through the whole scroll for straight vertical and horizontal edges, squared corners and page overflow. The section sits above its neighbours (`z-20`) so
+  edge shows at any width. The contours follow Figma exactly, including the bottom shape curving back into the section at the far left (visible on 1440px+ screens), where the Twilight rim shows through. **Flattened:** the site draws Figma's outlines at 0.6 of their depth (`BLOB_FLATTEN`; every distance from the section's edge, the overlaps and the drift scaled together, so every overlap check holds and is re-run at that scale): the top crest 178 (Figma 297), the bottom hang 184 (306). Above 1920 wide, where the caps scale with the width, a second set at 0.85 (`BLOB_WIDE_FLATTEN`): at 0.6 the top wave's far-left crest read as a level 205-210px shelf at 2560 (gone from 0.8). Each Obsidian cap reaches 84 units back into the section (119 in the wide set), the top rim 38 and the bottom rim 84 (sized by the script for that curve-back and the drift; the bottom rim needs all 84), more than they ever move, so no straight inner edge shows. The generator refuses a contour with a vertical jump or a flattened shelf near either side, and `bun run test:show-you` (against a running server, like `test:footer`) checks the rendered blob at five widths through the whole scroll for straight vertical and horizontal edges, squared corners and page overflow. Its corner check reads each column's boundary along one curve only: a reading that jumps more than 40px (to another wave, which the flattened blob's shorter section brings into the same frame) or a flat run on the frame's own edge is not a corner; its thresholds are unchanged, and it still fails the 0.6 shelf at 2560, removed caps, caps lifted off the section and a synthetic shelf corner. The section sits above its neighbours (`z-20`) so
   the caps can overlap them, and clips sideways only. Each cap keeps Figma's
   size up to 1440px wide and scales with the width beyond.
 - **"But it's easier to just show you."** Figtree ExtraBold in Warm Snow,
@@ -678,7 +680,12 @@ generate:show-you-blob`; edit the script, not its output; reference renders `blo
   SERVICE. TARBIYYAH., from Figma's vector rows: solid Warm Snow, outlined
   (a 1.5px Warm Snow line outside the letters), solid. Each row repeats one
   four-phrase tile (`design-assets/figma/landing-2026/show-you/`) so it never
-  shows an end, and bleeds off both sides.
+  shows an end, and bleeds off both sides. On desktop the rows start 143px
+  below the card's top, behind its middle; on phones and tablet the top row
+  tucks under the card's bottom edge, 17 / 29.5px up it, as in Figma. There
+  they hang from the section's foot (the card's bottom is the foot padding,
+  168 / 216px, up), the last row ending 42px above it, so they keep Figma's
+  overlap however tall the full-width phone card grows.
 - **The highlight-reel card** (`show-you-reel.tsx`): the Figma photo under a
   40% Obsidian overlay, the `play_arrow` Material Symbol (66px, 100px on
   desktop), "2 MIN WATCH" (the reel runs 1:55; `text-xs`, `text-body` on desktop) and "Young
@@ -721,21 +728,21 @@ generate:show-you-blob`; edit the script, not its output; reference renders `blo
 Spacing uses Tailwind's spacing scale; mobile values first, tablet from `md`,
 desktop from `xl`:
 
-| Token                                                                                            | Value                                       | Use                                                                                                                                                                                                                                                          |
-| ------------------------------------------------------------------------------------------------ | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `--show-marquee-row-height`                                                                      | 2.4593 / 3.4996 / 3.7599rem                 | One lettering row (39.35 / 55.99 / 60.16 Figma units); spacing and offsets scale with it                                                                                                                                                                     |
-| `--show-marquee-drift`                                                                           | 6                                           | Each row's drift in row heights across the section (half either side of rest): 361 / 336 / 236px                                                                                                                                                             |
-| `--spacing-show-marquee-top` / `-row-gap` / `-first-offset` / `-second-offset` / `-third-offset` | 23.829 / 1.372 / 27.698 / 42.131 / 1.617rem | Unused: theme spacing from an earlier marquee layout, superseded by the module's row-height-based placement (`--show-marquee-row-height`). Candidates for removal                                                                                            |
-| `--show-edge-drift`                                                                              | 6.875rem                                    | How far the blob's top edge rises and bottom edge falls (110px each, so the blob grows 220px); the rims move 1.5x (165px). Keep EDGE_DRIFT in scripts/blob-contours.mjs in step: it sizes the overlaps and refuses to generate if a straight edge could show |
-| `--ease-show-you`                                                                                | `cubic-bezier(0.22, 1, 0.36, 1)`            | The card's hover growth and the PLAY label's follow                                                                                                                                                                                                          |
-| `--show-reel-hover-scale`                                                                        | 1.025                                       | The card's growth on hover, before it is played                                                                                                                                                                                                              |
-| `--duration-show-reel-hover`                                                                     | 450ms                                       | The card's hover growth                                                                                                                                                                                                                                      |
-| `--duration-show-reel-follow`                                                                    | 160ms                                       | How far the PLAY label trails the pointer                                                                                                                                                                                                                    |
-| `--color-show-reel-glass` / `--color-show-reel-glass-fallback`                                   | Landing Twilight at 40% / 90%               | The playing reel's frosted frame tint, and its denser stand-in where `backdrop-filter` is unsupported                                                                                                                                                        |
-| `--blur-show-reel`                                                                               | 0.1875rem                                   | The playing reel's frame blur (3px): softens the lettering behind its letterbox bands but keeps it legible                                                                                                                                                   |
-| `--aspect-show-reel` / `--aspect-show-reel-portrait`                                             | 833 / 529, 296 / 397                        | The card's shape: landscape (tablet, desktop) and portrait (mobile)                                                                                                                                                                                          |
-| `--show-blob-top-height` / `--show-blob-bottom-height`                                           | 37.5rem / 32.5rem                           | The drawn caps (600 and 520 Figma units, including the overlap), 1:1 up to 1440px wide                                                                                                                                                                       |
-| `--show-blob-overlap`                                                                            | 8.75rem                                     | How far each Obsidian cap reaches back into the section (140 units; 9.7222% of the width once scaled)                                                                                                                                                        |
+| Token                                                                                            | Value                                              | Use                                                                                                                                                                                                                                                                         |
+| ------------------------------------------------------------------------------------------------ | -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--show-marquee-row-height`                                                                      | 2.4593 / 3.4996 / 3.7599rem                        | One lettering row (39.35 / 55.99 / 60.16 Figma units); spacing and offsets scale with it                                                                                                                                                                                    |
+| `--show-marquee-drift`                                                                           | 6                                                  | Each row's drift in row heights across the section (half either side of rest): 361 / 336 / 236px                                                                                                                                                                            |
+| `--spacing-show-marquee-top` / `-row-gap` / `-first-offset` / `-second-offset` / `-third-offset` | 23.829 / 1.372 / 27.698 / 42.131 / 1.617rem        | Unused: theme spacing from an earlier marquee layout, superseded by the module's row-height-based placement (`--show-marquee-row-height`). Candidates for removal                                                                                                           |
+| `--show-edge-drift`                                                                              | 4.125rem (5.84375rem above 1920)                   | How far the blob's top edge rises and bottom edge falls (66px each: Figma's 110 at 0.6; 93.5 in the wide set); the rims move 1.5x (99px). Keep EDGE_DRIFT in scripts/blob-contours.mjs in step: it sizes the overlaps and refuses to generate if a straight edge could show |
+| `--ease-show-you`                                                                                | `cubic-bezier(0.22, 1, 0.36, 1)`                   | The card's hover growth and the PLAY label's follow                                                                                                                                                                                                                         |
+| `--show-reel-hover-scale`                                                                        | 1.025                                              | The card's growth on hover, before it is played                                                                                                                                                                                                                             |
+| `--duration-show-reel-hover`                                                                     | 450ms                                              | The card's hover growth                                                                                                                                                                                                                                                     |
+| `--duration-show-reel-follow`                                                                    | 160ms                                              | How far the PLAY label trails the pointer                                                                                                                                                                                                                                   |
+| `--color-show-reel-glass` / `--color-show-reel-glass-fallback`                                   | Landing Twilight at 40% / 90%                      | The playing reel's frosted frame tint, and its denser stand-in where `backdrop-filter` is unsupported                                                                                                                                                                       |
+| `--blur-show-reel`                                                                               | 0.1875rem                                          | The playing reel's frame blur (3px): softens the lettering behind its letterbox bands but keeps it legible                                                                                                                                                                  |
+| `--aspect-show-reel` / `--aspect-show-reel-portrait`                                             | 833 / 529, 296 / 397                               | The card's shape: landscape (tablet, desktop) and portrait (mobile)                                                                                                                                                                                                         |
+| `--show-blob-top-height` / `--show-blob-bottom-height`                                           | 22.5rem / 19.5rem (31.875 / 27.625 above 1920)     | The drawn caps (360 and 312 units, Figma's 600 and 520 at 0.6, including the overlap), 1:1 up to 1440px wide                                                                                                                                                                |
+| `--show-blob-overlap` / `--show-blob-overlap-share`                                              | 5.25rem / 5.8333% (7.4375rem / 8.2639% above 1920) | How far each Obsidian cap reaches back into the section (84 units; its share of the width once the caps scale)                                                                                                                                                              |
 
 The video files and how they are encoded are in
 `design-assets/video-source/README.md`.
@@ -782,28 +789,67 @@ The About page's "A generation to believe in" section, under the hero
 
 ## About mission and vision
 
-The About page's mission and vision (Figma 507:402, tablet 595:1977, mobile
-596:2646), under "A generation to believe in", built in
-`src/app/about/mission-vision-section.tsx` (server).
+The About page's mission and vision (Figma 507:402, tablet 717:2363, mobile
+717:2397; the tighter redesign), under "A generation to believe in", built
+in `src/app/about/mission-vision-section.tsx` (server), with
+`mission-vision-motion.tsx` (client: the photo's cursor drift only).
 
-- **Content:** YM's official mission and vision, verbatim. Each row: its
+- **Colour:** Landing Cyan (`bg-landing-cyan`, Figma's `#23B8C0`), its text
+  Obsidian (`text-brand-obsidian`), as in Figma: 7.33:1 on the cyan. (The
+  first cut of the redesign had Warm Snow text, 2.32:1.)
+- **Content:** YM's official mission and vision, verbatim. Each block: its
   label ("Our mission" / "Our vision", Figtree Bold, `text-lead` /
-  `text-card-title` / `text-mobile-display`: Figma's 24 / 28 / 32) on the
-  left; the statement (Figtree Medium, `text-body` / `text-article-title` /
-  `text-landing-copy`) and its `StandardButton` ("Support us" → /support,
-  "Our stories" → /stories) 32 below it on the right. Obsidian on Warm Snow.
-- **Layout:** two equal columns 32 apart from tablet (Figma's 568 + 568 on
-  desktop, inset 136; 304 + 304 on tablet, inset 64); stacked on phones,
-  the label 32 above the statement, the button full width. Content caps at 1440. Rows 80 / 123 / 133 apart; top 46 / 91 / 91, foot 103 / 91 / 128,
-  Figma's own.
-- **Buttons:** the site's `StandardButton` (light), not Figma's flat Royal
-  block: it is the standard in-page CTA everywhere. It is 2px taller than
-  Figma's button (51 vs 49).
-- **Motion:** each row is a `TextReveal`, its button revealed whole. Nothing
-  else moves.
-- **Foot:** the next section's pale shape ("Built by the youth") rises
-  behind this section's foot: the section is transparent and stacked above
-  it (`relative z-10`), and does not clip.
+  `text-card-title` / `text-mobile-display`: Figma's 24 / 28 / 32), the
+  statement (Figtree Medium, `text-body` / `text-article-title` /
+  `text-landing-copy`) 32 below it, and its `StandardButton` ("Support us"
+  → /support, "Our stories" → /stories) 32 below that, full width on
+  phones.
+- **Layout:** desktop, the photo on the left (687 wide at most, 9 in,
+  standing on the section's foot; below 1440 it shrinks so the text keeps
+  its column) and the two blocks stacked on the right in 568, 96 from the
+  photo and 80 from the edge, 161 from the top and the foot, 63 apart.
+  Tablet: the blocks stacked at the top (the label in 184 beside the
+  statement, 32 apart; 68 between blocks, 64 from the top), the photo 523
+  wide under them, 79 below, round the centre (12 left of it, as in Figma),
+  its foot clipped 8 by the section. Phones: label over statement, the
+  blocks 80 apart, the photo 412 wide (wider than the screen, centred) 122
+  below, on the foot. Content caps at 1440; the section clips.
+- **Photo:** the sisters' group hug, cut out
+  (`design-assets/figma/about/mission/group.webp`, built by
+  `scripts/about-mission-assets.mjs` from Figma's 3x export of 717:2341,
+  whose image adjustments, 6% Landing Cyan tint and grain it keeps, with
+  the source cut-out's alpha). One crop for every frame.
+- **Shapes:** two copies of one organic blob behind the photo (and under
+  the text): the bigger in `about-mission-shape` (`#24BEC7`), the smaller in
+  `about-mission-shape-bright` (`#1DC7D0`), two section colours approved for
+  this redesign. Placed from the photo's top left at the frames' offsets
+  and sizes (desktop 1141 / 815 at -195, -130 and -32, 28; tablet 867 / 619
+  at -147, -99 and -23, 22; phones 815 / 581 at -178, -171 and -61, -58).
+- **Buttons:** the site's `StandardButton` (light: Obsidian, 7.33:1 on
+  the cyan), not Figma's flat Royal block: it is the standard in-page CTA
+  everywhere. It is 2px taller than Figma's button (51 vs 49).
+- **Motion:** each block is a `TextReveal`, its button revealed whole. The
+  two shapes drift clearly with the scroll (each its own `ScrollDrift`
+  layer, promoted and paint-contained): half the drift up as they enter,
+  half down as they leave, the brighter, front one further, so they part
+  as they pass. With a fine pointer, while the section is on screen, the
+  photo trails the cursor slightly (the shared `trackPointerDrift`, read
+  once a frame, eased by a compositor transition): sideways only, as it
+  stands on the section's foot. Nothing follows a touch; under reduced
+  motion nothing moves.
+
+| Token                                | Value                     | Use                                        |
+| ------------------------------------ | ------------------------- | ------------------------------------------ |
+| `--about-mission-shape-drift`        | 6rem / 8rem from desktop  | The bigger shape's scroll drift (total)    |
+| `--about-mission-shape-bright-drift` | 9rem / 12rem from desktop | The brighter shape's scroll drift (total)  |
+| `--about-mission-pointer-drift`      | 0.75rem                   | The photo's cursor drift, at screen's edge |
+| `--duration-about-mission-pointer`   | the Everywhere pointer's  | Its easing transition                      |
+| `--ease-about-mission-pointer`       | the Everywhere entrance's | Its easing                                 |
+
+- **Changed from the earlier design:** it was Obsidian text on Warm Snow
+  (transparent, stacked over the next section's pale shape), each row the
+  label and the statement in two equal columns, with no photo; now 831
+  tall on desktop, as the frame.
 
 ## About built by the youth
 
@@ -812,15 +858,8 @@ The About page's "Built by the youth. Run by the youth." section (Figma
 `src/app/about/youth-section.tsx` (server) and `youth-motion.tsx` (client:
 the motion only).
 
-- **Background shape:** Figma's large pale organic shape (534:315, vendored
-  as `design-assets/figma/about/youth/shape.svg`), drawn inline in Landing
-  Pale. Figma fills it `#F9F3ED`, which has no token; Landing Pale
-  (`#F7F3F0`) is the site's pale shape colour. Its box (from the section's
-  top left; on desktop the centred 1440 column's) is
-  `--youth-shape-left` / `-top` / `-width`; its top reaches 180 (tablet,
-  phones) / 444 (desktop) up behind Mission & Vision, which is transparent
-  and stacked above it (`relative z-10`). It bleeds off both sides; the
-  section clips sideways only.
+- **Background:** Warm Snow. The redesign dropped the pale organic shape
+  (534:315) that rose behind Mission & Vision, and its scroll drift.
 - **Copy:** the heading (Figtree ExtraBold, `text-mobile-section` /
   `text-landing-section`) and the three verbatim paragraphs (Figtree Medium,
   `text-body` / `text-article-title` / `text-landing-copy`, a line apart),
@@ -828,33 +867,35 @@ the motion only).
 - **Faces:** eight portraits in organic shapes on desktop (six on tablet and
   phones: the two beside the text drop, as in Figma), from Figma's own 3x
   exports cut out by each shape's path (`scripts/about-youth-assets.mjs`,
-  into `design-assets/figma/about/youth/`). Placed at Figma's boxes from the
-  nearer side; the lower ones from the section's foot, so they keep their
-  distance from the text however it wraps.
+  into `design-assets/figma/about/youth/`). Placed at the frames' boxes
+  from the nearer side (or the centre); the lower ones from the section's
+  foot, so they keep their distance from the text however it wraps. On
+  desktop the bearded brother beside the paragraph is placed from the
+  centre (448 right of it, Figma's), not the edge, and the sister in the
+  patterned hijab opposite sits 42 in (Figma's 51 less 9), so neither meets
+  the text, across the cursor drift, at any width down to 1280 (swept
+  every 10px from 360 to 1920: no face meets a line of the text, the
+  closest 5px at 1280; none is cut off, but for the bearded brother's
+  right 7px at 1280, none from 1294).
 - **Motion** (all compositor transforms):
-  - The shape rises `--youth-shape-drift` (64 / 96 / 120px) across the
-    section's scroll, from its Figma place, its top edge reaching further
-    into Mission & Vision; scroll-linked (the show-you mechanic), so it
-    stops when the scroll stops. It only rises, so its foot never drops
-    out of the section.
   - Each face grows in from `--youth-face-from-scale` as it fades in, one
     `--duration-youth-face-stagger` after the last (the shared shape
     entrance), and, with a fine pointer, its pointer layer trails the
     cursor by `--youth-pointer-drift` x its depth (0.7-1.2), eased by
     `--duration-youth-pointer` (the shared cursor drift, as the Everywhere
     section's shapes). Nothing follows a touch.
-- **Rhythm:** text top / foot 350 / 404 (phones), 422 / 476 (tablet), 380 /
-  586 (desktop), Figma's own; the faces sit in that space.
-- **Reduced motion:** the shape at its Figma place, the faces simply present,
-  the text instant.
+- **Rhythm:** text top / foot 357 / 324 (phones), 385 / 384 (tablet), 403 /
+  390 (desktop), the redesigned frames' own (1149 / 1092 / 1121 tall); the
+  faces sit in that space. (Before: 350 / 404, 422 / 476, 380 / 586, with
+  the pale shape; the desktop faces all sat 23 higher, and on tablet and
+  phones the faces sat further from the text.)
+- **Reduced motion:** the faces simply present, the text instant.
 
-| Token                                                                     | Value                                                                  | Use                                                 |
-| ------------------------------------------------------------------------- | ---------------------------------------------------------------------- | --------------------------------------------------- |
-| `--youth-shape-left` / `--youth-shape-top` / `--youth-shape-width`        | -22.9588 / -11.25 / 108.64124rem; desktop -14.75 / -27.75 / 138.125rem | The shape's box                                     |
-| `--youth-shape-drift`                                                     | 4 / 6 / 7.5rem                                                         | How far the shape rises across the section's scroll |
-| `--duration-youth-face` / `--youth-face-from-scale` / `--ease-youth-face` | the Everywhere shapes' 900ms / 0.92 / `--ease-everywhere-enter`        | The faces' entrance                                 |
-| `--duration-youth-face-stagger`                                           | the Everywhere stats' 140ms                                            | Between faces entering together                     |
-| `--youth-pointer-drift` / `--duration-youth-pointer`                      | the Everywhere shapes' 0.875rem / 700ms                                | The faces' cursor drift and its easing              |
+| Token                                                                     | Value                                                           | Use                                    |
+| ------------------------------------------------------------------------- | --------------------------------------------------------------- | -------------------------------------- |
+| `--duration-youth-face` / `--youth-face-from-scale` / `--ease-youth-face` | the Everywhere shapes' 900ms / 0.92 / `--ease-everywhere-enter` | The faces' entrance                    |
+| `--duration-youth-face-stagger`                                           | the Everywhere stats' 140ms                                     | Between faces entering together        |
+| `--youth-pointer-drift` / `--duration-youth-pointer`                      | the Everywhere shapes' 0.875rem / 700ms                         | The faces' cursor drift and its easing |
 
 ## About leadership
 
@@ -995,8 +1036,10 @@ background years.
   paragraph; a line (2 x 72, `bg-about-history-track` with an Obsidian fill);
   2026 as four photo digits (Figma's 2x exports, the numeral cut out of each
   photo, `digit-*.webp`) over its big background year (Royal at 4%,
-  `2026-watermark.svg`), and its paragraph with "Read the 2025 annual report"
-  (`StandardButton`, the PDF, a new tab; full width on phones). Paragraphs
+  `2026-watermark.svg`), and its paragraph with two `StandardButton`s, side by side
+  (stacked on phones), 24 apart (16 stacked): "Read the Brothers 2025 annual report" (the
+  PDF) and "Read the Sisters 2025 annual report" (the Google Drive file),
+  each in a new tab. Paragraphs
   Figtree Medium, `text-body` / `text-article-title` / `text-landing-copy`.
 - **Layout:** desktop, the heading at the left of the 1995 (inset 80), the
   1995 and its paragraph from 550 (810 wide), the line under that column's
@@ -1140,6 +1183,22 @@ sequence and the Shura handoff follow.
   scrub; the section is Figma's default frame and scrolls normally, with no
   hover reveal (no `data-phase`). The layout switch is CSS (keep its query
   in step with `PINNED_QUERY` in the scrub); the script drives nothing.
+- **Plays once** per page load, on the way down. The commit point is the
+  Shura section's top crossing the middle of the viewport on the way
+  down (a load restored further down, which the page takes back to the
+  top, never crosses it):
+  from there the scrub stops following the scroll, holding the empty end
+  of the sequence on screen. As soon as the section is out of view, or the
+  reader turns back up, it takes `data-played` and drops to the static
+  layout for good: its default state (the two logos side by side and the
+  copy, with the hover reveal: `data-phase` is "default" again), no pin,
+  no runway, and the Shura section's overlap gone. The
+  scroll position shifts by the height that removed (`shiftScroll`, which
+  carries Lenis's momentum with it), so nothing on screen moves; if the
+  section is in view then, its default state fades in over
+  `--duration-two-sides-hover`. Up or down from then on it stays static; a
+  reload (or coming back to the page) plays it again. Before the commit
+  point it scrubs both ways, as above.
 - **Touch:** no reveal; the logos stay as they are.
 
 | Token                                                                                             | Value                                   | Use                                                                                   |
@@ -1302,8 +1361,9 @@ capped at 1440, 80 / 64 / 32 side insets.
   slightly), so the copy pins over a background that keeps moving. Static
   under reduced motion.
 - **Sticky:** from tablet the left column is `position: sticky` (never
-  fixed: the footer's Easter egg transforms the page) at `top-36` (144px,
-  47 below the 97px header), so the heading, line and button, with the
+  fixed: the footer's Easter egg transforms the page) at the viewport's
+  vertical centre (`CenteredSticky`, as the Contact "Get in touch" copy:
+  its top (viewport height − its height) / 2), so the heading, line and button, with the
   shape, stay beside the questions while the reader scrolls through open
   answers, and are released as the list ends (the grid's bottom). Phones
   stack the two, header first, 48 apart, nothing pinned.
@@ -1517,18 +1577,7 @@ bottom wave (drawn by that section, above this one) hangs over its top.
 - **Watermarks:** the YM monogram (Royal) and the "ym" roundel (Jade), both
   at 4% opacity in the vendored SVGs, at their frame positions (the
   monogram right-anchored on desktop).
-- **Handoff spacing:** the show-you bottom rim reaches 306 units below that
-  section at rest and 471px at full drift, at every width up to 1440 (its
-  contour is traced from the desktop wave), and deeper beyond, where the
-  caps scale with the width (573px at 1920, 709px at 2560). The tablet and
-  mobile frames assumed a shallower wave, so their copy (309 / 267) would
-  sit under the rim. The copy therefore starts the rim's drift plus the
-  desktop frame's 64 gap below the rim's resting depth on every tier: 535px
-  up to 1440 wide, growing with the rim beyond
-  (`all-about-section.module.css`). The tiles and watermarks move down with
-  it. Tiles from 535 / 824 / 866 (desktop / tablet / mobile), giving
-  1835 / 2149px on desktop / tablet up to 1440 wide; on mobile the height
-  follows the tiles (3128px at 360, 3562px at 430).
+- **Handoff spacing:** the show-you bottom rim (flattened, 0.6) reaches 184 units below that section at rest and 283px at full drift, at every width up to 1440 (its contour is traced from the desktop wave), and deeper beyond, where the caps scale with the width (and above 1920 the wide set, 0.85, takes over). The copy starts the rim's drift (99) plus the desktop frame's 64 gap below the rim's resting depth on every tier: 347px up to 1440 wide (535 at Figma's full depth), growing with the rim beyond (`all-about-section.module.css`), so the rim at full drift stays 64 above it. The tiles move down with it, and the two watermarks sit 188px higher than their frame positions, with the copy (the lower one 343px on tablet, where the foot is shorter too), so the lower "ym" ring stays inside the section's foot across its drift (left at the frames' places, it hung past the shorter section and was clipped in a straight line). The section is 188px shorter than at full depth (1647px on desktop up to 1440 wide); its desktop columns run the same distances over that much less scroll (about 7.5% quicker) and the copy pins as long as before. Under the last tile: 112 / 96 / 174px (phones / tablet / desktop; the frames' 209 / 199 trimmed for YM where nothing drifts past ±32px; desktop's 174 holds the right column's 160px settle).
 - **Motion** (one scroll-linked value across the section's scroll, 0.5 when
   centred, where everything is at its Figma place; written straight to
   `translate3d` on layers promoted with `will-change`, no per-frame CSS
@@ -1547,16 +1596,16 @@ bottom wave (drawn by that section, above this one) hangs over its top.
   - **Reduced motion**, at any width: nothing moves or pins; everything sits
     at its Figma place.
 
-| Token                                                             | Value                         | Use                                                                                                                                                                         |
-| ----------------------------------------------------------------- | ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--all-about-column-rise`                                         | 11.25rem                      | Desktop left column: rises 180px either side of its place (360px in all)                                                                                                    |
-| `--all-about-column-tuck`                                         | 27.5rem                       | Desktop right column: starts 440px above its place, under the blob's bottom wave as the section enters, and descends to it at the centred point                             |
-| `--all-about-column-settle`                                       | 10rem                         | Desktop right column: carries on to 160px below its place, inside the 174px under the last tile, so it never crosses into the next section                                  |
-| `--all-about-mark-drift`                                          | 6rem                          | Desktop watermarks: rise 96px in all, half either side                                                                                                                      |
-| `--all-about-tablet-card-drift` / `--all-about-tablet-mark-drift` | 4rem / 8rem                   | Tablet depth parallax: tiles and watermarks lag the scroll by 64px / 128px in all, half either side                                                                         |
-| `--all-about-wave-depth-base` / `--all-about-wave-depth`          | 19.125rem / max(base, 21.25%) | The show-you rim's resting depth over this section: 306 units, 1:1 up to 1440 wide, then 21.25% of the width. Width-relative, so padding and margin only                    |
-| `--all-about-wave-clearance`                                      | 14.3125rem                    | How far below that depth the copy starts: the rim's 165px drift plus the desktop frame's 64px gap (535px in all up to 1440)                                                 |
-| `--aspect-all-about-tile`                                         | 298 / 482                     | A tile's Figma shape; mobile tiles scale with the content width at this ratio (296 x 479 at 360, 366 x 592 at 430, at most 384 wide) so their photos keep their proportions |
+| Token                                                             | Value                                                        | Use                                                                                                                                                                              |
+| ----------------------------------------------------------------- | ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--all-about-column-rise`                                         | 11.25rem                                                     | Desktop left column: rises 180px either side of its place (360px in all)                                                                                                         |
+| `--all-about-column-tuck`                                         | 27.5rem                                                      | Desktop right column: starts 440px above its place, under the blob's bottom wave as the section enters, and descends to it at the centred point                                  |
+| `--all-about-column-settle`                                       | 10rem                                                        | Desktop right column: carries on to 160px below its place, inside the 174px under the last tile, so it never crosses into the next section                                       |
+| `--all-about-mark-drift`                                          | 6rem                                                         | Desktop watermarks: rise 96px in all, half either side                                                                                                                           |
+| `--all-about-tablet-card-drift` / `--all-about-tablet-mark-drift` | 4rem / 8rem                                                  | Tablet depth parallax: tiles and watermarks lag the scroll by 64px / 128px in all, half either side                                                                              |
+| `--all-about-wave-depth-base` / `--all-about-wave-depth`          | 11.5rem / max(base, 12.75%) (16.25rem / 18.0625% above 1920) | The show-you rim's resting depth over this section: 184 units (Figma's 306 at 0.6), 1:1 up to 1440 wide, then its share of the width. Width-relative, so padding and margin only |
+| `--all-about-wave-clearance`                                      | 10.1875rem (12.765625rem above 1920)                         | How far below that depth the copy starts: the rim's 99px drift plus the desktop frame's 64px gap (347px in all up to 1440)                                                       |
+| `--aspect-all-about-tile`                                         | 298 / 482                                                    | A tile's Figma shape; mobile tiles scale with the content width at this ratio (296 x 479 at 360, 366 x 592 at 430, at most 384 wide) so their photos keep their proportions      |
 
 ## Principles section
 
@@ -1588,8 +1637,7 @@ built in `src/app/landing/principles-section.tsx` with its motion in
   sticks to the viewport (`position: sticky`, not fixed: the footer Easter
   egg transforms the page wrapper) and the runway's scroll scrubs the reveal
   (Motion `useScroll` across the section; Lenis drives the real scroll, so
-  no Lenis code is involved). The heading opens on Warm Snow with Tarbiyyah
-  peeking from below; Tarbiyyah rises to full, and the heading turns light
+  no Lenis code is involved). The heading opens on Warm Snow, where Figma centres it (`--principles-heading-centre`), with Tarbiyyah peeking from halfway down below it; Tarbiyyah rises to full, and the heading turns light
   where the photo reaches it. Each later principle rises over the one before
   until only that one's strip shows at the top: its word, centred, over a
   slice of its photo. Once the collapse is complete, a 40% Obsidian scrim
@@ -1624,23 +1672,24 @@ built in `src/app/landing/principles-section.tsx` with its motion in
 
 Mobile values first; tablet and desktop from `md`:
 
-| Token                                                        | Value                                               | Use                                                                                                                                                                                      |
-| ------------------------------------------------------------ | --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--principles-stage-height`                                  | 100dvh                                              | The pinned stage, as the sticky hero                                                                                                                                                     |
-| `--principles-strip-max`                                     | 6.25rem / 10.4375rem                                | A strip's height: 100px on mobile, Figma's 167px from `md`                                                                                                                               |
-| `--principles-strip`                                         | min(max, room / 3)                                  | The strip: its max, or less on short screens, so the header clearance and three strips end the strip gap above the last word                                                             |
-| `--principles-header-clearance`                              | 5rem / 6.0625rem                                    | The strips stack below the fixed header (80 / 97px); the first strip's band includes it                                                                                                  |
-| `--principles-strip-gap`                                     | 1.5rem                                              | The least space between the last strip and the last principle's word                                                                                                                     |
-| `--principles-content-bottom`                                | 5.375rem / clamp(3rem, stage - 52.5rem, 11.5625rem) | How far the button sits above a panel's foot: Figma's 86px on mobile; 185px from `md` at a 1024px stage, closing to 48px on shorter ones                                                 |
-| `--principles-content-height` / `--principles-content-reach` | 13.6875rem / bottom + height                        | The tallest word-to-button block (219px), and how far its top sits above the foot                                                                                                        |
-| `--principles-peek`                                          | 0.6436                                              | Where the first principle peeks from as the section arrives (Figma y 659 of 1024)                                                                                                        |
-| `--principles-rise`                                          | 0.65                                                | Stage heights of scroll for the first principle to rise to full                                                                                                                          |
-| `--principles-step`                                          | 0.75                                                | Stage heights of scroll for each later principle to rise and collapse the one before                                                                                                     |
-| `--principles-hold`                                          | 0.5                                                 | Stage heights of scroll held after each principle, fully revealed (a long beat before the next takes over)                                                                               |
-| `--principles-scrim-fade`                                    | 0.6                                                 | A fresh strip's scrim waits for its collapse to finish, then fades in over this share of the hold after it (0.09 stage heights, about 92px of scroll at 1024 tall)                       |
-| `--principles-runway`                                        | stage x (rise + 4 holds + 3 steps)                  | The pinned scroll: 4.9 stages, so the section is 5.9 stages tall (6042px at 1024 tall, 4980px at 844)                                                                                    |
-| `--principles-photo-shift`                                   | 0.5625                                              | How far a collapsing principle's photo slides up (Figma 576 of 1024), so its strip shows the heart of it                                                                                 |
-| `--principles-photo-lower-sustainability` / `-impact`        | 0.2 / 0.16                                          | Sustainability and Societal Impact (`lowerPhoto`): drawn from their top and lowered this share of the stage on the pinned panels from tablet up, so their faces clear the earlier strips |
+| Token                                                        | Value                                               | Use                                                                                                                                                                                                    |
+| ------------------------------------------------------------ | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `--principles-stage-height`                                  | 100dvh                                              | The pinned stage, as the sticky hero                                                                                                                                                                   |
+| `--principles-strip-max`                                     | 6.25rem / 10.4375rem                                | A strip's height: 100px on mobile, Figma's 167px from `md`                                                                                                                                             |
+| `--principles-strip`                                         | min(max, room / 3)                                  | The strip: its max, or less on short screens, so the header clearance and three strips end the strip gap above the last word                                                                           |
+| `--principles-header-clearance`                              | 5rem / 6.0625rem                                    | The strips stack below the fixed header (80 / 97px); the first strip's band includes it                                                                                                                |
+| `--principles-strip-gap`                                     | 1.5rem                                              | The least space between the last strip and the last principle's word                                                                                                                                   |
+| `--principles-content-bottom`                                | 5.375rem / clamp(3rem, stage - 52.5rem, 11.5625rem) | How far the button sits above a panel's foot: Figma's 86px on mobile; 185px from `md` at a 1024px stage, closing to 48px on shorter ones                                                               |
+| `--principles-content-height` / `--principles-content-reach` | 13.6875rem / bottom + height                        | The tallest word-to-button block (219px), and how far its top sits above the foot                                                                                                                      |
+| `--principles-peek`                                          | 0.5                                                 | Where the first principle peeks from as the section arrives: halfway down (Figma's 0.6436, y 659 of 1024, raised for YM so the first principle reads with the heading, without the empty band between) |
+| `--principles-heading-centre`                                | 0.3218                                              | Where the pinned heading's centre sits: half Figma's peek, so it stays clear of the header whatever the peek                                                                                           |
+| `--principles-rise`                                          | 0.65                                                | Stage heights of scroll for the first principle to rise to full                                                                                                                                        |
+| `--principles-step`                                          | 0.75                                                | Stage heights of scroll for each later principle to rise and collapse the one before                                                                                                                   |
+| `--principles-hold`                                          | 0.5                                                 | Stage heights of scroll held after each principle, fully revealed (a long beat before the next takes over)                                                                                             |
+| `--principles-scrim-fade`                                    | 0.6                                                 | A fresh strip's scrim waits for its collapse to finish, then fades in over this share of the hold after it (0.09 stage heights, about 92px of scroll at 1024 tall)                                     |
+| `--principles-runway`                                        | stage x (rise + 4 holds + 3 steps)                  | The pinned scroll: 4.9 stages, so the section is 5.9 stages tall (6042px at 1024 tall, 4980px at 844)                                                                                                  |
+| `--principles-photo-shift`                                   | 0.5625                                              | How far a collapsing principle's photo slides up (Figma 576 of 1024), so its strip shows the heart of it                                                                                               |
+| `--principles-photo-lower-sustainability` / `-impact`        | 0.2 / 0.16                                          | Sustainability and Societal Impact (`lowerPhoto`): drawn from their top and lowered this share of the stage on the pinned panels from tablet up, so their faces clear the earlier strips               |
 
 ## Everywhere section
 
@@ -1658,8 +1707,10 @@ with its motion in `everywhere-motion.tsx`.
   `TextReveal`; the closing line and "See our impact", a `StandardButton`
   that opens the 2025 annual report PDF in a new tab (full width on mobile).
 - **Stats:** 200+ NeighborNets, 26 States, 10,000s of young Muslims, in
-  Boldonse Royal (`text-stat` on desktop with Figma's 60px `add` icon;
-  `text-mobile-display` with a "+" below `xl`) over `text-lead` /
+  Boldonse Royal (`text-stat` on desktop, `text-mobile-display` below),
+  the "+" Figma's `add` icon at every width (60px on desktop, 36px below: the
+  same ratio to the number; as the About stats draw theirs; the tablet and
+  mobile frames' Boldonse "+" read differently from desktop's) over `text-lead` /
   `text-body` SemiBold labels. A row from tablet (on desktop at Figma's 323
   and 223 gaps), a column on mobile.
 - **Map:** a static image of the globe (`map.jpg`, the map clipped to the
@@ -1671,10 +1722,25 @@ with its motion in `everywhere-motion.tsx`.
   markers' positions are generated as percentages into
   `everywhere-markers.module.css`, numbered left to right.
 - **Shape-photos:** four, each a tinted rim and a masked group photo
-  composited into one image by the same script. On desktop at their Figma
-  places, anchored to the screen's corners and drawn above the map's fade;
-  on tablet (0.72x) and mobile (0.6x) at their frames' places, bleeding off
-  the sides.
+  composited into one image by the same script, drawn above the map's
+  fade. On desktop at their Figma places on a centred frame 1440 wide (or
+  the screen's width, when wider): from 1440 up they sit at the screen's
+  corners; between 1280 and 1440 they keep their 1440 distance from the
+  centred text and bleed off the sides instead of sliding over it.
+  Below desktop, each tier's shapes are the largest that clear the text,
+  towards the tablet and mobile frames' sizes (which, as drawn, overlap
+  the stats and subline). Widths, then share in view (top-left / top-right
+  / bottom-left / bottom-right): phones to `sm` 194 / 201 / 208 / 208px,
+  50 / 50 / 78 / 78% (the bottom two a matched pair, the same size, bleed
+  and share, their centres on one line); `sm` 266 / 215 / 208 / 208, 89 /
+  100 / 100 / 100%;
+  `md` 292 / 251 / 269 / 224, 53 / 63 / 100 / 100% (the top-left bleeds
+  where the heading meets it at 768); `lg` the same sizes, 97 / 100 / 100
+  / 100%. They were solved over every width from 360 to 1279, 10px
+  apart, and checked to 1920: each box, grown by its full scroll and
+  pointer drift, stays 7.5px or more clear of every text line, stat and
+  the button at every width; the top two start above the map and the
+  bottom two end below it, and no two shapes meet.
 - **Motion,** all on the compositor (one-shot Web Animations of transform and
   opacity, created paused on their first frame and played as each part
   comes 15% into view; scroll parallax written straight to `translate3d`; no
@@ -1727,6 +1793,13 @@ mobile frames), built in `src/app/landing/people-stories-section.tsx`,
   0.489 / 0.674 / 1. On mobile three sit above the copy and three below. On
   desktop the two right-hand headshots are placed from the right edge, so
   they stay on screen down to 1280.
+  The NeighborNet switcher below rises under the field's empty foot by
+  `--stories-switcher-overlap` (84 / 136 / 92px), inside its own Warm Snow
+  headroom: this section paints above it (`z-1`, under the everywhere
+  section's `z-10`), its own Warm Snow stopping that far above its foot, so
+  the headshots, their pops and floats stay on top while the switcher's
+  edges drift up behind them (at least 25px clear of the lowest headshot
+  while it is on screen, at 1440 x 1300; more on shorter screens).
 - **Motion:** the shared shape motion (`src/lib/shape-motion.ts`, also used
   by the everywhere section): each headshot grows and fades in on entering
   view and, with a fine pointer, drifts towards the cursor; a slow CSS float
@@ -1764,17 +1837,25 @@ mobile frames), built in `src/app/landing/people-stories-section.tsx`,
   wider desktop crop each (art-directed from `xl`), 2.4:1 with the face 30%
   down and shown at `object-position: 50% 30%`, keeping the face above the
   wavy edge at any desktop band height.
-- **Layered edges (desktop):** the hero wave's own pair, as in `HeroWave`:
-  one blob, and the same blob bigger and offset below it, drawn in one frame
-  `--stories-pair-height` tall at the photo's foot (masks `edge-pair-photo`
-  and `edge-pair-band`). The photo shows above the smaller copy's edge, the
-  random colour between the two, and the lighter band (Warm Snow at 10% over
-  the colour) below the bigger copy's edge: the site's two-tone layered
-  depth, with no new shade. Tablet and mobile keep their single-edge masks.
-  The photo band is cut along a wavy edge, then the colour with a lighter band (Warm Snow at 10%) under
-  a mirrored wavy edge (both edges the site's hero-blob edge, as masks), the
-  quote mark (Figma's vector, white at 6%), the pull-quote, the narrative and
-  the attribution. Desktop sets the quote beside the narrative; tablet stacks
+- **Layered edges:** two wavy edges in one frame `--stories-pair-height`
+  tall at the photo's foot: the photo shows above the first, the random
+  colour between the two, and the lighter band (Warm Snow at 10% over the
+  colour) below the second: the site's two-tone layered depth, with no new
+  shade. Desktop draws the hero wave's own pair, as in `HeroWave` (one blob,
+  and the same blob bigger and offset below it; masks `edge-pair-photo` and
+  `edge-pair-band`). Tablet and mobile draw the Figma story views' own pair
+  (279:519, 296:1307: the colour's blob and the band's, at Figma's places,
+  cropped to the frame's width; masks `edge-pair-*-tablet` / `-mobile`, from
+  `scripts/story-view-edges.mjs`), so the two edges follow each other as in
+  Figma. (They had two unrelated single-edge masks, the band's a mirrored
+  hero edge, so its wave never followed the photo's.) Every story uses the
+  same pair, as on desktop (Figma draws Mustafa's views with an arc of its
+  own). Then the quote mark (Figma's vector, white at 6%), the pull-quote,
+  the narrative and the attribution. On mobile and tablet the quote mark sits
+  with the quote as in Figma (98 / 146 wide, its top 38 / 70 above the
+  quote's, at the text's left edge, behind the text), and the text starts
+  Figma's 34 / 60 below the photo's foot; the story is centred in whatever
+  room the screen leaves, the mark moving with it. Desktop sets the quote beside the narrative; tablet stacks
   them (the quote centred); mobile centres everything, with a full-width
   button. The close button is the site's shared `.ym-close` (Material
   `close` on a white square, turning 90deg on hover, as in the menu; no turn
@@ -1783,17 +1864,17 @@ mobile frames), built in `src/app/landing/people-stories-section.tsx`,
   sliding; the overlay opens and closes at once. The DOM is the same either
   way, so the server and client agree.
 
-| Token                                                                        | Value                            | Use                                                                                                                                                       |
-| ---------------------------------------------------------------------------- | -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--duration-stories-shape` / `--stories-shape-from-scale`                    | 900ms / 0.92                     | A headshot's grow-and-fade entrance (the everywhere section's values)                                                                                     |
-| `--stories-pointer-drift` / `--duration-stories-pointer`                     | 0.875rem / 700ms                 | A headshot's furthest drift towards the cursor (times its depth), and how long it trails                                                                  |
-| `--stories-float-distance` / `--duration-stories-float`                      | 0.5rem / 6s                      | The idle float's rise and period (each headshot 0.9 to 1.2 times it, out of step)                                                                         |
-| `--stories-pop-size` / `--stories-pop-from-scale` / `--duration-stories-pop` | 135% / 0.74 / 420ms              | The pop's size behind the headshot (1.35x, subtler than Figma's 1.54x), its resting scale (about 1 / 1.35, hidden behind the portrait), and its slide-out |
-| `--ease-stories`                                                             | `cubic-bezier(0.22, 1, 0.36, 1)` | The pop, the drift and the content fade                                                                                                                   |
-| `--stories-photo-height` / `--stories-photo-min`                             | 22rem / 28rem / 37.5rem; 6.25rem | The story view's photo band at most (mobile / tablet / desktop), and at least when the text needs the room                                                |
-| `--stories-edge-height` / `--stories-edge-seam`                              | max(2.5rem, 4.5vw rounded) / 1px | The wavy edges' height, and their masks' overlap so no hairline shows                                                                                     |
-| `--stories-pair-height`                                                      | min(11vw, 14dvh), rounded        | Desktop's layered-edge frame (143px at 1440 x 1024, 101px at 1280 x 720)                                                                                  |
-| `--duration-stories-fade`                                                    | 400ms                            | The story's content fading in once covered, and out before the blob leaves                                                                                |
+| Token                                                                        | Value                                        | Use                                                                                                                                                       |
+| ---------------------------------------------------------------------------- | -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--duration-stories-shape` / `--stories-shape-from-scale`                    | 900ms / 0.92                                 | A headshot's grow-and-fade entrance (the everywhere section's values)                                                                                     |
+| `--stories-pointer-drift` / `--duration-stories-pointer`                     | 0.875rem / 700ms                             | A headshot's furthest drift towards the cursor (times its depth), and how long it trails                                                                  |
+| `--stories-float-distance` / `--duration-stories-float`                      | 0.5rem / 6s                                  | The idle float's rise and period (each headshot 0.9 to 1.2 times it, out of step)                                                                         |
+| `--stories-pop-size` / `--stories-pop-from-scale` / `--duration-stories-pop` | 135% / 0.74 / 420ms                          | The pop's size behind the headshot (1.35x, subtler than Figma's 1.54x), its resting scale (about 1 / 1.35, hidden behind the portrait), and its slide-out |
+| `--ease-stories`                                                             | `cubic-bezier(0.22, 1, 0.36, 1)`             | The pop, the drift and the content fade                                                                                                                   |
+| `--stories-photo-height` / `--stories-photo-min`                             | 21.875rem / 30.25rem / 37.5rem; 6.25rem      | The story view's photo band at most (mobile / tablet / desktop), and at least when the text needs the room                                                |
+| `--stories-edge-seam`                                                        | 1px                                          | The wavy edges' masks' overlap with the plain part, so no hairline shows                                                                                  |
+| `--stories-pair-height`                                                      | min(22.5vw / 18.49vw / 11vw, 14dvh), rounded | The layered edges' frame (mobile / tablet / desktop): 81px at 360, 142px at 768, 143px at 1440 x 1024, 101px at 1280 x 720                                |
+| `--duration-stories-fade`                                                    | 400ms                                        | The story's content fading in once covered, and out before the blob leaves                                                                                |
 
 ## Stories gallery
 
@@ -3040,20 +3121,21 @@ shape and their motion), styled by `neighbornets-section.module.css`.
   (CSS, under `prefers-reduced-motion: reduce`). The DOM is the same either
   way, so the server and client agree.
 
-| Token                                                              | Value                                               | Use                                                                                                                                      |
-| ------------------------------------------------------------------ | --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `--aspect-neighbornets-tile`                                       | 484 / 547.6                                         | The photo tile                                                                                                                           |
-| `--neighbornets-tile-width`                                        | min(100vw, 30.25rem); min(50vw, 30.25rem); 30.25rem | The tile: the desktop tile at most, scaled down proportionally                                                                           |
-| `--neighbornets-tile-top`                                          | 5rem; max(1rem, 50dvh - tile width x 0.5657)        | Where the tile pins: under the header on mobile, centred in the viewport from tablet                                                     |
-| `--neighbornets-edge-height`                                       | clamp(4rem, 7.5vw rounded, 7rem)                    | The background shape's caps (the hero pair's 246-unit frame)                                                                             |
-| `--neighbornets-edge-drift` / `--neighbornets-edge-headroom`       | 6.875rem / 1.5 x drift + 0.5rem                     | How far the Obsidian edges drift outward (110px, as show-you; the bigger copies 1.5x, 165px), and the Warm Snow room kept for it (173px) |
-| `--neighbornets-edge-seam`                                         | 1px                                                 | The content mask's overlap, so no hairline shows                                                                                         |
-| `--neighbornets-name-step` / `--neighbornets-name-inset`           | 26.5rem / tile width x 0.448                        | Mobile: the names' spacing, and the tile's name slot (217 / 484 of the tile down)                                                        |
-| `--neighbornets-name-top` / `--neighbornets-names-end`             | tile top + name inset / tile width x 0.6834 - 3rem  | Mobile: where a name sticks, and the list's end below the last step                                                                      |
-| `--neighbornets-slide` / `--neighbornets-reveal-from-scale`        | 5rem / 0.94                                         | The switch: how far the old card and shape slide right, and the scale the new ones expand from                                           |
-| `--duration-neighbornets-slide` / `--duration-neighbornets-reveal` | 380ms / 600ms                                       | The switch: the old card and shape sliding out (snappy), and the new ones expanding in                                                   |
-| `--neighbornets-shape-drift`                                       | 3rem                                                | The tile's shape's scroll drift across the section                                                                                       |
-| `--ease-neighbornets`                                              | `cubic-bezier(0.33, 1, 0.68, 1)`                    | The switch (an ease-out cubic, so the expand-in reads across it)                                                                         |
+| Token                                                              | Value                                               | Use                                                                                                                                                                                                                                                              |
+| ------------------------------------------------------------------ | --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--aspect-neighbornets-tile`                                       | 484 / 547.6                                         | The photo tile                                                                                                                                                                                                                                                   |
+| `--neighbornets-tile-width`                                        | min(100vw, 30.25rem); min(50vw, 30.25rem); 30.25rem | The tile: the desktop tile at most, scaled down proportionally                                                                                                                                                                                                   |
+| `--neighbornets-tile-top`                                          | 5rem; max(1rem, 50dvh - tile width x 0.5657)        | Where the tile pins: under the header on mobile, centred in the viewport from tablet                                                                                                                                                                             |
+| `--neighbornets-edge-height`                                       | clamp(4rem, 7.5vw rounded, 7rem)                    | The background shape's caps (the hero pair's 246-unit frame)                                                                                                                                                                                                     |
+| `--neighbornets-edge-drift` / `--neighbornets-edge-headroom`       | 6.875rem / 1.5 x drift + 0.5rem                     | How far the Obsidian edges drift outward (110px, as show-you; the bigger copies 1.5x, 165px), and the Warm Snow room kept for it (173px)                                                                                                                         |
+| `--neighbornets-edge-seam`                                         | 1px                                                 | The content mask's overlap, so no hairline shows                                                                                                                                                                                                                 |
+| `--stories-switcher-overlap`                                       | 5.25 / 8.5 / 5.75rem                                | How far the section rises under the stories snippet's empty foot (within its headroom), the stories section painting above it with its Warm Snow ending there: the lowest headshot sits 128 / 154 / 159px above the shape's crest at rest (from 212 / 290 / 251) |
+| `--neighbornets-name-step` / `--neighbornets-name-inset`           | 26.5rem / tile width x 0.448                        | Mobile: the names' spacing, and the tile's name slot (217 / 484 of the tile down)                                                                                                                                                                                |
+| `--neighbornets-name-top` / `--neighbornets-names-end`             | tile top + name inset / tile width x 0.6834 - 3rem  | Mobile: where a name sticks, and the list's end below the last step                                                                                                                                                                                              |
+| `--neighbornets-slide` / `--neighbornets-reveal-from-scale`        | 5rem / 0.94                                         | The switch: how far the old card and shape slide right, and the scale the new ones expand from                                                                                                                                                                   |
+| `--duration-neighbornets-slide` / `--duration-neighbornets-reveal` | 380ms / 600ms                                       | The switch: the old card and shape sliding out (snappy), and the new ones expanding in                                                                                                                                                                           |
+| `--neighbornets-shape-drift`                                       | 3rem                                                | The tile's shape's scroll drift across the section                                                                                                                                                                                                               |
+| `--ease-neighbornets`                                              | `cubic-bezier(0.33, 1, 0.68, 1)`                    | The switch (an ease-out cubic, so the expand-in reads across it)                                                                                                                                                                                                 |
 
 ## Blob reveal
 

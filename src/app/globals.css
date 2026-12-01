@@ -801,10 +801,15 @@
      bleeds off both sides of narrow screens. */
   --belonging-ring-width: 109.696rem;
   /* The area the ring and copy are centred in: from the hero wave's bottom
-     edge, twice the distance to the copy's centre in each frame. */
-  --belonging-stage-height: 70.0625rem;
-  /* The band under the stage that holds the waves into the next section. */
-  --belonging-wave-band: 14.5625rem;
+     edge, twice the distance to the copy's centre in each frame. On phones
+     trimmed from Figma's 1121 to 975, the empty margin the ring's faces
+     never reach (they come within 89 / 97 of its edges across the whole
+     drift; this leaves 16 / 24); tablet and desktop have none to spare. */
+  --belonging-stage-height: 60.9375rem;
+  /* The band under the stage that holds the waves into the next section:
+     0.6 of Figma's (233 / 398 / 460), as the show-you blob is flattened
+     (BLOB_FLATTEN). */
+  --belonging-wave-band: 8.75rem;
   /* Ring motion. The stream-in plays once, on a timer, when the section
      enters view: one after another, the faces enter from beyond the right
      edge and sweep along the oval into place, fading in as they come. After
@@ -823,7 +828,7 @@
   :root {
     --belonging-ring-width: 116.811rem;
     --belonging-stage-height: 62.8125rem;
-    --belonging-wave-band: 24.875rem;
+    --belonging-wave-band: 14.9375rem;
   }
 }
 
@@ -831,7 +836,7 @@
   :root {
     --belonging-ring-width: 143.75rem;
     --belonging-stage-height: 77.8125rem;
-    --belonging-wave-band: 28.75rem;
+    --belonging-wave-band: 17.25rem;
   }
 }
 
@@ -871,13 +876,15 @@
      in the three frames). Row spacing, tile spacing and offsets are fixed
      multiples of it, so the marquee scales as one. */
   --show-marquee-row-height: 2.4593rem;
-  /* The blob's caps (show-you-blob.ts): the top one is 600 units tall and
-     the bottom one 520, each including the 140 units it reaches back into
-     the section (more than --show-edge-drift moves it); 1:1 up to 1440px
-     wide. */
-  --show-blob-top-height: 37.5rem;
-  --show-blob-bottom-height: 32.5rem;
-  --show-blob-overlap: 8.75rem;
+  /* The blob's caps (show-you-blob.ts), Figma's flattened to 0.6
+     (BLOB_FLATTEN): the top one is 360 units tall and the bottom one 312,
+     each including the 84 units it reaches back into the section (more than
+     --show-edge-drift moves it); 1:1 up to 1440px wide, then scaling with
+     the width (the overlap then its share of it). */
+  --show-blob-top-height: 22.5rem;
+  --show-blob-bottom-height: 19.5rem;
+  --show-blob-overlap: 5.25rem;
+  --show-blob-overlap-share: 5.8333%;
   /* Scroll-linked parallax across the section's scroll (from its top
      entering the viewport to its bottom leaving). Each marquee row drifts
      this many row heights in all, half either side of its Figma place;
@@ -887,9 +894,10 @@
   /* The blob breathes outward: its top edge rises by this over the first
      half of the section's scroll and its bottom edge falls by this over the
      second (the Twilight rims move half as much again). Keep it in step with EDGE_DRIFT in
-     scripts/blob-contours.mjs, which sizes the overlaps for it and refuses
-     to generate if any straight inner edge could show. */
-  --show-edge-drift: 6.875rem;
+     scripts/blob-contours.mjs (110 there, scaled by BLOB_FLATTEN: 66),
+     which sizes the overlaps for it and refuses to generate if any straight
+     inner edge could show. */
+  --show-edge-drift: 4.125rem;
   /* The card grows by this on hover, before it is played. */
   --show-reel-hover-scale: 1.025;
   --duration-show-reel-hover: 450ms;
@@ -957,20 +965,9 @@
 /*
  * About "Built by the youth" tokens (Figma 529:233, tablet 595:1993, mobile
  * 596:2662). Documented in DESIGN-SYSTEM.md under "About built by the
- * youth". Mobile values first; tablet from `md`, desktop from `xl`.
+ * youth".
  */
 :root {
-  /* The pale background shape (534:315; 2210 x 1724 on desktop, 1738.26 x
-     1356 on tablet and phones, the same shape): its box from the section's
-     top left (desktop: from the centred 1440 column), reaching 180 / 444
-     above the section, into Mission & Vision. */
-  --youth-shape-left: -22.9588rem;
-  --youth-shape-top: -11.25rem;
-  --youth-shape-width: 108.64124rem;
-  /* Scroll-linked: across the section's scroll (its top entering the
-     viewport to its bottom leaving) the shape rises this far from its Figma
-     place, its top edge reaching further up into Mission & Vision. */
-  --youth-shape-drift: 4rem;
   /* The faces' entrance and cursor drift: the Everywhere section's shapes'
      (the shared shape motion), the faces entering one after another. */
   --duration-youth-face: var(--duration-everywhere-shape);
@@ -979,21 +976,6 @@
   --duration-youth-face-stagger: var(--duration-everywhere-stat-stagger);
   --youth-pointer-drift: var(--everywhere-pointer-drift);
   --duration-youth-pointer: var(--duration-everywhere-pointer);
-}
-
-@media (width >= 48rem) {
-  :root {
-    --youth-shape-drift: 6rem;
-  }
-}
-
-@media (width >= 80rem) {
-  :root {
-    --youth-shape-left: -14.75rem;
-    --youth-shape-top: -27.75rem;
-    --youth-shape-width: 138.125rem;
-    --youth-shape-drift: 7.5rem;
-  }
 }
 
 /*
@@ -1056,6 +1038,35 @@
   /* The timeline line's track (Figma 542:48, #b6b6ba); its fill is
      Obsidian. */
   --color-about-history-track: #b6b6ba;
+  /* About mission and vision's two background shapes over Landing Cyan
+     (Figma 717:2343 / 717:2344): a brighter cyan, and a brighter one
+     still. Approved as section colours (no existing token reproduces
+     them). */
+  --color-about-mission-shape: #24bec7;
+  --color-about-mission-shape-bright: #1dc7d0;
+}
+
+/*
+ * About mission and vision motion (DESIGN-SYSTEM.md, "About mission and
+ * vision"). The two background shapes drift clearly with the scroll
+ * (ScrollDrift: half of it up as they enter, half down as they leave), the
+ * smaller, brighter one (in front) further, so they part as they pass; the
+ * photo trails the cursor only slightly (the shared pointer drift, at
+ * screen's edge), so the two read as different motions.
+ */
+:root {
+  --about-mission-shape-drift: 6rem;
+  --about-mission-shape-bright-drift: 9rem;
+  --about-mission-pointer-drift: 0.75rem;
+  --duration-about-mission-pointer: var(--duration-everywhere-pointer);
+  --ease-about-mission-pointer: var(--ease-everywhere-enter);
+}
+
+@media (width >= 80rem) {
+  :root {
+    --about-mission-shape-drift: 8rem;
+    --about-mission-shape-bright-drift: 12rem;
+  }
 }
 
 :root {
@@ -1186,14 +1197,14 @@
 
 :root {
   /* The show-you blob's bottom rim hangs this far into the section at rest:
-     306 units, 1:1 up to 1440px wide, then 21.25% of the width (it scales
-     with the width beyond). Resolves against the width, so use it only in
-     padding or margin. */
-  --all-about-wave-depth-base: 19.125rem;
-  --all-about-wave-depth: max(var(--all-about-wave-depth-base), 21.25%);
-  /* The copy starts this far below that resting depth: the rim's 165px
-     drift plus the desktop frame's 64px gap (535px in all up to 1440). */
-  --all-about-wave-clearance: 14.3125rem;
+     184 units (Figma's 306, flattened by BLOB_FLATTEN), 1:1 up to 1440px
+     wide, then 12.75% of the width (it scales with the width beyond).
+     Resolves against the width, so use it only in padding or margin. */
+  --all-about-wave-depth-base: 11.5rem;
+  --all-about-wave-depth: max(var(--all-about-wave-depth-base), 12.75%);
+  /* The copy starts this far below that resting depth: the rim's 99px
+     drift plus the desktop frame's 64px gap (347px in all up to 1440). */
+  --all-about-wave-clearance: 10.1875rem;
   /* Desktop: the left column (tiles 1 and 3) rises through the section, this
      far either side of its place. */
   --all-about-column-rise: 11.25rem;
@@ -1211,6 +1222,28 @@
      either side. */
   --all-about-tablet-card-drift: 4rem;
   --all-about-tablet-mark-drift: 8rem;
+}
+
+/*
+ * Wide screens (above 1920): the show-you blob draws its wide-screen set,
+ * flattened less (BLOB_WIDE_FLATTEN, 0.85) so its gentlest crest keeps its
+ * curve as the caps scale with the width (at 0.6 it reads as a 210px shelf
+ * at 2560). Its overlap, drift and cap sizes, the Belonging band above it
+ * and AllAbout's room below it follow that factor (0.85 of Figma's 140 /
+ * 110 / 600 / 520, 460, 306 and 165, plus the 64 gap).
+ */
+@media (width > 120rem) {
+  :root {
+    --show-blob-top-height: 31.875rem;
+    --show-blob-bottom-height: 27.625rem;
+    --show-blob-overlap: 7.4375rem;
+    --show-blob-overlap-share: 8.2639%;
+    --show-edge-drift: 5.84375rem;
+    --belonging-wave-band: 24.4375rem;
+    --all-about-wave-depth-base: 16.25rem;
+    --all-about-wave-depth: max(var(--all-about-wave-depth-base), 18.0625%);
+    --all-about-wave-clearance: 12.765625rem;
+  }
 }
 
 /*
@@ -1253,12 +1286,17 @@
     )
   );
   /* Scrubbed timeline, in stage heights of scroll. The first principle
-     peeks up from 64.36% down (Figma's y 659 of 1024) as the section
-     arrives and rises to full over the rise; each later principle rises
+     peeks up from halfway down (Figma's 64.36%, its y 659 of 1024, raised
+     for YM so it reads as a pair with the heading, without the empty band
+     between) as the section arrives and rises to full over the rise; each later principle rises
      over the step, covering the one before until only its strip shows; a
      hold follows each, so every principle rests fully revealed for a
      long beat (half a stage of scroll) before the next takes over. */
-  --principles-peek: 0.6436;
+  --principles-peek: 0.5;
+  /* Where the pinned heading's centre sits, as a share of the stage: half
+     Figma's peek (659 / 1024 / 2), so it stays centred in the band Figma
+     gives it, clear of the fixed header, whatever the peek. */
+  --principles-heading-centre: 0.3218;
   --principles-rise: 0.65;
   --principles-step: 0.75;
   --principles-hold: 0.5;
@@ -1317,6 +1355,12 @@
   /* The map frame's width: Figma's 487.9 / 1210.48 / 1440 (the globe at
      0.3388 / 0.8406 / 1 scale), centred and cropped by the section. */
   --everywhere-map-width: 30.4936rem;
+  /* A marker's art box, as a share of the map frame's width (32 of 1440). */
+  --everywhere-marker-size: 2.2222%;
+  /* Markers are laid out this many times their size and scaled back down
+     (as --neighbornets-map-marker-supersample), so a marker on its own layer
+     while it pins on is rastered sharp at DPR 2-3, not rough. */
+  --everywhere-marker-supersample: 4;
   /* The subtle organic top edge over the section above: the hero blob's edge
      (97 units of travel across 1440) pressed into a band this tall, 32px at
      1440 and scaling with the width, never under 20px. */
@@ -1388,21 +1432,20 @@
   --stories-pop-from-scale: 0.74;
   --duration-stories-pop: 420ms;
   /* The story view fits the screen: the text keeps its natural height and
-     the photo band takes the rest, up to its height here and down to its
-     minimum (shorter screens shrink the photo first). Its wavy edges' height,
-     and the content's fade. */
-  --stories-photo-height: 22rem;
+     the photo band takes the rest, up to its height here (the Figma story
+     views' photo foot: 350 / 484 / 600) and down to its minimum (shorter
+     screens shrink the photo first); and the content's fade. */
+  --stories-photo-height: 21.875rem;
   --stories-photo-min: 6.25rem;
-  --stories-edge-height: max(2.5rem, round(calc(100vw * 0.045), 1px));
-  /* The wavy edge's mask and the plain part's overlap, so no hairline shows
+  /* The wavy edges' masks and the plain part's overlap, so no hairline shows
      where they meet. */
   --stories-edge-seam: 1px;
-  /* Desktop's layered edges: the frame holding the hero wave's two-blob pair
-     (246 units): 11% of the width, but no more than 14% of the screen's
-     height, so short screens keep most of the photo (143px at 1440 x 1024,
-     101px at 1280 x 720). */
+  /* The layered edges' frame at the photo's foot (story-view masks
+     edge-pair-*): mobile, Figma 296:1307's two blobs as drawn, 81 units of
+     its 360 width (81px at 360); no more than 14% of the screen's height,
+     so short screens keep most of the photo. */
   --stories-pair-height: min(
-    round(calc(100vw * 0.11), 1px),
+    round(calc(100vw * 0.225), 1px),
     round(calc(100dvh * 0.14), 1px)
   );
   --duration-stories-fade: 400ms;
@@ -1410,13 +1453,24 @@
 
 @media (width >= 48rem) {
   :root {
-    --stories-photo-height: 28rem;
+    --stories-photo-height: 30.25rem;
+    /* Tablet: 279:519's pair, 142 units of its 768 (142px at 768). */
+    --stories-pair-height: min(
+      round(calc(100vw * 0.184896), 1px),
+      round(calc(100dvh * 0.14), 1px)
+    );
   }
 }
 
 @media (width >= 80rem) {
   :root {
     --stories-photo-height: 37.5rem;
+    /* Desktop: the hero wave's two-blob pair (246 units): 11% of the
+       width (143px at 1440 x 1024, 101px at 1280 x 720). */
+    --stories-pair-height: min(
+      round(calc(100vw * 0.11), 1px),
+      round(calc(100dvh * 0.14), 1px)
+    );
   }
 }
 
@@ -1799,6 +1853,13 @@
     var(--neighbornets-edge-drift) * 1.5 + 0.5rem
   );
   --neighbornets-edge-seam: 1px;
+  /* How far the section rises under the stories snippet above it (over its
+     empty foot, within this section's own headroom): the lowest headshot
+     sits 128 / 154 / 159px above the shape's crest at rest (from 212 / 290
+     / 251), so a headshot still on screen stays clear of the edges as they
+     drift up. The stories section paints above, its Warm Snow ending here
+     so this section's shows through. */
+  --stories-switcher-overlap: 5.25rem;
   /* The tile: the desktop tile (484px) at most, scaled down proportionally
      (the full width on phones, half of it on tablets). */
   --neighbornets-tile-width: min(100vw, 30.25rem);
@@ -1835,6 +1896,7 @@
 
 @media (width >= 48rem) {
   :root {
+    --stories-switcher-overlap: 8.5rem;
     --neighbornets-tile-width: min(50vw, 30.25rem);
     --neighbornets-tile-top: max(
       1rem,
@@ -1845,6 +1907,7 @@
 
 @media (width >= 80rem) {
   :root {
+    --stories-switcher-overlap: 5.75rem;
     --neighbornets-tile-width: 30.25rem;
   }
 }

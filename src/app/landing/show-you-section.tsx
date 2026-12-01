@@ -16,9 +16,12 @@ import { ShowYouReel } from "./show-you-reel";
  * can overlap them; it clips sideways only.
  *
  * Vertical rhythm (heading top / gap to card / space under it): mobile
- * 51 / 67 / 168, tablet 51 / 137 / 216, desktop 120 / 108 / 120. Figma's
- * frames gave 221, 262 and 202 + 200, which left dead dark space; the space
- * under the card now just clears the lettering rows and the blob's edge.
+ * 51 / 48 / 168, tablet 51 / 96 / 216, desktop 64 / 72 / 80 (tightened for
+ * YM from 51 / 67, 51 / 137 and 120 / 108 / 120; Figma's frames gave 221,
+ * 262 and 202 + 200 under the card, which left dead dark space). On phones
+ * and tablet the space under the card holds the lettering rows, their top
+ * row tucked under the card's edge at Figma's overlap (ShowYouMotion), and
+ * 42 more to clear the blob's edge.
  * On desktop the card sits 200 to the right of centre, as in Figma; on wide
  * screens (from `2xl`) it centres, and the stage spans the viewport, as the
  * approved wide-screen layout (checked by `bun run test:responsive`) requires.
@@ -31,7 +34,7 @@ export function ShowYouSection() {
       className="relative z-20 overflow-x-clip bg-brand-obsidian"
     >
       <ShowYouMotion />
-      <div className="relative flex w-full flex-col items-center px-8 pt-12.75 pb-42 md:px-16 md:pb-54 xl:px-20 xl:pt-30 xl:pb-30">
+      <div className="relative flex w-full flex-col items-center px-8 pt-12.75 pb-42 md:px-16 md:pb-54 xl:px-20 xl:pt-16 xl:pb-20">
         <TextReveal
           as="h2"
           id="show-you-heading"
@@ -39,7 +42,7 @@ export function ShowYouSection() {
         >
           But it&apos;s easier to just show you.
         </TextReveal>
-        <div className="mt-16.75 w-full md:mt-34.25 md:w-156 xl:mt-27 xl:w-208.25 xl:translate-x-50 2xl:translate-x-0">
+        <div className="mt-12 w-full md:mt-24 md:w-156 xl:mt-18 xl:w-208.25 xl:translate-x-50 2xl:translate-x-0">
           <ShowYouReel />
         </div>
       </div>

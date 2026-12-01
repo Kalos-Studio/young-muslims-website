@@ -198,8 +198,8 @@ export function StoryOverlay({
 }
 
 /**
- * The photo band, cut along a wavy bottom edge. It takes whatever height the
- * text leaves, up to `--stories-photo-height` (CSS module); each photo is
+ * The photo band, cut along the layered wavy edges (CSS module). It takes
+ * whatever height the text leaves, up to `--stories-photo-height`; each photo is
  * pre-cropped to its Figma framing, so its top is what the band shows. On
  * desktop, a story with a `photoDesktop` crop shows that instead (art
  * direction), placed so its face, 30% down, stays clear of the wavy edge.
@@ -266,17 +266,30 @@ function StoryBody({
       <div
         aria-hidden="true"
         className={cn(
-          "absolute inset-x-0 top-6 bottom-0 bg-brand-warm-snow/10 md:top-8 xl:top-10",
+          "absolute inset-x-0 bottom-0 bg-brand-warm-snow/10",
           styles.band,
         )}
       />
+      {/* Desktop and landscape phones: the quote mark at the band's top left. */}
       <Image
         src={quoteMark}
         alt=""
         aria-hidden="true"
-        className="absolute top-10 left-4 h-auto w-16 md:top-12 md:left-10 md:w-24 xl:top-16 xl:left-13 xl:w-32 short:top-4 short:w-14"
+        className="absolute top-10 left-4 hidden h-auto w-16 md:top-12 md:left-10 md:w-24 xl:top-16 xl:left-13 xl:block xl:w-32 short:top-4 short:block short:w-14"
       />
-      <div className="relative mx-auto flex w-full max-w-360 flex-col gap-3 px-8 pt-14 pb-6 text-center md:gap-5 md:px-16 md:pt-18 md:pb-10 md:text-left xl:flex-row xl:justify-between xl:gap-16 xl:pt-24 xl:pr-20 xl:pb-14 xl:pl-32 short:gap-3 short:px-6 short:pt-12 short:pb-5 short:text-left">
+      {/* The text starts Figma's distance below the photo's foot (34 / 60 on
+          mobile / tablet, 279:519 and 296:1307). */}
+      <div className="relative isolate mx-auto flex w-full max-w-360 flex-col gap-3 px-8 pt-8.5 pb-6 text-center md:gap-5 md:px-16 md:pt-15 md:pb-10 md:text-left xl:flex-row xl:justify-between xl:gap-16 xl:pt-24 xl:pr-20 xl:pb-14 xl:pl-32 short:gap-3 short:px-6 short:pt-12 short:pb-5 short:text-left">
+        {/* Mobile and tablet: the quote mark sits with the quote, as in
+            Figma (98 / 146 wide, its top 38 / 70 above the quote's, at the
+            text's left edge), behind the text however the story is
+            centred on the screen. */}
+        <Image
+          src={quoteMark}
+          alt=""
+          aria-hidden="true"
+          className="absolute -top-1 left-8 -z-10 h-auto w-24.5 md:-top-2.5 md:left-16 md:w-36.5 xl:hidden short:hidden"
+        />
         <Dialog.Title
           render={<blockquote />}
           className="text-landing-copy font-bold md:text-center xl:max-w-124 xl:text-left xl:text-mobile-display short:text-left short:text-body"

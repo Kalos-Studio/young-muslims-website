@@ -31,15 +31,24 @@ const DIGITS = [
   { src: digit6, grow: "grow-212" },
 ];
 
-const REPORT =
-  "https://ymsite.com/wp-content/uploads/2026/02/YM-Annual-Report-2025-FINAL.pdf";
+/* The Brothers' and the Sisters' 2025 annual reports. */
+const REPORTS = [
+  {
+    label: "Read the Brothers 2025 annual report",
+    href: "https://ymsite.com/wp-content/uploads/2026/02/YM-Annual-Report-2025-FINAL.pdf",
+  },
+  {
+    label: "Read the Sisters 2025 annual report",
+    href: "https://drive.google.com/file/d/1XWoq-c92oU50tZCSKhoCerTn_JI5RNet/view",
+  },
+] as const;
 
 /**
  * The About page's "How it started." timeline, under the stats (Figma
  * 535:2724, tablet 596:2074, mobile 596:2730; DESIGN-SYSTEM.md, "About
  * history"): the heading, a grey 1995 over its big pale background year and
  * the founding paragraph, a line down to 2026 (four photo digits over their
- * big pale background year) and its paragraph with the annual report.
+ * big pale background year) and its paragraph with the two annual reports.
  *
  * Choreographed by HistoryLine (the only client part): the 1995 fades in,
  * then its background year; the line fills with the scroll, and full, it
@@ -147,14 +156,21 @@ export function HistorySection() {
             developing the next generation of American Muslims engaged in their
             communities at every level.
           </p>
-          <StandardButton
-            href={REPORT}
-            label="Read the 2025 annual report"
-            target="_blank"
-            rel="noopener noreferrer"
+          {/* The two 2025 annual reports, side by side (stacked on phones). */}
+          <div
             {...textRevealUnit}
-            className="mt-8"
-          />
+            className="mt-8 flex flex-col items-start gap-4 md:flex-row md:gap-6"
+          >
+            {REPORTS.map((report) => (
+              <StandardButton
+                key={report.href}
+                href={report.href}
+                label={report.label}
+                target="_blank"
+                rel="noopener noreferrer"
+              />
+            ))}
+          </div>
         </TextReveal>
       </div>
     </section>

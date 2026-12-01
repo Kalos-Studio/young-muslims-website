@@ -6,11 +6,18 @@
    The sticky stage is layered above it (z-index 1,
    two-sides-section.module.css), so the monograms finish leaving on top
    while this section's Warm Snow and header come up beneath them, the
-   header rising in (startAtEdge) as it enters. Static fallback: no pin, no overlap. */
+   header rising in (startAtEdge) as it enters. Static fallback (and once
+   the sequence has played): no pin, no overlap. */
 @media (prefers-reduced-motion: no-preference) and (height > 30rem) and (width >= 48rem),
   (prefers-reduced-motion: no-preference) and (height > 46rem) {
   .section {
     margin-top: calc(-1 * var(--about-shura-overlap));
+  }
+
+  /* Once "Two sides" has played and dropped to its static layout, there is
+     no runway to come up over. */
+  [data-two-sides-section][data-played] + .section {
+    margin-top: 0;
   }
 }
 
