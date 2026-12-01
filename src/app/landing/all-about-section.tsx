@@ -103,14 +103,16 @@ function Tile({ tile }: { tile: TileContent }) {
  * The scroll motion (desktop: pinned copy, counter-moving columns, drifting
  * watermarks; tablet: depth parallax; mobile: none) is in AllAboutMotion.
  *
- * Vertical rhythm: the copy starts 535 down on every tier, clear of the
- * show-you rim's full drift (the tablet and mobile frames' 309 / 267 assumed
- * a shallower wave and would sit under it), and more on screens wider than
- * 1440, where that rim scales up (section.module.css). Below the copy the
- * frames' spacing holds: tiles 84 / 94 under it on mobile / tablet (beside
- * it on desktop), and 209 / 199 / 174 under the last tile, giving
- * 2149 / 1835px on tablet / desktop up to 1440 wide (mobile follows its
- * tiles: 3128px at 360). Content follows the 360, 768 and
+ * Vertical rhythm: the copy starts 347 down on every tier (535 before the
+ * show-you blob was flattened), clear of that blob's rim at full drift, and
+ * more on screens wider than 1440, where the rim scales up
+ * (section.module.css). Below the copy: tiles 84 / 94 under it on mobile /
+ * tablet (beside it on desktop), and 112 / 96 / 174 under the last tile
+ * (trimmed for YM from the frames' 209 / 199 on phones and tablet, where
+ * nothing moves past ±32px; desktop's 174 holds the right column's settle).
+ * The watermarks sit 188 higher than the frames place them, with the copy
+ * (the frames' 535 start), so neither crosses the section's foot as it
+ * drifts; on tablet the lower one sits 343 higher (the shorter foot too). Content follows the 360, 768 and
  * 1440 frames and centres beyond them; the background is full-bleed.
  */
 export function AllAboutSection() {
@@ -130,13 +132,13 @@ export function AllAboutSection() {
         >
           <div
             data-all-about="mark"
-            className="absolute top-165 left-20.5 size-77.75 md:top-142.25 md:left-101.5 md:size-86.5 md:will-change-transform xl:top-94.75 xl:right-5.75 xl:left-auto xl:size-106.5"
+            className="absolute top-118 left-20.5 size-77.75 md:top-95.25 md:left-101.5 md:size-86.5 md:will-change-transform xl:top-47.75 xl:right-5.75 xl:left-auto xl:size-106.5"
           >
             <Image src={markMonogram} alt="" className="size-full" />
           </div>
           <div
             data-all-about="mark"
-            className="absolute top-695.5 -left-10.25 size-78.25 md:top-441.25 md:left-6 md:size-87.5 md:will-change-transform xl:top-318.5 xl:left-4.25 xl:size-106.5"
+            className="absolute top-648.5 -left-10.25 size-78.25 md:top-355.5 md:left-6 md:size-87.5 md:will-change-transform xl:top-271.5 xl:left-4.25 xl:size-106.5"
           >
             <Image src={markYm} alt="" className="size-full" />
           </div>
@@ -144,7 +146,7 @@ export function AllAboutSection() {
 
         <div
           className={cn(
-            "relative mx-auto flex flex-col px-8 pb-52.25 md:max-w-192 md:px-16 md:pb-49.75 xl:max-w-360 xl:flex-row xl:gap-x-12 xl:pr-17.75 xl:pb-43.5 xl:pl-22.5",
+            "relative mx-auto flex flex-col px-8 pb-28 md:max-w-192 md:px-16 md:pb-24 xl:max-w-360 xl:flex-row xl:gap-x-12 xl:pr-17.75 xl:pb-43.5 xl:pl-22.5",
             styles.content,
           )}
         >
