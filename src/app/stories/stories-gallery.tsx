@@ -15,8 +15,8 @@ const FACE_SIZES = "(width >= 80rem) 11rem, (width >= 48rem) 7.5rem, 6rem";
 /**
  * The Stories gallery (Figma 401:3786, tablet 414:754, mobile 414:1225):
  * "Pick someone. Get their story." over an endless field of the community's
- * faces (StoriesGalleryField), each a link to their story, with the quote
- * tease under it. On Warm Snow, after the Stories hero's wave; tighter
+ * faces (StoriesGalleryField), each a link to their story, with a quote
+ * chip beside the hovered face. On Warm Snow, after the Stories hero's wave; tighter
  * than Figma above and below the field (the band itself is Figma's).
  */
 export function StoriesGallery() {

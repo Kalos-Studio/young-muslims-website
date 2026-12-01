@@ -61,37 +61,22 @@
   }
 }
 
-/* The quote tease under the band (stories-gallery-field.tsx): its layers
-   share one grid cell, the invisible sizer setting its height (two quote
-   lines and the name) so nothing below moves as the text changes. The
-   shown layer fades in as the other fades out (composited opacity); the
-   whole tease fades out while the field is dragged or gliding. */
-.tease {
-  display: grid;
-  transition: opacity var(--duration-stories-gallery-tease) var(--ease-stories);
-}
-
-.tease[data-hidden] {
+/* The quote chip beside the hovered (or focused) face, placed by its
+   transform (stories-gallery-field.tsx) and shown with `data-show`: a
+   composited opacity fade. Above the faces, under the hint; it takes no
+   pointer input. */
+.chip {
   opacity: 0;
+  transition: opacity var(--duration-stories-gallery-chip) var(--ease-stories);
+  will-change: transform, opacity;
 }
 
-.tease > * {
-  grid-area: 1 / 1;
-}
-
-.teaseLayer {
-  opacity: 0;
-  transition: opacity var(--duration-stories-gallery-tease) var(--ease-stories);
-  will-change: opacity;
-}
-
-.teaseLayer[data-show] {
+.chip[data-show] {
   opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tease,
-  .teaseLayer {
+  .chip {
     transition: none;
   }
 }

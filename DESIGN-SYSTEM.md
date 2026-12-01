@@ -1890,7 +1890,7 @@ hero's wave and before the closing CTA.
 - **Spacing (tighter than Figma, outside the band only):** the heading
   112 / 88 / 80 below the section's top (desktop / tablet / phones; Figma
   196), the band 64 / 48 / 32 under the line, and the section's foot
-  48 / 48 / 40 under the quote tease. The band and its lens are Figma's.
+  48 / 48 / 40 under the band. The band and its lens are Figma's.
 
 - **The field:** an endless honeycomb of the 23 Figma faces (columns
   `--stories-gallery-column` apart, rows `--stories-gallery-row`, odd
@@ -1950,23 +1950,24 @@ hero's wave and before the closing CTA.
   its own silhouette (`<face>-mask.png`) slides out behind it in a random
   brand colour, never that face's last. Inside the face's layer, so it
   scales with the lens.
-- **Quote tease:** under the band, outside the lens, at a fixed size
-  (`max-w-xl`, centred): a quote mark in a square of the face's pop colour
-  (Obsidian or white on it by its luminance, `needsDarkText`), the quote
-  (`text-body` medium, two lines at most) and "Name, YM City" (`text-nav`
-  bold). The 17 faces with no story read "Story coming soon" (never their
-  story page's placeholder quote). It shows the face at rest at the lens's
-  centre (every device, and touch's only tease: no extra tap; a tap still
-  opens the story), the hovered face with a mouse (back to the centre face
-  `--duration-stories-gallery-tease-linger` after the cursor leaves the
-  faces), and the focused face from the keyboard. It fades out while the
-  field is dragged, gliding or wheel-panned and back in as it settles.
-  Two layers crossfade over `--duration-stories-gallery-tease` (composited
-  opacity); the text is written only when the face changes, never per
-  frame, and an invisible sizer holds its height so nothing below moves.
-  It is `aria-hidden`: each person's screen-reader link carries the quote
-  (or "story coming soon") in its name. Four of the six quotes (Yusuf,
-  Layla, Bilal, Maryam) are placeholder text until YM's real ones arrive.
+- **Quote chip:** beside the hovered face (a mouse) or the face focused
+  from the keyboard (panned to the centre), at a fixed size whatever the
+  face's (`max-w-64`, `max-w-80` from `xl`, fitting its text): a quote mark
+  (Boldonse), the quote (`text-nav` medium, two lines at most) and "Name, YM
+  City" (`text-nav` bold), on the face's pop colour with Obsidian or white
+  text by its luminance (`needsDarkText`, as the story overlay). The 17
+  faces with no story read "Story coming soon" (never their story page's
+  placeholder quote). It sits `--stories-gallery-chip-gap` from the face on
+  whichever side has room (the roomier if neither fits), centred on it and
+  kept that far inside the band; above the faces, under the hint. It fades
+  out (`--duration-stories-gallery-chip`) while the field is dragged,
+  gliding or wheel-panned and comes back as it settles, on the face then
+  under the cursor; it adds to the pop. Touch has no chip: a tap opens the
+  story. Its text is written only when its face changes; it moves by one
+  transform, only when its face moves. It is `aria-hidden`: each person's
+  screen-reader link carries the quote (or "story coming soon") in its
+  name. Four of the six quotes (Yusuf, Layla, Bilal, Maryam) are
+  placeholder text until YM's real ones arrive.
 - **Click:** each face links to `/stories/[slug]` through the page
   transition, whose cover takes the face's pop colour
   (`data-transition-color`; on touch the colour is picked as the face is
@@ -2004,8 +2005,8 @@ hero's wave and before the closing CTA.
 | `--duration-stories-gallery-hint`                      | 2000ms                                             | How long "Drag to explore" shows as the cursor comes onto the band                                |
 | `--stories-gallery-hint-offset`                        | 1.25rem                                            | The hint's distance below and right of the cursor                                                 |
 | `--duration-stories-gallery-hint-fade`                 | the map hint's (240ms)                             | The hint's fade in and out (standard button ease)                                                 |
-| `--duration-stories-gallery-tease`                     | the pop's (420ms)                                  | The quote tease's crossfade and fade (the pop's ease)                                             |
-| `--duration-stories-gallery-tease-linger`              | 300ms                                              | How long the tease stays on a face after the cursor leaves it                                     |
+| `--duration-stories-gallery-chip`                      | the pop's (420ms)                                  | The quote chip's fade in and out (the pop's ease)                                                 |
+| `--stories-gallery-chip-gap`                           | 0.75rem                                            | The chip's distance from its face and from the band's edges                                       |
 
 ## Story pages
 

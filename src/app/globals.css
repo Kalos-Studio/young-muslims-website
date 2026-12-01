@@ -1573,12 +1573,10 @@
   --duration-stories-gallery-hint-fade: var(
     --duration-neighbornets-map-zoom-hint-fade
   );
-  /* The quote tease under the band: it crossfades between faces over the
-     pop's time and ease; leaving a face, it waits this long before going
-     back to the centre face (so crossing the gaps between faces does not
-     flicker). */
-  --duration-stories-gallery-tease: var(--duration-stories-pop);
-  --duration-stories-gallery-tease-linger: 300ms;
+  /* The quote chip beside the hovered face: it fades in and out over the
+     pop's time and ease, this far from the face and the band's edges. */
+  --duration-stories-gallery-chip: var(--duration-stories-pop);
+  --stories-gallery-chip-gap: 0.75rem;
 }
 
 @media (width >= 48rem) {

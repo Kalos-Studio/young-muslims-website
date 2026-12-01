@@ -45,9 +45,9 @@ export type GalleryPerson = {
    */
   hasStory: boolean;
   /**
-   * The gallery's quote tease: the six's `STORY_SNIPPETS` pull-quote (four
+   * The gallery's quote chip: the six's `STORY_SNIPPETS` pull-quote (four
    * of them, `placeholderStory`, are PLACEHOLDER text until YM's real
-   * quotes arrive) and "Name, YM City"; null for the 17 (their tease reads
+   * quotes arrive) and "Name, YM City"; null for the 17 (their chip reads
    * "Story coming soon", never their story page's placeholder quote).
    */
   quote: string | null;
