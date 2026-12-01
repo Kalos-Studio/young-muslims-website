@@ -105,24 +105,26 @@ The Store mobile frame (`456:3697`) also uses these mobile display and section-h
 
 These values are exact and must not be altered.
 
-| Tailwind token      | Brand name        | Value     | Intended use                         |
-| ------------------- | ----------------- | --------- | ------------------------------------ |
-| `brand-obsidian`    | Deep Obsidian     | `#171725` | General dark foundation and text     |
-| `brand-warm-snow`   | Warm Snow         | `#FCFAF8` | General light foundation             |
-| `brand-royal`       | Royal Blue        | `#234080` | General or Brothers accent and text  |
-| `brand-jade`        | Jade Foliage      | `#397451` | General or Sisters accent and text   |
-| `brand-pure-white`  | Pure White        | `#FFFFFF` | Reversed content and clean surfaces  |
-| `brothers-midnight` | Midnight Blue     | `#16294F` | Brothers dark foundation and text    |
-| `brothers-slate`    | Cool Slate        | `#99ADC8` | Brothers large fills and accents     |
-| `brothers-sky`      | Sky Blue          | `#4A90D9` | Brothers large fills and accents     |
-| `sisters-forest`    | Deep Forest Green | `#043222` | Sisters dark foundation and text     |
-| `sisters-brass`     | Warm Brass        | `#D8AA45` | Sisters large fills and accents      |
-| `sisters-buttercup` | Buttercup Yellow  | `#EBD255` | Sisters large fills and accents      |
-| `landing-cyan`      | Landing Cyan      | `#23B8C0` | Highlighted words on the homepage    |
-| `landing-blush`     | Landing Blush     | `#E3D6D6` | Homepage story-card surfaces         |
-| `landing-twilight`  | Landing Twilight  | `#34344C` | Homepage highlight-reel outer curves |
-| `landing-card-ink`  | Card Ink          | `#000000` | Homepage story-card text             |
-| `landing-pale`      | Landing Pale      | `#F7F3F0` | Pale band of the hero's bottom wave  |
+| Tailwind token               | Brand name                 | Value     | Intended use                                                          |
+| ---------------------------- | -------------------------- | --------- | --------------------------------------------------------------------- |
+| `brand-obsidian`             | Deep Obsidian              | `#171725` | General dark foundation and text                                      |
+| `brand-warm-snow`            | Warm Snow                  | `#FCFAF8` | General light foundation                                              |
+| `brand-royal`                | Royal Blue                 | `#234080` | General or Brothers accent and text                                   |
+| `brand-jade`                 | Jade Foliage               | `#397451` | General or Sisters accent and text                                    |
+| `brand-pure-white`           | Pure White                 | `#FFFFFF` | Reversed content and clean surfaces                                   |
+| `brothers-midnight`          | Midnight Blue              | `#16294F` | Brothers dark foundation and text                                     |
+| `brothers-slate`             | Cool Slate                 | `#99ADC8` | Brothers large fills and accents                                      |
+| `brothers-sky`               | Sky Blue                   | `#4A90D9` | Brothers large fills and accents                                      |
+| `sisters-forest`             | Deep Forest Green          | `#043222` | Sisters dark foundation and text                                      |
+| `sisters-brass`              | Warm Brass                 | `#D8AA45` | Sisters large fills and accents                                       |
+| `sisters-buttercup`          | Buttercup Yellow           | `#EBD255` | Sisters large fills and accents                                       |
+| `landing-cyan`               | Landing Cyan               | `#23B8C0` | Highlighted words on the homepage                                     |
+| `landing-blush`              | Landing Blush              | `#E3D6D6` | Homepage story-card surfaces                                          |
+| `landing-twilight`           | Landing Twilight           | `#34344C` | Homepage highlight-reel outer curves                                  |
+| `landing-card-ink`           | Card Ink                   | `#000000` | Homepage story-card text                                              |
+| `landing-pale`               | Landing Pale               | `#F7F3F0` | Pale band of the hero's bottom wave                                   |
+| `about-mission-shape`        | About Mission Shape        | `#24BEC7` | About mission and vision: the bigger background shape on Landing Cyan |
+| `about-mission-shape-bright` | About Mission Shape Bright | `#1DC7D0` | About mission and vision: the smaller shape over it                   |
 
 Slate, Sky, Brass, and Buttercup do not have enough contrast for normal-sized
 text on white or Warm Snow. Use them for fills, decoration, and large graphical
@@ -787,28 +789,51 @@ The About page's "A generation to believe in" section, under the hero
 
 ## About mission and vision
 
-The About page's mission and vision (Figma 507:402, tablet 595:1977, mobile
-596:2646), under "A generation to believe in", built in
-`src/app/about/mission-vision-section.tsx` (server).
+The About page's mission and vision (Figma 507:402, tablet 717:2363, mobile
+717:2397; the tighter redesign), under "A generation to believe in", built
+in `src/app/about/mission-vision-section.tsx` (server).
 
-- **Content:** YM's official mission and vision, verbatim. Each row: its
+- **Colour:** Landing Cyan (`bg-landing-cyan`, Figma's `#23B8C0`), its text
+  Warm Snow, as in Figma. Warm Snow on Landing Cyan is 2.32:1, under
+  the 4.5:1 (3:1 for the large labels) WCAG asks of text; Figma's choice,
+  kept as designed and flagged.
+- **Content:** YM's official mission and vision, verbatim. Each block: its
   label ("Our mission" / "Our vision", Figtree Bold, `text-lead` /
-  `text-card-title` / `text-mobile-display`: Figma's 24 / 28 / 32) on the
-  left; the statement (Figtree Medium, `text-body` / `text-article-title` /
-  `text-landing-copy`) and its `StandardButton` ("Support us" → /support,
-  "Our stories" → /stories) 32 below it on the right. Obsidian on Warm Snow.
-- **Layout:** two equal columns 32 apart from tablet (Figma's 568 + 568 on
-  desktop, inset 136; 304 + 304 on tablet, inset 64); stacked on phones,
-  the label 32 above the statement, the button full width. Content caps at 1440. Rows 80 / 123 / 133 apart; top 46 / 91 / 91, foot 103 / 91 / 128,
-  Figma's own.
-- **Buttons:** the site's `StandardButton` (light), not Figma's flat Royal
-  block: it is the standard in-page CTA everywhere. It is 2px taller than
-  Figma's button (51 vs 49).
-- **Motion:** each row is a `TextReveal`, its button revealed whole. Nothing
-  else moves.
-- **Foot:** the next section's pale shape ("Built by the youth") rises
-  behind this section's foot: the section is transparent and stacked above
-  it (`relative z-10`), and does not clip.
+  `text-card-title` / `text-mobile-display`: Figma's 24 / 28 / 32), the
+  statement (Figtree Medium, `text-body` / `text-article-title` /
+  `text-landing-copy`) 32 below it, and its `StandardButton` ("Support us"
+  → /support, "Our stories" → /stories) 32 below that, full width on
+  phones.
+- **Layout:** desktop, the photo on the left (687 wide at most, 9 in,
+  standing on the section's foot; below 1440 it shrinks so the text keeps
+  its column) and the two blocks stacked on the right in 568, 96 from the
+  photo and 80 from the edge, 161 from the top and the foot, 63 apart.
+  Tablet: the blocks stacked at the top (the label in 184 beside the
+  statement, 32 apart; 68 between blocks, 64 from the top), the photo 523
+  wide under them, 79 below, round the centre (12 left of it, as in Figma),
+  its foot clipped 8 by the section. Phones: label over statement, the
+  blocks 80 apart, the photo 412 wide (wider than the screen, centred) 122
+  below, on the foot. Content caps at 1440; the section clips.
+- **Photo:** the sisters' group hug, cut out
+  (`design-assets/figma/about/mission/group.webp`, built by
+  `scripts/about-mission-assets.mjs` from Figma's 3x export of 717:2341,
+  whose image adjustments, 6% Landing Cyan tint and grain it keeps, with
+  the source cut-out's alpha). One crop for every frame.
+- **Shapes:** two copies of one organic blob behind the photo (and under
+  the text): the bigger in `about-mission-shape` (`#24BEC7`), the smaller in
+  `about-mission-shape-bright` (`#1DC7D0`), two section colours approved for
+  this redesign. Placed from the photo's top left at the frames' offsets
+  and sizes (desktop 1141 / 815 at -195, -130 and -32, 28; tablet 867 / 619
+  at -147, -99 and -23, 22; phones 815 / 581 at -178, -171 and -61, -58).
+- **Buttons:** the site's `StandardButton` (light: Obsidian, 7.33:1 on
+  the cyan), not Figma's flat Royal block: it is the standard in-page CTA
+  everywhere. It is 2px taller than Figma's button (51 vs 49).
+- **Motion:** each block is a `TextReveal`, its button revealed whole.
+  Nothing else moves.
+- **Changed from the earlier design:** it was Obsidian text on Warm Snow
+  (transparent, stacked over the next section's pale shape), each row the
+  label and the statement in two equal columns, with no photo; now 831
+  tall on desktop, as the frame.
 
 ## About built by the youth
 
@@ -817,15 +842,8 @@ The About page's "Built by the youth. Run by the youth." section (Figma
 `src/app/about/youth-section.tsx` (server) and `youth-motion.tsx` (client:
 the motion only).
 
-- **Background shape:** Figma's large pale organic shape (534:315, vendored
-  as `design-assets/figma/about/youth/shape.svg`), drawn inline in Landing
-  Pale. Figma fills it `#F9F3ED`, which has no token; Landing Pale
-  (`#F7F3F0`) is the site's pale shape colour. Its box (from the section's
-  top left; on desktop the centred 1440 column's) is
-  `--youth-shape-left` / `-top` / `-width`; its top reaches 180 (tablet,
-  phones) / 444 (desktop) up behind Mission & Vision, which is transparent
-  and stacked above it (`relative z-10`). It bleeds off both sides; the
-  section clips sideways only.
+- **Background:** Warm Snow. The redesign dropped the pale organic shape
+  (534:315) that rose behind Mission & Vision, and its scroll drift.
 - **Copy:** the heading (Figtree ExtraBold, `text-mobile-section` /
   `text-landing-section`) and the three verbatim paragraphs (Figtree Medium,
   `text-body` / `text-article-title` / `text-landing-copy`, a line apart),
@@ -833,33 +851,35 @@ the motion only).
 - **Faces:** eight portraits in organic shapes on desktop (six on tablet and
   phones: the two beside the text drop, as in Figma), from Figma's own 3x
   exports cut out by each shape's path (`scripts/about-youth-assets.mjs`,
-  into `design-assets/figma/about/youth/`). Placed at Figma's boxes from the
-  nearer side; the lower ones from the section's foot, so they keep their
-  distance from the text however it wraps.
+  into `design-assets/figma/about/youth/`). Placed at the frames' boxes
+  from the nearer side (or the centre); the lower ones from the section's
+  foot, so they keep their distance from the text however it wraps. On
+  desktop the bearded brother beside the paragraph is placed from the
+  centre (448 right of it, Figma's), not the edge, and the sister in the
+  patterned hijab opposite sits 42 in (Figma's 51 less 9), so neither meets
+  the text, across the cursor drift, at any width down to 1280 (swept
+  every 10px from 360 to 1920: no face meets a line of the text, the
+  closest 5px at 1280; none is cut off, but for the bearded brother's
+  right 7px at 1280, none from 1294).
 - **Motion** (all compositor transforms):
-  - The shape rises `--youth-shape-drift` (64 / 96 / 120px) across the
-    section's scroll, from its Figma place, its top edge reaching further
-    into Mission & Vision; scroll-linked (the show-you mechanic), so it
-    stops when the scroll stops. It only rises, so its foot never drops
-    out of the section.
   - Each face grows in from `--youth-face-from-scale` as it fades in, one
     `--duration-youth-face-stagger` after the last (the shared shape
     entrance), and, with a fine pointer, its pointer layer trails the
     cursor by `--youth-pointer-drift` x its depth (0.7-1.2), eased by
     `--duration-youth-pointer` (the shared cursor drift, as the Everywhere
     section's shapes). Nothing follows a touch.
-- **Rhythm:** text top / foot 350 / 404 (phones), 422 / 476 (tablet), 380 /
-  586 (desktop), Figma's own; the faces sit in that space.
-- **Reduced motion:** the shape at its Figma place, the faces simply present,
-  the text instant.
+- **Rhythm:** text top / foot 357 / 324 (phones), 385 / 384 (tablet), 403 /
+  390 (desktop), the redesigned frames' own (1149 / 1092 / 1121 tall); the
+  faces sit in that space. (Before: 350 / 404, 422 / 476, 380 / 586, with
+  the pale shape; the desktop faces all sat 23 higher, and on tablet and
+  phones the faces sat further from the text.)
+- **Reduced motion:** the faces simply present, the text instant.
 
-| Token                                                                     | Value                                                                  | Use                                                 |
-| ------------------------------------------------------------------------- | ---------------------------------------------------------------------- | --------------------------------------------------- |
-| `--youth-shape-left` / `--youth-shape-top` / `--youth-shape-width`        | -22.9588 / -11.25 / 108.64124rem; desktop -14.75 / -27.75 / 138.125rem | The shape's box                                     |
-| `--youth-shape-drift`                                                     | 4 / 6 / 7.5rem                                                         | How far the shape rises across the section's scroll |
-| `--duration-youth-face` / `--youth-face-from-scale` / `--ease-youth-face` | the Everywhere shapes' 900ms / 0.92 / `--ease-everywhere-enter`        | The faces' entrance                                 |
-| `--duration-youth-face-stagger`                                           | the Everywhere stats' 140ms                                            | Between faces entering together                     |
-| `--youth-pointer-drift` / `--duration-youth-pointer`                      | the Everywhere shapes' 0.875rem / 700ms                                | The faces' cursor drift and its easing              |
+| Token                                                                     | Value                                                           | Use                                    |
+| ------------------------------------------------------------------------- | --------------------------------------------------------------- | -------------------------------------- |
+| `--duration-youth-face` / `--youth-face-from-scale` / `--ease-youth-face` | the Everywhere shapes' 900ms / 0.92 / `--ease-everywhere-enter` | The faces' entrance                    |
+| `--duration-youth-face-stagger`                                           | the Everywhere stats' 140ms                                     | Between faces entering together        |
+| `--youth-pointer-drift` / `--duration-youth-pointer`                      | the Everywhere shapes' 0.875rem / 700ms                         | The faces' cursor drift and its easing |
 
 ## About leadership
 
@@ -1738,6 +1758,13 @@ mobile frames), built in `src/app/landing/people-stories-section.tsx`,
   0.489 / 0.674 / 1. On mobile three sit above the copy and three below. On
   desktop the two right-hand headshots are placed from the right edge, so
   they stay on screen down to 1280.
+  The NeighborNet switcher below rises under the field's empty foot by
+  `--stories-switcher-overlap` (84 / 136 / 92px), inside its own Warm Snow
+  headroom: this section paints above it (`z-1`, under the everywhere
+  section's `z-10`), its own Warm Snow stopping that far above its foot, so
+  the headshots, their pops and floats stay on top while the switcher's
+  edges drift up behind them (at least 25px clear of the lowest headshot
+  while it is on screen, at 1440 x 1300; more on shorter screens).
 - **Motion:** the shared shape motion (`src/lib/shape-motion.ts`, also used
   by the everywhere section): each headshot grows and fades in on entering
   view and, with a fine pointer, drifts towards the cursor; a slow CSS float
@@ -3059,20 +3086,21 @@ shape and their motion), styled by `neighbornets-section.module.css`.
   (CSS, under `prefers-reduced-motion: reduce`). The DOM is the same either
   way, so the server and client agree.
 
-| Token                                                              | Value                                               | Use                                                                                                                                      |
-| ------------------------------------------------------------------ | --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `--aspect-neighbornets-tile`                                       | 484 / 547.6                                         | The photo tile                                                                                                                           |
-| `--neighbornets-tile-width`                                        | min(100vw, 30.25rem); min(50vw, 30.25rem); 30.25rem | The tile: the desktop tile at most, scaled down proportionally                                                                           |
-| `--neighbornets-tile-top`                                          | 5rem; max(1rem, 50dvh - tile width x 0.5657)        | Where the tile pins: under the header on mobile, centred in the viewport from tablet                                                     |
-| `--neighbornets-edge-height`                                       | clamp(4rem, 7.5vw rounded, 7rem)                    | The background shape's caps (the hero pair's 246-unit frame)                                                                             |
-| `--neighbornets-edge-drift` / `--neighbornets-edge-headroom`       | 6.875rem / 1.5 x drift + 0.5rem                     | How far the Obsidian edges drift outward (110px, as show-you; the bigger copies 1.5x, 165px), and the Warm Snow room kept for it (173px) |
-| `--neighbornets-edge-seam`                                         | 1px                                                 | The content mask's overlap, so no hairline shows                                                                                         |
-| `--neighbornets-name-step` / `--neighbornets-name-inset`           | 26.5rem / tile width x 0.448                        | Mobile: the names' spacing, and the tile's name slot (217 / 484 of the tile down)                                                        |
-| `--neighbornets-name-top` / `--neighbornets-names-end`             | tile top + name inset / tile width x 0.6834 - 3rem  | Mobile: where a name sticks, and the list's end below the last step                                                                      |
-| `--neighbornets-slide` / `--neighbornets-reveal-from-scale`        | 5rem / 0.94                                         | The switch: how far the old card and shape slide right, and the scale the new ones expand from                                           |
-| `--duration-neighbornets-slide` / `--duration-neighbornets-reveal` | 380ms / 600ms                                       | The switch: the old card and shape sliding out (snappy), and the new ones expanding in                                                   |
-| `--neighbornets-shape-drift`                                       | 3rem                                                | The tile's shape's scroll drift across the section                                                                                       |
-| `--ease-neighbornets`                                              | `cubic-bezier(0.33, 1, 0.68, 1)`                    | The switch (an ease-out cubic, so the expand-in reads across it)                                                                         |
+| Token                                                              | Value                                               | Use                                                                                                                                                                                                                                                              |
+| ------------------------------------------------------------------ | --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--aspect-neighbornets-tile`                                       | 484 / 547.6                                         | The photo tile                                                                                                                                                                                                                                                   |
+| `--neighbornets-tile-width`                                        | min(100vw, 30.25rem); min(50vw, 30.25rem); 30.25rem | The tile: the desktop tile at most, scaled down proportionally                                                                                                                                                                                                   |
+| `--neighbornets-tile-top`                                          | 5rem; max(1rem, 50dvh - tile width x 0.5657)        | Where the tile pins: under the header on mobile, centred in the viewport from tablet                                                                                                                                                                             |
+| `--neighbornets-edge-height`                                       | clamp(4rem, 7.5vw rounded, 7rem)                    | The background shape's caps (the hero pair's 246-unit frame)                                                                                                                                                                                                     |
+| `--neighbornets-edge-drift` / `--neighbornets-edge-headroom`       | 6.875rem / 1.5 x drift + 0.5rem                     | How far the Obsidian edges drift outward (110px, as show-you; the bigger copies 1.5x, 165px), and the Warm Snow room kept for it (173px)                                                                                                                         |
+| `--neighbornets-edge-seam`                                         | 1px                                                 | The content mask's overlap, so no hairline shows                                                                                                                                                                                                                 |
+| `--stories-switcher-overlap`                                       | 5.25 / 8.5 / 5.75rem                                | How far the section rises under the stories snippet's empty foot (within its headroom), the stories section painting above it with its Warm Snow ending there: the lowest headshot sits 128 / 154 / 159px above the shape's crest at rest (from 212 / 290 / 251) |
+| `--neighbornets-name-step` / `--neighbornets-name-inset`           | 26.5rem / tile width x 0.448                        | Mobile: the names' spacing, and the tile's name slot (217 / 484 of the tile down)                                                                                                                                                                                |
+| `--neighbornets-name-top` / `--neighbornets-names-end`             | tile top + name inset / tile width x 0.6834 - 3rem  | Mobile: where a name sticks, and the list's end below the last step                                                                                                                                                                                              |
+| `--neighbornets-slide` / `--neighbornets-reveal-from-scale`        | 5rem / 0.94                                         | The switch: how far the old card and shape slide right, and the scale the new ones expand from                                                                                                                                                                   |
+| `--duration-neighbornets-slide` / `--duration-neighbornets-reveal` | 380ms / 600ms                                       | The switch: the old card and shape sliding out (snappy), and the new ones expanding in                                                                                                                                                                           |
+| `--neighbornets-shape-drift`                                       | 3rem                                                | The tile's shape's scroll drift across the section                                                                                                                                                                                                               |
+| `--ease-neighbornets`                                              | `cubic-bezier(0.33, 1, 0.68, 1)`                    | The switch (an ease-out cubic, so the expand-in reads across it)                                                                                                                                                                                                 |
 
 ## Blob reveal
 

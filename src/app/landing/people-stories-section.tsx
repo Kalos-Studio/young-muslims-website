@@ -1,8 +1,10 @@
 import { TextReveal } from "@/components/site/text-reveal";
 import { textRevealUnit } from "@/components/site/text-reveal-unit";
 import { StandardButton } from "@/components/ui/standard-button";
+import { cn } from "@/lib/utils";
 
 import { PeopleStoriesField } from "./people-stories-field";
+import styles from "./people-stories-section.module.css";
 
 /**
  * The landing page's stories snippet (Figma 84:219, tablet 279:507, mobile
@@ -19,8 +21,14 @@ export function PeopleStoriesSection() {
   return (
     <section
       aria-labelledby="people-stories-heading"
-      className="relative overflow-x-clip bg-brand-warm-snow"
+      className="relative z-1 overflow-x-clip"
     >
+      {/* Above the NeighborNet switcher, which rises under this section's
+          empty foot: its Warm Snow stops short of it (styles.backdrop). */}
+      <div
+        aria-hidden="true"
+        className={cn("bg-brand-warm-snow", styles.backdrop)}
+      />
       {/* The copy spans the section (32px gutters on mobile), not the
           headshot field, which is capped at its Figma frame's width. */}
       <div className="absolute inset-x-0 top-60 px-8 md:top-84.75 md:px-0 xl:top-119.25">

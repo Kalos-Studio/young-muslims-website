@@ -1,6 +1,16 @@
 /* Sizes and motion come from the stories tokens in globals.css
    (DESIGN-SYSTEM.md, "Stories snippet"). */
 
+/* The section's Warm Snow, ending `--stories-switcher-overlap` above its
+   foot: the NeighborNet switcher rises under that much of it, and its own
+   Warm Snow headroom (and its edges, drifting up) shows through, under the
+   headshots. */
+.backdrop {
+  position: absolute;
+  inset: 0 0 var(--stories-switcher-overlap);
+  z-index: -1;
+}
+
 /* --- The floating headshots ------------------------------------------- */
 
 /* With a fine pointer, the drift layer trails the cursor: the script sets

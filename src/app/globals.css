@@ -965,20 +965,9 @@
 /*
  * About "Built by the youth" tokens (Figma 529:233, tablet 595:1993, mobile
  * 596:2662). Documented in DESIGN-SYSTEM.md under "About built by the
- * youth". Mobile values first; tablet from `md`, desktop from `xl`.
+ * youth".
  */
 :root {
-  /* The pale background shape (534:315; 2210 x 1724 on desktop, 1738.26 x
-     1356 on tablet and phones, the same shape): its box from the section's
-     top left (desktop: from the centred 1440 column), reaching 180 / 444
-     above the section, into Mission & Vision. */
-  --youth-shape-left: -22.9588rem;
-  --youth-shape-top: -11.25rem;
-  --youth-shape-width: 108.64124rem;
-  /* Scroll-linked: across the section's scroll (its top entering the
-     viewport to its bottom leaving) the shape rises this far from its Figma
-     place, its top edge reaching further up into Mission & Vision. */
-  --youth-shape-drift: 4rem;
   /* The faces' entrance and cursor drift: the Everywhere section's shapes'
      (the shared shape motion), the faces entering one after another. */
   --duration-youth-face: var(--duration-everywhere-shape);
@@ -987,21 +976,6 @@
   --duration-youth-face-stagger: var(--duration-everywhere-stat-stagger);
   --youth-pointer-drift: var(--everywhere-pointer-drift);
   --duration-youth-pointer: var(--duration-everywhere-pointer);
-}
-
-@media (width >= 48rem) {
-  :root {
-    --youth-shape-drift: 6rem;
-  }
-}
-
-@media (width >= 80rem) {
-  :root {
-    --youth-shape-left: -14.75rem;
-    --youth-shape-top: -27.75rem;
-    --youth-shape-width: 138.125rem;
-    --youth-shape-drift: 7.5rem;
-  }
 }
 
 /*
@@ -1064,6 +1038,12 @@
   /* The timeline line's track (Figma 542:48, #b6b6ba); its fill is
      Obsidian. */
   --color-about-history-track: #b6b6ba;
+  /* About mission and vision's two background shapes over Landing Cyan
+     (Figma 717:2343 / 717:2344): a brighter cyan, and a brighter one
+     still. Approved as section colours (no existing token reproduces
+     them). */
+  --color-about-mission-shape: #24bec7;
+  --color-about-mission-shape-bright: #1dc7d0;
 }
 
 :root {
@@ -1850,6 +1830,13 @@
     var(--neighbornets-edge-drift) * 1.5 + 0.5rem
   );
   --neighbornets-edge-seam: 1px;
+  /* How far the section rises under the stories snippet above it (over its
+     empty foot, within this section's own headroom): the lowest headshot
+     sits 128 / 154 / 159px above the shape's crest at rest (from 212 / 290
+     / 251), so a headshot still on screen stays clear of the edges as they
+     drift up. The stories section paints above, its Warm Snow ending here
+     so this section's shows through. */
+  --stories-switcher-overlap: 5.25rem;
   /* The tile: the desktop tile (484px) at most, scaled down proportionally
      (the full width on phones, half of it on tablets). */
   --neighbornets-tile-width: min(100vw, 30.25rem);
@@ -1886,6 +1873,7 @@
 
 @media (width >= 48rem) {
   :root {
+    --stories-switcher-overlap: 8.5rem;
     --neighbornets-tile-width: min(50vw, 30.25rem);
     --neighbornets-tile-top: max(
       1rem,
@@ -1896,6 +1884,7 @@
 
 @media (width >= 80rem) {
   :root {
+    --stories-switcher-overlap: 5.75rem;
     --neighbornets-tile-width: 30.25rem;
   }
 }
