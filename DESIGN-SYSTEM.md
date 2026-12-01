@@ -791,12 +791,12 @@ The About page's "A generation to believe in" section, under the hero
 
 The About page's mission and vision (Figma 507:402, tablet 717:2363, mobile
 717:2397; the tighter redesign), under "A generation to believe in", built
-in `src/app/about/mission-vision-section.tsx` (server).
+in `src/app/about/mission-vision-section.tsx` (server), with
+`mission-vision-motion.tsx` (client: the photo's cursor drift only).
 
 - **Colour:** Landing Cyan (`bg-landing-cyan`, Figma's `#23B8C0`), its text
-  Warm Snow, as in Figma. Warm Snow on Landing Cyan is 2.32:1, under
-  the 4.5:1 (3:1 for the large labels) WCAG asks of text; Figma's choice,
-  kept as designed and flagged.
+  Obsidian (`text-brand-obsidian`), as in Figma: 7.33:1 on the cyan. (The
+  first cut of the redesign had Warm Snow text, 2.32:1.)
 - **Content:** YM's official mission and vision, verbatim. Each block: its
   label ("Our mission" / "Our vision", Figtree Bold, `text-lead` /
   `text-card-title` / `text-mobile-display`: Figma's 24 / 28 / 32), the
@@ -828,8 +828,24 @@ in `src/app/about/mission-vision-section.tsx` (server).
 - **Buttons:** the site's `StandardButton` (light: Obsidian, 7.33:1 on
   the cyan), not Figma's flat Royal block: it is the standard in-page CTA
   everywhere. It is 2px taller than Figma's button (51 vs 49).
-- **Motion:** each block is a `TextReveal`, its button revealed whole.
-  Nothing else moves.
+- **Motion:** each block is a `TextReveal`, its button revealed whole. The
+  two shapes drift clearly with the scroll (each its own `ScrollDrift`
+  layer, promoted and paint-contained): half the drift up as they enter,
+  half down as they leave, the brighter, front one further, so they part
+  as they pass. With a fine pointer, while the section is on screen, the
+  photo trails the cursor slightly (the shared `trackPointerDrift`, read
+  once a frame, eased by a compositor transition): sideways only, as it
+  stands on the section's foot. Nothing follows a touch; under reduced
+  motion nothing moves.
+
+| Token                                | Value                     | Use                                        |
+| ------------------------------------ | ------------------------- | ------------------------------------------ |
+| `--about-mission-shape-drift`        | 6rem / 8rem from desktop  | The bigger shape's scroll drift (total)    |
+| `--about-mission-shape-bright-drift` | 9rem / 12rem from desktop | The brighter shape's scroll drift (total)  |
+| `--about-mission-pointer-drift`      | 0.75rem                   | The photo's cursor drift, at screen's edge |
+| `--duration-about-mission-pointer`   | the Everywhere pointer's  | Its easing transition                      |
+| `--ease-about-mission-pointer`       | the Everywhere entrance's | Its easing                                 |
+
 - **Changed from the earlier design:** it was Obsidian text on Warm Snow
   (transparent, stacked over the next section's pale shape), each row the
   label and the statement in two equal columns, with no photo; now 831
@@ -1020,8 +1036,10 @@ background years.
   paragraph; a line (2 x 72, `bg-about-history-track` with an Obsidian fill);
   2026 as four photo digits (Figma's 2x exports, the numeral cut out of each
   photo, `digit-*.webp`) over its big background year (Royal at 4%,
-  `2026-watermark.svg`), and its paragraph with "Read the 2025 annual report"
-  (`StandardButton`, the PDF, a new tab; full width on phones). Paragraphs
+  `2026-watermark.svg`), and its paragraph with two `StandardButton`s, side by side
+  (stacked on phones), 16 apart: "Read the Brothers 2025 annual report" (the
+  PDF) and "Read the Sisters 2025 annual report" (the Google Drive file),
+  each in a new tab. Paragraphs
   Figtree Medium, `text-body` / `text-article-title` / `text-landing-copy`.
 - **Layout:** desktop, the heading at the left of the 1995 (inset 80), the
   1995 and its paragraph from 550 (810 wide), the line under that column's
@@ -1165,6 +1183,21 @@ sequence and the Shura handoff follow.
   scrub; the section is Figma's default frame and scrolls normally, with no
   hover reveal (no `data-phase`). The layout switch is CSS (keep its query
   in step with `PINNED_QUERY` in the scrub); the script drives nothing.
+- **Plays once** per page load, on the way down. The commit point is the
+  Shura section's top crossing the middle of the viewport on the way
+  down (a load restored further down, which the page takes back to the
+  top, never crosses it):
+  from there the scrub stops following the scroll, holding the empty end
+  of the sequence on screen. As soon as the section is out of view, or the
+  reader turns back up, it takes `data-played` and drops to the static
+  layout for good: its default state (the two logos side by side and the
+  copy), no pin, no runway, and the Shura section's overlap gone. The
+  scroll position shifts by the height that removed (`shiftScroll`, which
+  carries Lenis's momentum with it), so nothing on screen moves; if the
+  section is in view then, its default state fades in over
+  `--duration-two-sides-hover`. Up or down from then on it stays static; a
+  reload (or coming back to the page) plays it again. Before the commit
+  point it scrubs both ways, as above.
 - **Touch:** no reveal; the logos stay as they are.
 
 | Token                                                                                             | Value                                   | Use                                                                                   |

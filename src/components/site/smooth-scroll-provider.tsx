@@ -79,6 +79,35 @@ export function smoothScrollTo(top: number, onComplete?: () => void) {
   onComplete?.();
 }
 
+/**
+ * Moves the page's scroll position by `delta` (px) at once, without
+ * breaking a smooth scroll in flight: for when content above the viewport
+ * changes height and the view must stay where it is. Lenis's current,
+ * target and in-flight animation positions all shift with it (it would
+ * otherwise scroll back to its old position on the next frame), so its
+ * momentum carries on. A plain jump under reduced motion.
+ */
+export function shiftScroll(delta: number) {
+  if (!delta) return;
+  // Lenis keeps its in-flight animation private; these are its fields as of
+  // lenis@1.3.26.
+  const lenis = activeLenis as unknown as {
+    animatedScroll: number;
+    targetScroll: number;
+    animate: { from: number; to: number; value: number };
+  } | null;
+  if (!lenis) {
+    window.scrollTo({ top: window.scrollY + delta, behavior: "instant" });
+    return;
+  }
+  lenis.animatedScroll += delta;
+  lenis.targetScroll += delta;
+  lenis.animate.from += delta;
+  lenis.animate.to += delta;
+  lenis.animate.value += delta;
+  window.scrollTo({ top: lenis.animatedScroll, behavior: "instant" });
+}
+
 export function SmoothScrollProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const media = window.matchMedia(REDUCED_MOTION_QUERY);

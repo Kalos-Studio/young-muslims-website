@@ -3,6 +3,8 @@
 import { useMotionValueEvent, useScroll } from "motion/react";
 import { useLayoutEffect, useRef } from "react";
 
+import { readTimeToken } from "@/components/site/blob-reveal";
+import { shiftScroll } from "@/components/site/smooth-scroll-provider";
 import { readLengthToken } from "@/lib/motion-tokens";
 import { readRootToken } from "@/lib/shape-motion";
 
@@ -170,11 +172,25 @@ type Parts = {
  * layers, and only when they change; `data-phase` only when the phase does.
  * Lenis smooths the wheel. Outside the pinned layout (reduced motion, short
  * screens) nothing is driven and every value is cleared.
+ *
+ * It plays once per page load, on the way down. Its commit point is the
+ * Shura section's top reaching the middle of the viewport: from there the
+ * scrub stops following the scroll (holding what is on screen, the empty
+ * end of the sequence), and as soon as the section is out of view, or the
+ * reader turns back up, the section takes `data-played` and drops to the
+ * static layout for good (its default state: the two logos side by side,
+ * the copy; no pin, no runway; the Shura section's overlap goes with it).
+ * The scroll position shifts by the height that took away, so nothing on
+ * screen moves (Lenis's momentum carries on). If the section is in view
+ * then, its default state fades in over `--duration-two-sides-hover`.
+ * Up and down from then on, it stays static; a reload plays it again.
  */
 export function TwoSidesScrub() {
   const targetRef = useRef<HTMLDivElement>(null);
   const partsRef = useRef<Parts | null>(null);
   const written = useRef(new Map<HTMLElement, string>());
+  /** Past the commit point: the scrub no longer follows the scroll. */
+  const committed = useRef(false);
   const { scrollYProgress } = useScroll({
     target: targetRef,
     offset: ["start start", "end end"],
@@ -197,7 +213,7 @@ export function TwoSidesScrub() {
 
   const apply = (progress: number) => {
     const parts = partsRef.current;
-    if (!parts) return;
+    if (!parts || committed.current) return;
     const { phases } = parts;
     const p = clamp(progress);
     const phase = p < phases.holdEnd ? "default" : "collapsing";
@@ -332,7 +348,62 @@ export function TwoSidesScrub() {
       });
     };
 
+    /*
+     * Drops the section to the static layout for good, keeping what is on
+     * screen in place: the Shura section's top is measured either side of
+     * the change and the scroll shifted by the difference (unless the
+     * section is below the viewport, where nothing above it moves).
+     */
+    let played = false;
+    const settle = () => {
+      if (played) return;
+      played = true;
+      const shura = section.nextElementSibling;
+      const box = section.getBoundingClientRect();
+      const inView = box.bottom > 0 && box.top < window.innerHeight;
+      const before = shura?.getBoundingClientRect().top ?? 0;
+      clear();
+      section.dataset.played = "";
+      const after = shura?.getBoundingClientRect().top ?? 0;
+      if (box.top < window.innerHeight) shiftScroll(after - before);
+      const stage = one("stage");
+      if (inView && stage)
+        stage.animate([{ opacity: 0 }, { opacity: 1 }], {
+          duration: readTimeToken("--duration-two-sides-hover", 600),
+          easing: readRootToken("--ease-two-sides-hover", "ease-out"),
+        });
+    };
+
+    // The commit is a crossing, on the way down: the Shura section's top
+    // seen below the middle, then at or above it. (A load restored further
+    // down, which the page then takes back to the top, never crosses it.)
+    let lastY = window.scrollY;
+    let shuraBelowMiddle = false;
+    const watch = () => {
+      const y = window.scrollY;
+      const up = y < lastY;
+      lastY = y;
+      if (played || !partsRef.current) return;
+      if (!committed.current) {
+        const shura = section.nextElementSibling;
+        if (!shura) return;
+        const below =
+          shura.getBoundingClientRect().top > window.innerHeight / 2;
+        const crossed = shuraBelowMiddle && !below && !up;
+        shuraBelowMiddle = below;
+        if (!crossed) return;
+        committed.current = true;
+      }
+      const box = section.getBoundingClientRect();
+      if (up || box.bottom <= 0 || box.top >= window.innerHeight) settle();
+    };
+
     const arm = () => {
+      if (played) return;
+      if (committed.current) {
+        settle();
+        return;
+      }
       clear();
       const stage = one("stage");
       if (!pinned.matches || !stage) return;
@@ -358,16 +429,21 @@ export function TwoSidesScrub() {
         rigSize: rigs[0]?.rig.offsetWidth ?? 1,
       };
       apply(scrollYProgress.get());
+      watch();
     };
     arm();
     pinned.addEventListener("change", arm);
     across.addEventListener("change", arm);
     window.addEventListener("resize", arm);
+    window.addEventListener("scroll", watch, { passive: true });
     return () => {
       pinned.removeEventListener("change", arm);
       across.removeEventListener("change", arm);
       window.removeEventListener("resize", arm);
+      window.removeEventListener("scroll", watch);
       clear();
+      delete section.dataset.played;
+      committed.current = false;
     };
     // `apply` reads only refs; re-arming per render would reset the cache.
     // eslint-disable-next-line react-hooks/exhaustive-deps

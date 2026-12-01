@@ -11,6 +11,13 @@
    less, where the stacked logos and copy would not fit the stage) keep the
    static layout, and nothing is driven.
 
+   Played (data-played on the section, set by the scrub): the sequence plays
+   once per page load, scrolling down. Once the Shura section's top has
+   reached the middle of the viewport, and as soon as the section is out of
+   view (or the reader turns back up), the section drops to the static
+   layout for good: the logos and copy in their default state, no pin, no
+   runway, nothing driven.
+
    The hover reveal: with a fine pointer, and only while the pinned stage
    is in its default phase (data-phase, set by the scrub), hovering a side
    dims its logo, brings its wordmark in over it and its four photos out of
@@ -20,11 +27,11 @@
 
 @media (prefers-reduced-motion: no-preference) and (height > 30rem) and (width >= 48rem),
   (prefers-reduced-motion: no-preference) and (height > 46rem) {
-  .section {
+  .section:not([data-played]) {
     height: var(--two-sides-section-height);
   }
 
-  .stage {
+  .section:not([data-played]) .stage {
     position: sticky;
     top: 0;
     display: flex;
@@ -46,18 +53,18 @@
     pointer-events: none;
   }
 
-  .stage:not([data-phase="collapsing"]) .inner {
+  .section:not([data-played]) .stage:not([data-phase="collapsing"]) .inner {
     pointer-events: auto;
   }
 
   /* The stage centres the content; Figma's frame padding is for the static
      layout. */
-  .stage .inner {
+  .section:not([data-played]) .stage .inner {
     width: 100%;
     padding-block: 0;
   }
 
-  .fade {
+  .section:not([data-played]) .fade {
     will-change: opacity;
   }
 }
@@ -128,7 +135,7 @@
 
 @media (prefers-reduced-motion: no-preference) and (height > 30rem) and (width >= 48rem),
   (prefers-reduced-motion: no-preference) and (height > 46rem) {
-  .rig {
+  .section:not([data-played]) .rig {
     position: absolute;
     top: 0;
     left: 0;
@@ -141,12 +148,12 @@
     will-change: transform, opacity;
   }
 
-  .rigStandalone {
+  .section:not([data-played]) .rigStandalone {
     opacity: 0;
     will-change: opacity;
   }
 
-  .rigMark {
+  .section:not([data-played]) .rigMark {
     will-change: opacity;
   }
 }

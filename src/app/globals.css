@@ -1046,6 +1046,29 @@
   --color-about-mission-shape-bright: #1dc7d0;
 }
 
+/*
+ * About mission and vision motion (DESIGN-SYSTEM.md, "About mission and
+ * vision"). The two background shapes drift clearly with the scroll
+ * (ScrollDrift: half of it up as they enter, half down as they leave), the
+ * smaller, brighter one (in front) further, so they part as they pass; the
+ * photo trails the cursor only slightly (the shared pointer drift, at
+ * screen's edge), so the two read as different motions.
+ */
+:root {
+  --about-mission-shape-drift: 6rem;
+  --about-mission-shape-bright-drift: 9rem;
+  --about-mission-pointer-drift: 0.75rem;
+  --duration-about-mission-pointer: var(--duration-everywhere-pointer);
+  --ease-about-mission-pointer: var(--ease-everywhere-enter);
+}
+
+@media (width >= 80rem) {
+  :root {
+    --about-mission-shape-drift: 8rem;
+    --about-mission-shape-bright-drift: 12rem;
+  }
+}
+
 :root {
   /* The front 1995 and each background year: a fade in. */
   --duration-about-history-fade: 700ms;
