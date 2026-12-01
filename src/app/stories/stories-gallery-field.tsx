@@ -4,7 +4,11 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, type ReactNode } from "react";
 
 import { readTimeToken } from "@/components/site/blob-reveal";
-import { type BrandColor, pickPopColor } from "@/lib/brand-palette";
+import {
+  type BrandColor,
+  needsDarkText,
+  pickPopColor,
+} from "@/lib/brand-palette";
 import {
   FINE_POINTER,
   readRootToken,
@@ -27,6 +31,9 @@ export type FieldFace = {
   face: string;
   slug: string;
   name: string;
+  /** The tease's quote and "Name, YM City"; null for a face with no story. */
+  quote: string | null;
+  attribution: string | null;
   src: string;
   srcSet?: string;
   sizes?: string;
@@ -42,6 +49,13 @@ export type FieldFace = {
 const POOL = 72;
 
 const MASKS = styles as Record<string, string>;
+
+/** The tease's quote mark: a square in the face's pop colour. */
+const MARK =
+  "flex size-8 shrink-0 items-center justify-center font-display text-lead";
+
+/** What the tease says for a face with no story yet. */
+const COMING_SOON = "Story coming soon";
 
 type Cell = { key: string; i: number; j: number; face: number };
 
@@ -71,6 +85,16 @@ type Cell = { key: string; i: number; j: number; face: number };
  *   face to the middle and pops it.
  * - **Hint (fine pointers):** "Drag to explore" by the cursor as it comes
  *   onto the band, until the first drag (see `showHint`).
+ * - **Quote tease:** under the band, outside the lens, at a fixed size: the
+ *   face's quote (two lines at most) and "Name, YM City", after a quote
+ *   mark in its pop colour (its text dark or light by the colour's
+ *   luminance), or "Story coming soon" for a face with no story. It shows
+ *   the face at rest at the lens's centre (every device; touch's only
+ *   tease), the hovered face (a mouse; back to the centre face a moment
+ *   after the cursor leaves it) and the focused face (the keyboard). It
+ *   fades out while the field is dragged or gliding and back in as it
+ *   settles. Two layers crossfade (composited opacity); text is written
+ *   only when the face it shows changes, never per frame.
  * - **Reduced motion:** no glide or keyboard easing; drags and the keyboard
  *   move the field directly, and the hint appears without fading.
  */
@@ -84,6 +108,7 @@ export function StoriesGalleryField({
 }) {
   const router = useRouter();
   const bandRef = useRef<HTMLDivElement>(null);
+  const teaseRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const band = bandRef.current;
@@ -105,6 +130,7 @@ export function StoriesGalleryField({
     let hintOffset = 20;
     let glideTime = 325;
     let panTime = 160;
+    let lingerTime = 300;
     const measure = () => {
       const ratio = (name: string, fallback: number) =>
         Number.parseFloat(readRootToken(name, String(fallback))) || fallback;
@@ -127,6 +153,10 @@ export function StoriesGalleryField({
       hintOffset = readLengthToken("--stories-gallery-hint-offset", 20);
       glideTime = readTimeToken("--duration-stories-gallery-glide", 325);
       panTime = readTimeToken("--duration-stories-gallery-pan", 160);
+      lingerTime = readTimeToken(
+        "--duration-stories-gallery-tease-linger",
+        300,
+      );
     };
     measure();
 
@@ -146,6 +176,8 @@ export function StoriesGalleryField({
     const nodeFocused = nodes.map(() => false);
     const cellNode = new Map<string, number>();
     const colors = new Map<number, BrandColor>();
+    /** The face drawn largest: at rest, the one at the lens's centre. */
+    let centreFace = -1;
 
     /** The face lattice cell (i, j) shows (gallery-people.ts). */
     const faceAt = (i: number, j: number) => {
@@ -243,6 +275,12 @@ export function StoriesGalleryField({
         const cell = nodeCell[n];
         if (cell && !wanted.has(cell.key)) hide(n);
       }
+      let largest = 0;
+      for (const cell of wanted.values())
+        if (cell.scale > largest) {
+          largest = cell.scale;
+          centreFace = cell.face;
+        }
       let free = 0;
       for (const cell of wanted.values()) {
         let n = cellNode.get(cell.key);
@@ -305,7 +343,10 @@ export function StoriesGalleryField({
       }
       layout();
       if (moving) schedule();
-      else last = 0;
+      else {
+        last = 0;
+        restTease();
+      }
     };
     const schedule = () => {
       if (!frame && onScreen) frame = requestAnimationFrame(tick);
@@ -343,6 +384,70 @@ export function StoriesGalleryField({
     });
     resize.observe(band);
     layout();
+
+    // The quote tease (see the component's notes).
+    const tease = teaseRef.current;
+    const teaseLayers = tease
+      ? [...tease.querySelectorAll<HTMLElement>("[data-tease-layer]")]
+      : [];
+    let teaseFace = -1;
+    let teaseColor: BrandColor | null = null;
+    let teaseLayer = 0;
+    let teaseHidden = true;
+    let lingerTimer = 0;
+    let wheelTimer = 0;
+    const darkText = new Map<BrandColor, boolean>();
+    /** The face's pop colour, picked (and given its nodes) if it has none. */
+    const colorOf = (face: number) => {
+      let color = colors.get(face);
+      if (!color) {
+        color = pickPopColor(undefined);
+        colors.set(face, color);
+        for (let n = 0; n < nodes.length; n++)
+          if (nodeFace[n] === face) paint(n, false);
+      }
+      return color;
+    };
+    const showTease = (face: number) => {
+      window.clearTimeout(lingerTimer);
+      if (!tease || teaseLayers.length < 2 || face < 0) return;
+      if (teaseHidden) {
+        teaseHidden = false;
+        tease.removeAttribute("data-hidden");
+      }
+      const color = colorOf(face);
+      if (face === teaseFace && color === teaseColor) return;
+      teaseFace = face;
+      teaseColor = color;
+      if (!darkText.has(color)) darkText.set(color, needsDarkText(color));
+      const person = faces[face];
+      const outgoing = teaseLayers[teaseLayer];
+      teaseLayer = 1 - teaseLayer;
+      const layer = teaseLayers[teaseLayer];
+      const part = (name: string) =>
+        layer.querySelector<HTMLElement>(`[data-tease="${name}"]`)!;
+      part("mark").className = cn(
+        MARK,
+        color.bg,
+        darkText.get(color) ? "text-brand-obsidian" : "text-brand-pure-white",
+      );
+      part("quote").textContent = person.quote ?? COMING_SOON;
+      part("by").textContent = person.attribution ?? "";
+      outgoing.removeAttribute("data-show");
+      layer.setAttribute("data-show", "");
+    };
+    const hideTease = () => {
+      window.clearTimeout(lingerTimer);
+      if (teaseHidden || !tease) return;
+      teaseHidden = true;
+      tease.setAttribute("data-hidden", "");
+    };
+    /** At rest: the hovered face, else the one at the centre. */
+    const restTease = () => {
+      if (dragging || wheelTimer || velocityX || velocityY || panTarget) return;
+      const n = hovered ? nodes.indexOf(hovered as HTMLAnchorElement) : -1;
+      showTease(n >= 0 && nodeFace[n] >= 0 ? nodeFace[n] : centreFace);
+    };
 
     // The hint ("Drag to explore", fine pointers): it fades in by the
     // cursor as the cursor comes onto the band, follows it, and fades out
@@ -432,6 +537,7 @@ export function StoriesGalleryField({
         dragging = true;
         explored = true;
         hideHint();
+        hideTease();
         band.setPointerCapture(event.pointerId);
         hold(true);
       }
@@ -464,7 +570,10 @@ export function StoriesGalleryField({
     const onPointerLeave = (event: PointerEvent) => {
       if (event.pointerType !== "mouse") return;
       hovered = null;
-      if (!dragging) hideHint();
+      if (!dragging) {
+        hideHint();
+        lingerTimer = window.setTimeout(restTease, lingerTime);
+      }
     };
 
     // A drag's click is dropped before the page transition sees it.
@@ -488,6 +597,12 @@ export function StoriesGalleryField({
       panX -= event.deltaX * unit;
       explored = true;
       hideHint();
+      hideTease();
+      window.clearTimeout(wheelTimer);
+      wheelTimer = window.setTimeout(() => {
+        wheelTimer = 0;
+        restTease();
+      }, glideTime);
       velocityX = velocityY = 0;
       panTarget = null;
       schedule();
@@ -500,7 +615,16 @@ export function StoriesGalleryField({
       if (node === hovered) return;
       hovered = node;
       const n = node ? nodes.indexOf(node as HTMLAnchorElement) : -1;
-      if (n >= 0 && nodeFace[n] >= 0) paint(n, true);
+      if (n >= 0 && nodeFace[n] >= 0) {
+        paint(n, true);
+        // Over a face at rest: its tease (while the field glides, the
+        // tease waits for it to settle).
+        if (!velocityX && !velocityY && !panTarget) showTease(nodeFace[n]);
+      } else {
+        // Off the faces: back to the centre face after a moment.
+        window.clearTimeout(lingerTimer);
+        lingerTimer = window.setTimeout(restTease, lingerTime);
+      }
     };
 
     // The keyboard: a person's link pans their nearest face to the middle.
@@ -536,6 +660,7 @@ export function StoriesGalleryField({
       for (let n = 0; n < nodes.length; n++)
         if (nodeFace[n] === face) paint(n, false);
       link.dataset.transitionColor = color.name;
+      showTease(face);
       schedule();
     };
     const onFocusOut = () => {
@@ -576,77 +701,133 @@ export function StoriesGalleryField({
       }
       hideHint();
       hold(false);
+      window.clearTimeout(lingerTimer);
+      window.clearTimeout(wheelTimer);
     };
   }, [faces]);
 
   return (
-    <div
-      ref={bandRef}
-      className={styles.band}
-      // Where the page transition did not take a face's click (reduced
-      // motion, the entry animation), the router does.
-      onClick={(event) => {
-        const face = (event.target as Element).closest<HTMLAnchorElement>(
-          "[data-gallery-face], [data-gallery-link]",
-        );
-        if (
-          !face?.href ||
-          event.defaultPrevented ||
-          event.button !== 0 ||
-          event.metaKey ||
-          event.ctrlKey ||
-          event.shiftKey ||
-          event.altKey
-        )
-          return;
-        event.preventDefault();
-        router.push(new URL(face.href).pathname);
-      }}
-    >
-      {children}
-      {/* Desktop: dragging is how the field is explored; this says so
-          (shown by the cursor until the first drag). */}
-      <p
-        aria-hidden
-        data-gallery-hint=""
-        className={cn(
-          "pointer-events-none absolute top-0 left-0 z-20 bg-brand-obsidian px-4 py-2.5 text-nav font-semibold whitespace-nowrap text-brand-warm-snow",
-          styles.hint,
-        )}
+    <>
+      <div
+        ref={bandRef}
+        className={styles.band}
+        // Where the page transition did not take a face's click (reduced
+        // motion, the entry animation), the router does.
+        onClick={(event) => {
+          const face = (event.target as Element).closest<HTMLAnchorElement>(
+            "[data-gallery-face], [data-gallery-link]",
+          );
+          if (
+            !face?.href ||
+            event.defaultPrevented ||
+            event.button !== 0 ||
+            event.metaKey ||
+            event.ctrlKey ||
+            event.shiftKey ||
+            event.altKey
+          )
+            return;
+          event.preventDefault();
+          router.push(new URL(face.href).pathname);
+        }}
       >
-        Drag to explore
-      </p>
-      {Array.from({ length: POOL }, (_, n) => (
-        <a
-          key={n}
-          data-gallery-face=""
+        {children}
+        {/* Desktop: dragging is how the field is explored; this says so
+          (shown by the cursor until the first drag). */}
+        <p
           aria-hidden
-          tabIndex={-1}
-          draggable={false}
-          className={styles.face}
+          data-gallery-hint=""
+          className={cn(
+            "pointer-events-none absolute top-0 left-0 z-20 bg-brand-obsidian px-4 py-2.5 text-nav font-semibold whitespace-nowrap text-brand-warm-snow",
+            styles.hint,
+          )}
         >
-          <span className={styles.pop} />
-          {/* The field swaps each node's image as it takes another cell, so
+          Drag to explore
+        </p>
+        {Array.from({ length: POOL }, (_, n) => (
+          <a
+            key={n}
+            data-gallery-face=""
+            aria-hidden
+            tabIndex={-1}
+            draggable={false}
+            className={styles.face}
+          >
+            <span className={styles.pop} />
+            {/* The field swaps each node's image as it takes another cell, so
               it is a plain <img> given the optimised sources (srcSet from
               next/image's getImageProps). */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            alt=""
-            draggable={false}
-            decoding="async"
-            className={styles.photo}
-          />
-        </a>
-      ))}
-      <ul aria-label="Stories" className="sr-only">
-        {faces.map((face) => (
-          <li key={face.face}>
-            <a href={`/stories/${face.slug}`} data-gallery-link={face.face}>
-              {face.name}’s story
-            </a>
-          </li>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              alt=""
+              draggable={false}
+              decoding="async"
+              className={styles.photo}
+            />
+          </a>
         ))}
-      </ul>
+        <ul aria-label="Stories" className="sr-only">
+          {faces.map((face) => (
+            <li key={face.face}>
+              {/* The tease, for assistive tech: the quote (or "story
+                  coming soon") is part of the link's name. */}
+              <a
+                href={`/stories/${face.slug}`}
+                data-gallery-link={face.face}
+                aria-label={`${face.name}’s story: ${face.quote ? `“${face.quote}”` : COMING_SOON.toLowerCase()}`}
+              >
+                {face.name}’s story
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      {/* The quote tease, under the band and outside the lens. */}
+      <div
+        ref={teaseRef}
+        aria-hidden
+        data-hidden=""
+        className={cn("mx-auto max-w-xl px-8", styles.tease)}
+      >
+        <TeaseRow sizer />
+        <TeaseRow />
+        <TeaseRow />
+      </div>
+    </>
+  );
+}
+
+/**
+ * One row of the quote tease: the mark, the quote and who said it. The
+ * `sizer` row is invisible and holds the tease's height (two quote lines
+ * and the name); the two layer rows take turns showing a face.
+ */
+function TeaseRow({ sizer = false }: { sizer?: boolean }) {
+  return (
+    <div
+      data-tease-layer={sizer ? undefined : ""}
+      className={cn(
+        "flex items-start justify-center gap-3",
+        sizer ? "invisible" : styles.teaseLayer,
+      )}
+    >
+      <span data-tease="mark" className={MARK}>
+        “
+      </span>
+      <div className="min-w-0">
+        <p data-tease="quote" className="line-clamp-2 text-body font-medium">
+          {sizer ? (
+            <>
+              &nbsp;
+              <br />
+              &nbsp;
+            </>
+          ) : null}
+        </p>
+        <p data-tease="by" className="mt-1 text-nav font-bold">
+          {sizer ? <>&nbsp;</> : null}
+        </p>
+      </div>
     </div>
   );
 }

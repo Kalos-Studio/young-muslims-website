@@ -61,6 +61,41 @@
   }
 }
 
+/* The quote tease under the band (stories-gallery-field.tsx): its layers
+   share one grid cell, the invisible sizer setting its height (two quote
+   lines and the name) so nothing below moves as the text changes. The
+   shown layer fades in as the other fades out (composited opacity); the
+   whole tease fades out while the field is dragged or gliding. */
+.tease {
+  display: grid;
+  transition: opacity var(--duration-stories-gallery-tease) var(--ease-stories);
+}
+
+.tease[data-hidden] {
+  opacity: 0;
+}
+
+.tease > * {
+  grid-area: 1 / 1;
+}
+
+.teaseLayer {
+  opacity: 0;
+  transition: opacity var(--duration-stories-gallery-tease) var(--ease-stories);
+  will-change: opacity;
+}
+
+.teaseLayer[data-show] {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tease,
+  .teaseLayer {
+    transition: none;
+  }
+}
+
 /* A face: a full-size square at the band's top left, placed and scaled by
    its transform (on its own layer, rastered at full size and only ever
    scaled down, so it stays sharp). Hidden until the field places it. */
