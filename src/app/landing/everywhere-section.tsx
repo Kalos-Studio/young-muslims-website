@@ -26,9 +26,15 @@ const REPORT_URL =
 /*
  * The four shape-photos (each a tinted rim and a masked group photo,
  * composited by scripts/everywhere-assets.mjs). Desktop places them as in
- * Figma (73:164), anchored to the screen's corners; tablet (0.72x) and
- * mobile (0.6x) follow their frames' placements, bleeding off the sides.
- * `depth` scales each one's scroll and pointer drift.
+ * Figma (73:164), anchored to the screen's corners. Tablet (0.72x) and
+ * phones (0.5x) bleed them off the sides less than they did, so more of
+ * each shows: tablet at its frame's placements (62-100% in view; the
+ * top-left 65%, where the heading meets it at 768), phones at 62-70% (the
+ * two top ones raised into the band beside the narrow stats, clear of the
+ * subline and "10,000s"). Each was placed by sweep: its box, grown by the
+ * pointer drift, never meets a line of the section's text at any scroll
+ * position, at 360, 390, 768, 1024 and 1279. `depth` scales each one's
+ * scroll and pointer drift.
  */
 const SHAPES: {
   image: StaticImageData;
@@ -39,25 +45,25 @@ const SHAPES: {
     image: shapeTopLeft,
     depth: 0.9,
     className:
-      "top-93.75 -left-31.75 w-50 md:top-11 md:-left-23 md:w-60 xl:top-29.75 xl:left-24 xl:w-83",
+      "top-80 -left-15.75 w-41.5 md:top-11 md:-left-21 md:w-60 xl:top-29.75 xl:left-24 xl:w-83",
   },
   {
     image: shapeTopRight,
     depth: 0.6,
     className:
-      "top-47 -right-27.25 w-52 md:top-13 md:-right-25.75 md:w-62.5 xl:top-29 xl:right-25 xl:w-86.75",
+      "top-62.5 -right-15.5 w-43.25 md:top-13 md:-right-23.75 md:w-62.5 xl:top-29 xl:right-25 xl:w-86.75",
   },
   {
     image: shapeBottomLeft,
     depth: 1,
     className:
-      "bottom-28 -left-25.5 w-51.25 md:bottom-21.25 md:-left-24.5 md:w-61.5 xl:bottom-14.5 xl:left-18.5 xl:w-85.5",
+      "bottom-28 -left-12.75 w-42.75 md:bottom-21.25 md:-left-8.5 md:w-61.5 xl:bottom-14.5 xl:left-18.5 xl:w-85.5",
   },
   {
     image: shapeBottomRight,
     depth: 0.75,
     className:
-      "bottom-13.25 -right-17.25 w-46.75 md:bottom-14.5 md:-right-8 md:w-56 xl:bottom-6.25 xl:right-21.5 xl:w-77.75",
+      "bottom-13.25 -right-11.75 w-39 md:bottom-14.5 md:right-0 md:w-56 xl:bottom-6.25 xl:right-21.5 xl:w-77.75",
   },
 ];
 
@@ -176,9 +182,14 @@ export function EverywhereSection() {
                 {stat.number}
                 {stat.plus ? (
                   <>
-                    {/* A "+" in Boldonse below xl; Figma's add icon from it
-                        (the "+" stays for screen readers). */}
-                    <span className="xl:sr-only">+</span>
+                    {/* Figma's add icon at every width, as the About stats
+                        draw their "+": 60px beside the 54px number on
+                        desktop, 36px (the same ratio) beside the 32px one
+                        below. The "+" is for screen readers. */}
+                    <span className="sr-only">+</span>
+                    <span aria-hidden className="xl:hidden">
+                      <MaterialIcon name="add" size={36} />
+                    </span>
                     <span aria-hidden className="hidden xl:block">
                       <MaterialIcon name="add" size={60} />
                     </span>

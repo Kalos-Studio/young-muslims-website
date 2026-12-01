@@ -1577,8 +1577,7 @@ built in `src/app/landing/principles-section.tsx` with its motion in
   sticks to the viewport (`position: sticky`, not fixed: the footer Easter
   egg transforms the page wrapper) and the runway's scroll scrubs the reveal
   (Motion `useScroll` across the section; Lenis drives the real scroll, so
-  no Lenis code is involved). The heading opens on Warm Snow with Tarbiyyah
-  peeking from below; Tarbiyyah rises to full, and the heading turns light
+  no Lenis code is involved). The heading opens on Warm Snow, where Figma centres it (`--principles-heading-centre`), with Tarbiyyah peeking from halfway down below it; Tarbiyyah rises to full, and the heading turns light
   where the photo reaches it. Each later principle rises over the one before
   until only that one's strip shows at the top: its word, centred, over a
   slice of its photo. Once the collapse is complete, a 40% Obsidian scrim
@@ -1613,23 +1612,24 @@ built in `src/app/landing/principles-section.tsx` with its motion in
 
 Mobile values first; tablet and desktop from `md`:
 
-| Token                                                        | Value                                               | Use                                                                                                                                                                                      |
-| ------------------------------------------------------------ | --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--principles-stage-height`                                  | 100dvh                                              | The pinned stage, as the sticky hero                                                                                                                                                     |
-| `--principles-strip-max`                                     | 6.25rem / 10.4375rem                                | A strip's height: 100px on mobile, Figma's 167px from `md`                                                                                                                               |
-| `--principles-strip`                                         | min(max, room / 3)                                  | The strip: its max, or less on short screens, so the header clearance and three strips end the strip gap above the last word                                                             |
-| `--principles-header-clearance`                              | 5rem / 6.0625rem                                    | The strips stack below the fixed header (80 / 97px); the first strip's band includes it                                                                                                  |
-| `--principles-strip-gap`                                     | 1.5rem                                              | The least space between the last strip and the last principle's word                                                                                                                     |
-| `--principles-content-bottom`                                | 5.375rem / clamp(3rem, stage - 52.5rem, 11.5625rem) | How far the button sits above a panel's foot: Figma's 86px on mobile; 185px from `md` at a 1024px stage, closing to 48px on shorter ones                                                 |
-| `--principles-content-height` / `--principles-content-reach` | 13.6875rem / bottom + height                        | The tallest word-to-button block (219px), and how far its top sits above the foot                                                                                                        |
-| `--principles-peek`                                          | 0.6436                                              | Where the first principle peeks from as the section arrives (Figma y 659 of 1024)                                                                                                        |
-| `--principles-rise`                                          | 0.65                                                | Stage heights of scroll for the first principle to rise to full                                                                                                                          |
-| `--principles-step`                                          | 0.75                                                | Stage heights of scroll for each later principle to rise and collapse the one before                                                                                                     |
-| `--principles-hold`                                          | 0.5                                                 | Stage heights of scroll held after each principle, fully revealed (a long beat before the next takes over)                                                                               |
-| `--principles-scrim-fade`                                    | 0.6                                                 | A fresh strip's scrim waits for its collapse to finish, then fades in over this share of the hold after it (0.09 stage heights, about 92px of scroll at 1024 tall)                       |
-| `--principles-runway`                                        | stage x (rise + 4 holds + 3 steps)                  | The pinned scroll: 4.9 stages, so the section is 5.9 stages tall (6042px at 1024 tall, 4980px at 844)                                                                                    |
-| `--principles-photo-shift`                                   | 0.5625                                              | How far a collapsing principle's photo slides up (Figma 576 of 1024), so its strip shows the heart of it                                                                                 |
-| `--principles-photo-lower-sustainability` / `-impact`        | 0.2 / 0.16                                          | Sustainability and Societal Impact (`lowerPhoto`): drawn from their top and lowered this share of the stage on the pinned panels from tablet up, so their faces clear the earlier strips |
+| Token                                                        | Value                                               | Use                                                                                                                                                                                                    |
+| ------------------------------------------------------------ | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `--principles-stage-height`                                  | 100dvh                                              | The pinned stage, as the sticky hero                                                                                                                                                                   |
+| `--principles-strip-max`                                     | 6.25rem / 10.4375rem                                | A strip's height: 100px on mobile, Figma's 167px from `md`                                                                                                                                             |
+| `--principles-strip`                                         | min(max, room / 3)                                  | The strip: its max, or less on short screens, so the header clearance and three strips end the strip gap above the last word                                                                           |
+| `--principles-header-clearance`                              | 5rem / 6.0625rem                                    | The strips stack below the fixed header (80 / 97px); the first strip's band includes it                                                                                                                |
+| `--principles-strip-gap`                                     | 1.5rem                                              | The least space between the last strip and the last principle's word                                                                                                                                   |
+| `--principles-content-bottom`                                | 5.375rem / clamp(3rem, stage - 52.5rem, 11.5625rem) | How far the button sits above a panel's foot: Figma's 86px on mobile; 185px from `md` at a 1024px stage, closing to 48px on shorter ones                                                               |
+| `--principles-content-height` / `--principles-content-reach` | 13.6875rem / bottom + height                        | The tallest word-to-button block (219px), and how far its top sits above the foot                                                                                                                      |
+| `--principles-peek`                                          | 0.5                                                 | Where the first principle peeks from as the section arrives: halfway down (Figma's 0.6436, y 659 of 1024, raised for YM so the first principle reads with the heading, without the empty band between) |
+| `--principles-heading-centre`                                | 0.3218                                              | Where the pinned heading's centre sits: half Figma's peek, so it stays clear of the header whatever the peek                                                                                           |
+| `--principles-rise`                                          | 0.65                                                | Stage heights of scroll for the first principle to rise to full                                                                                                                                        |
+| `--principles-step`                                          | 0.75                                                | Stage heights of scroll for each later principle to rise and collapse the one before                                                                                                                   |
+| `--principles-hold`                                          | 0.5                                                 | Stage heights of scroll held after each principle, fully revealed (a long beat before the next takes over)                                                                                             |
+| `--principles-scrim-fade`                                    | 0.6                                                 | A fresh strip's scrim waits for its collapse to finish, then fades in over this share of the hold after it (0.09 stage heights, about 92px of scroll at 1024 tall)                                     |
+| `--principles-runway`                                        | stage x (rise + 4 holds + 3 steps)                  | The pinned scroll: 4.9 stages, so the section is 5.9 stages tall (6042px at 1024 tall, 4980px at 844)                                                                                                  |
+| `--principles-photo-shift`                                   | 0.5625                                              | How far a collapsing principle's photo slides up (Figma 576 of 1024), so its strip shows the heart of it                                                                                               |
+| `--principles-photo-lower-sustainability` / `-impact`        | 0.2 / 0.16                                          | Sustainability and Societal Impact (`lowerPhoto`): drawn from their top and lowered this share of the stage on the pinned panels from tablet up, so their faces clear the earlier strips               |
 
 ## Everywhere section
 
@@ -1647,8 +1647,10 @@ with its motion in `everywhere-motion.tsx`.
   `TextReveal`; the closing line and "See our impact", a `StandardButton`
   that opens the 2025 annual report PDF in a new tab (full width on mobile).
 - **Stats:** 200+ NeighborNets, 26 States, 10,000s of young Muslims, in
-  Boldonse Royal (`text-stat` on desktop with Figma's 60px `add` icon;
-  `text-mobile-display` with a "+" below `xl`) over `text-lead` /
+  Boldonse Royal (`text-stat` on desktop, `text-mobile-display` below),
+  the "+" Figma's `add` icon at every width (60px on desktop, 36px below: the
+  same ratio to the number; as the About stats draw theirs; the tablet and
+  mobile frames' Boldonse "+" read differently from desktop's) over `text-lead` /
   `text-body` SemiBold labels. A row from tablet (on desktop at Figma's 323
   and 223 gaps), a column on mobile.
 - **Map:** a static image of the globe (`map.jpg`, the map clipped to the
@@ -1661,9 +1663,15 @@ with its motion in `everywhere-motion.tsx`.
   `everywhere-markers.module.css`, numbered left to right.
 - **Shape-photos:** four, each a tinted rim and a masked group photo
   composited into one image by the same script. On desktop at their Figma
-  places, anchored to the screen's corners and drawn above the map's fade;
-  on tablet (0.72x) and mobile (0.6x) at their frames' places, bleeding off
-  the sides.
+  places, anchored to the screen's corners and drawn above the map's fade.
+  Tablet (0.72x) and phones (0.5x) bleed them off the sides less than
+  their earlier offsets did: tablet at its frame's placements (62 / 65 /
+  86 / 100% of each in view; the top-left 65%, not Figma's 77, where the
+  heading meets it at 768), phones at 62 / 64 / 70 / 70% (the two top ones
+  raised into the band beside the narrow stats, clear of the subline and
+  "10,000s"). Each was placed by sweep: its box, grown by the pointer
+  drift, meets no line of the section's text at any scroll position at
+  360, 390, 768, 1024 and 1279.
 - **Motion,** all on the compositor (one-shot Web Animations of transform and
   opacity, created paused on their first frame and played as each part
   comes 15% into view; scroll parallax written straight to `translate3d`; no

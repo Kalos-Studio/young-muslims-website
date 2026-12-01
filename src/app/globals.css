@@ -1283,12 +1283,17 @@
     )
   );
   /* Scrubbed timeline, in stage heights of scroll. The first principle
-     peeks up from 64.36% down (Figma's y 659 of 1024) as the section
-     arrives and rises to full over the rise; each later principle rises
+     peeks up from halfway down (Figma's 64.36%, its y 659 of 1024, raised
+     for YM so it reads as a pair with the heading, without the empty band
+     between) as the section arrives and rises to full over the rise; each later principle rises
      over the step, covering the one before until only its strip shows; a
      hold follows each, so every principle rests fully revealed for a
      long beat (half a stage of scroll) before the next takes over. */
-  --principles-peek: 0.6436;
+  --principles-peek: 0.5;
+  /* Where the pinned heading's centre sits, as a share of the stage: half
+     Figma's peek (659 / 1024 / 2), so it stays centred in the band Figma
+     gives it, clear of the fixed header, whatever the peek. */
+  --principles-heading-centre: 0.3218;
   --principles-rise: 0.65;
   --principles-step: 0.75;
   --principles-hold: 0.5;
@@ -1347,6 +1352,12 @@
   /* The map frame's width: Figma's 487.9 / 1210.48 / 1440 (the globe at
      0.3388 / 0.8406 / 1 scale), centred and cropped by the section. */
   --everywhere-map-width: 30.4936rem;
+  /* A marker's art box, as a share of the map frame's width (32 of 1440). */
+  --everywhere-marker-size: 2.2222%;
+  /* Markers are laid out this many times their size and scaled back down
+     (as --neighbornets-map-marker-supersample), so a marker on its own layer
+     while it pins on is rastered sharp at DPR 2-3, not rough. */
+  --everywhere-marker-supersample: 4;
   /* The subtle organic top edge over the section above: the hero blob's edge
      (97 units of travel across 1440) pressed into a band this tall, 32px at
      1440 and scaling with the width, never under 20px. */

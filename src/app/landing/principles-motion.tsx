@@ -229,7 +229,7 @@ export function PrinciplesMotion({
         stage: stageHeight,
         strip,
         clearance,
-        peek: readNumber("--principles-peek", 0.6436),
+        peek: readNumber("--principles-peek", 0.5),
         rise: readNumber("--principles-rise", 0.65),
         step: readNumber("--principles-step", 0.75),
         hold: readNumber("--principles-hold", 0.5),

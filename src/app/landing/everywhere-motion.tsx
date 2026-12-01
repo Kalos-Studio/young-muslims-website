@@ -148,11 +148,11 @@ export function EverywhereMotion({
           paused(
             marker,
             [
-              {
-                opacity: 0,
-                transform: `translate3d(0, ${-drop}px, 0) scale(0)`,
-              },
-              { opacity: 1, transform: "translate3d(0, 0, 0) scale(1)" },
+              // The individual properties, which apply after the marker's
+              // own supersample transform (everywhere-section.module.css),
+              // so the drop is in screen pixels.
+              { opacity: 0, translate: `0 ${-drop}px`, scale: "0" },
+              { opacity: 1, translate: "0 0", scale: "1" },
             ],
             {
               duration: pinDuration,
