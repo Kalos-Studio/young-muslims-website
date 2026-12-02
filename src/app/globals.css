@@ -1573,10 +1573,23 @@
   --duration-stories-gallery-hint-fade: var(
     --duration-neighbornets-map-zoom-hint-fade
   );
-  /* The quote chip beside the hovered face: it fades in and out over the
-     pop's time and ease, this far from the face and the band's edges. */
-  --duration-stories-gallery-chip: var(--duration-stories-pop);
+  /* The quote chip beside the hovered face, this far from the face and the
+     band's edges. It enters by a blob reveal: inside the chip's (static)
+     clip, an organic blob in its colour (uneven radii) grows out of the
+     face's side, from a small blob shifted towards that side to 1.8 times
+     the chip about its centre (enough to cover its corners), over the
+     reveal time on the site's blob-reveal ease, its content fading in
+     after the delay. Transform and opacity only. It leaves by a quick
+     fade. */
   --stories-gallery-chip-gap: 0.75rem;
+  --duration-stories-gallery-chip: 280ms;
+  --duration-stories-gallery-chip-content-delay: 90ms;
+  --duration-stories-gallery-chip-exit: 140ms;
+  --ease-stories-gallery-chip: var(--ease-blob-reveal);
+  --stories-gallery-chip-blob: 46% 54% 58% 42% / 52% 44% 56% 48%;
+  --stories-gallery-chip-from-scale: 0.15;
+  --stories-gallery-chip-from-shift: 35%;
+  --stories-gallery-chip-to-scale: 1.8;
 }
 
 @media (width >= 48rem) {

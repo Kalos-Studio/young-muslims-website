@@ -62,17 +62,42 @@
 }
 
 /* The quote chip beside the hovered (or focused) face, placed by its
-   transform (stories-gallery-field.tsx) and shown with `data-show`: a
-   composited opacity fade. Above the faces, under the hint; it takes no
-   pointer input. */
+   transform (stories-gallery-field.tsx). Shown (`data-show`) at once, as
+   the field plays its blob reveal (the blob below growing out of the
+   face's side, inside the chip's static clip; its content fading in);
+   hidden by a quick opacity fade. Above the faces, under the hint; it
+   takes no pointer input. */
 .chip {
   opacity: 0;
-  transition: opacity var(--duration-stories-gallery-chip) var(--ease-stories);
+  transition: opacity var(--duration-stories-gallery-chip-exit)
+    var(--ease-stories);
   will-change: transform, opacity;
 }
 
 .chip[data-show] {
   opacity: 1;
+  transition: none;
+}
+
+/* The chip's colour: an organic blob, at rest scaled to cover the chip. */
+.chipBlob {
+  border-radius: var(--stories-gallery-chip-blob);
+  transform: scale(var(--stories-gallery-chip-to-scale));
+  will-change: transform;
+}
+
+.chipContent {
+  will-change: opacity;
+}
+
+/* The story pages' quote mark (a solid copy, quote-mark-solid.svg), as a
+   mask in the chip's text colour. */
+.chipMark {
+  background-color: currentColor;
+  mask-image: url("../../../design-assets/figma/stories/story-page/quote-mark-solid.svg");
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: top left;
 }
 
 @media (prefers-reduced-motion: reduce) {

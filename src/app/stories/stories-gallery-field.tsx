@@ -50,9 +50,12 @@ const POOL = 72;
 
 const MASKS = styles as Record<string, string>;
 
-/** The quote chip's frame (its colour classes are added per face). */
+/** The quote chip's frame (its text colour is added per face). */
 const CHIP =
-  "pointer-events-none absolute top-0 left-0 z-10 flex w-max max-w-64 items-start gap-3 p-4 xl:max-w-80";
+  "pointer-events-none absolute top-0 left-0 z-10 isolate w-max max-w-64 overflow-clip p-4 xl:max-w-80";
+
+/** The chip's colour blob (its colour is added per face). */
+const BLOB = "absolute inset-0 -z-10";
 
 /** What the chip says for a face with no story yet. */
 const COMING_SOON = "Story coming soon";
@@ -86,7 +89,10 @@ type Cell = { key: string; i: number; j: number; face: number };
  * - **Hint (fine pointers):** "Drag to explore" by the cursor as it comes
  *   onto the band, until the first drag (see `showHint`).
  * - **Quote chip:** beside the hovered face (a mouse) or the focused one
- *   (the keyboard), at a fixed size whatever the face's: the quote (two
+ *   (the keyboard), entering by a blob reveal from the face's side (its
+ *   colour blob growing by transform inside its clip, the content fading
+ *   in) and leaving by a quick fade, at a fixed size
+ *   whatever the face's: the story pages' quote mark, the quote (two
  *   lines at most) and "Name, YM City", or "Story coming soon" for a face
  *   with no story, on the face's pop colour (text dark or light by its
  *   luminance). It sits on whichever side of the face has room, centred on
@@ -129,6 +135,14 @@ export function StoriesGalleryField({
     let glideTime = 325;
     let panTime = 160;
     let chipGap = 12;
+    let chipReveal = {
+      time: 280,
+      delay: 90,
+      ease: "ease-out",
+      fromScale: "0.15",
+      fromShift: "35%",
+      toScale: "1.8",
+    };
     const measure = () => {
       const ratio = (name: string, fallback: number) =>
         Number.parseFloat(readRootToken(name, String(fallback))) || fallback;
@@ -152,6 +166,17 @@ export function StoriesGalleryField({
       glideTime = readTimeToken("--duration-stories-gallery-glide", 325);
       panTime = readTimeToken("--duration-stories-gallery-pan", 160);
       chipGap = readLengthToken("--stories-gallery-chip-gap", 12);
+      chipReveal = {
+        time: readTimeToken("--duration-stories-gallery-chip", 280),
+        delay: readTimeToken(
+          "--duration-stories-gallery-chip-content-delay",
+          90,
+        ),
+        ease: readRootToken("--ease-stories-gallery-chip", "ease-out"),
+        fromScale: readRootToken("--stories-gallery-chip-from-scale", "0.15"),
+        fromShift: readRootToken("--stories-gallery-chip-from-shift", "35%"),
+        toScale: readRootToken("--stories-gallery-chip-to-scale", "1.8"),
+      };
     };
     measure();
 
@@ -381,6 +406,39 @@ export function StoriesGalleryField({
     let chipShown = false;
     let chipSize = { width: 0, height: 0 };
     let chipAt = "";
+    const chipBlob = chip?.querySelector<HTMLElement>('[data-chip="blob"]');
+    const chipContent = chip?.querySelector<HTMLElement>(
+      '[data-chip="content"]',
+    );
+    let chipAnimations: Animation[] = [];
+    /**
+     * The chip's entrance: inside its static clip, its colour blob grows
+     * out of the face's side (a small blob shifted that way, to the scale
+     * that covers the chip), and its content fades in after the delay.
+     * Transform and opacity only, so the compositor runs it.
+     */
+    const revealChip = (fromLeft: boolean) => {
+      for (const animation of chipAnimations) animation.cancel();
+      chipAnimations = [];
+      if (!chipBlob || !chipContent || reduced.matches) return;
+      const { time, delay, ease, fromScale, fromShift, toScale } = chipReveal;
+      const shift = fromLeft ? `-${fromShift}` : fromShift;
+      chipAnimations = [
+        chipBlob.animate(
+          [
+            { transform: `translateX(${shift}) scale(${fromScale})` },
+            { transform: `translateX(0) scale(${toScale})` },
+          ],
+          { duration: time, easing: ease },
+        ),
+        chipContent.animate([{ opacity: 0 }, { opacity: 1 }], {
+          duration: Math.max(0, time - delay),
+          delay,
+          easing: ease,
+          fill: "backwards",
+        }),
+      ];
+    };
     // The mouse's last place, and whether the face under it must be found
     // again (faces moved under it while the hover was not followed).
     let mouse: { x: number; y: number } | null = null;
@@ -400,7 +458,7 @@ export function StoriesGalleryField({
     };
     /** Shows, moves or hides the chip for the focused or hovered face. */
     const placeChip = () => {
-      if (!chip || !chipQuote || !chipBy) return;
+      if (!chip || !chipQuote || !chipBy || !chipBlob) return;
       const still = !dragging && !wheelTimer && !velocityX && !velocityY;
       if (!still) rehover = true;
       else if (rehover) {
@@ -420,21 +478,24 @@ export function StoriesGalleryField({
         if (chipShown) {
           chipShown = false;
           chip.removeAttribute("data-show");
+          // The next show reveals afresh, even on the same face.
+          chipFace = -1;
         }
         return;
       }
       const face = nodeFace[n];
       const color = colorOf(face);
-      if (face !== chipFace || color !== chipColor) {
+      const fresh = face !== chipFace || color !== chipColor;
+      if (fresh) {
         chipFace = face;
         chipColor = color;
         if (!darkText.has(color)) darkText.set(color, needsDarkText(color));
         chip.className = cn(
           CHIP,
           styles.chip,
-          color.bg,
           darkText.get(color) ? "text-brand-obsidian" : "text-brand-pure-white",
         );
+        chipBlob.className = cn(BLOB, styles.chipBlob, color.bg);
         chipQuote.textContent = faces[face].quote ?? COMING_SOON;
         chipBy.textContent = faces[face].attribution ?? "";
         chipSize = { width: chip.offsetWidth, height: chip.offsetHeight };
@@ -462,6 +523,8 @@ export function StoriesGalleryField({
         chipShown = true;
         chip.setAttribute("data-show", "");
       }
+      // A new face (or colour): its blob grows out of the face's side.
+      if (fresh) revealChip(x >= drawn.x);
     };
     afterLayout = placeChip;
 
@@ -712,6 +775,7 @@ export function StoriesGalleryField({
       hideHint();
       hold(false);
       window.clearTimeout(wheelTimer);
+      for (const animation of chipAnimations) animation.cancel();
     };
   }, [faces]);
 
@@ -754,10 +818,22 @@ export function StoriesGalleryField({
       </p>
       {/* The quote chip (mouse and keyboard), placed by the field. */}
       <div aria-hidden data-gallery-chip="" className={cn(CHIP, styles.chip)}>
-        <span className="font-display text-lead">“</span>
-        <div className="min-w-0">
-          <p data-chip="quote" className="line-clamp-2 text-nav font-medium" />
-          <p data-chip="by" className="mt-1 text-nav font-bold empty:hidden" />
+        <span data-chip="blob" className={cn(BLOB, styles.chipBlob)} />
+        <div
+          data-chip="content"
+          className={cn("flex items-start gap-3", styles.chipContent)}
+        >
+          <span className={cn("mt-0.5 size-5 shrink-0", styles.chipMark)} />
+          <div className="min-w-0">
+            <p
+              data-chip="quote"
+              className="line-clamp-2 text-nav font-medium"
+            />
+            <p
+              data-chip="by"
+              className="mt-1 text-nav font-bold empty:hidden"
+            />
+          </div>
         </div>
       </div>
       {Array.from({ length: POOL }, (_, n) => (
