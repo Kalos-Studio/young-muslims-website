@@ -1963,16 +1963,21 @@ hero's wave and before the closing CTA.
   `--stories-gallery-chip-gap` from the face on whichever side has room (the
   roomier if neither fits), centred on it and kept that far inside the band;
   above the faces, under the hint.
-  - **Entrance, a blob reveal:** inside the chip's static clip, its colour
-    is an organic blob (`--stories-gallery-chip-blob` radii) that grows out
-    of the face's side, from `--stories-gallery-chip-from-scale` shifted
-    `--stories-gallery-chip-from-shift` that way to
-    `--stories-gallery-chip-to-scale` about the centre (enough to cover the
-    chip's corners), over `--duration-stories-gallery-chip` (280ms) on the
-    site's blob-reveal ease; the content fades in after
-    `--duration-stories-gallery-chip-content-delay`. Transform and opacity
-    only (a clip-path animation was tried: Chrome does not composite it).
-    Each new face replays it from that face's side.
+  - **Entrance, the leadership panel's blob sweep, from the left:** one
+    of the curated BlobReveal shapes (`--blob-reveal-shape-*`, a fresh one
+    each play, never the last; `data-shape`) masks the chip, a square
+    `--stories-gallery-chip-sweep-size` of the chip's width centred on it,
+    so at rest it covers the chip. It starts `--stories-gallery-chip-sweep-from`
+    chip widths to the left (its right edge just off the chip) and sweeps
+    right over `--duration-stories-gallery-chip` (320ms) on the site's
+    blob-reveal ease, uncovering the colour and the quote behind its organic
+    leading edge. Chrome repaints an animated `mask-position` (or
+    `clip-path`) every frame, so the sweep is made of transforms: the masked
+    layer slides right while its face (colour and content) slides back by as
+    much, holding the quote still under the moving blob. The masked layer's
+    box is widened 20rem each side (`-mx-80 px-80`, the mask placed on its
+    content box) so the blob never meets its clip edge. Each new face
+    re-sweeps from the left; a sweep in progress is replaced.
   - **Exit:** a quick opacity fade (`--duration-stories-gallery-chip-exit`).
   - It hides while the field is dragged, gliding or wheel-panned and comes
     back as it settles, on the face then under the cursor; it adds to the
@@ -2004,26 +2009,26 @@ hero's wave and before the closing CTA.
   the other 17 are placeholders (`community-<face>`, "Community member n"),
   flagged in `gallery-people.ts`, until YM provides their stories.
 
-| Token                                                             | Value                                              | Use                                                                                               |
-| ----------------------------------------------------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| `--stories-gallery-face`                                          | 6rem / 7.5rem from md / 11rem from xl              | A face at full size (at the centre); the field's unit                                             |
-| `--stories-gallery-column` / `--stories-gallery-row`              | 1.35 / 1.32 faces                                  | The lattice's spacing, unlensed (238 and 232 units on desktop; Figma's 250 and 245)               |
-| `--stories-gallery-lens` / `--stories-gallery-reach`              | 2.6 / 3.4 from md / 4.54545 from xl; 4.09091 faces | The lens radius (desktop's Figma's 800 units), and the half-width past which it grows (720 units) |
-| `--stories-gallery-lens-y`                                        | 0.6                                                | How much vertical distance counts towards a face's size                                           |
-| `--stories-gallery-focus-boost`                                   | 0.1                                                | How much smaller than the lens alone the centre's neighbours are                                  |
-| `--stories-gallery-band` / `--stories-gallery-content`            | 5.6 / 5.4 from md / 4 from xl; 2.55 / 1.85 from xl | The band's height, and how far from its middle faces may be                                       |
-| `--stories-gallery-cull`                                          | 0.06                                               | Faces smaller than this are not drawn                                                             |
-| `--duration-stories-gallery-glide`                                | 325ms                                              | A released drag's glide (its speed falls by e every this long)                                    |
-| `--duration-stories-gallery-pan`                                  | 160ms                                              | The keyboard panning a face to the middle (time constant)                                         |
-| `--stories-gallery-drag-threshold`                                | 6px                                                | A press moving less than this stays a click                                                       |
-| `--duration-stories-gallery-hint`                                 | 2000ms                                             | How long "Drag to explore" shows as the cursor comes onto the band                                |
-| `--stories-gallery-hint-offset`                                   | 1.25rem                                            | The hint's distance below and right of the cursor                                                 |
-| `--duration-stories-gallery-hint-fade`                            | the map hint's (240ms)                             | The hint's fade in and out (standard button ease)                                                 |
-| `--stories-gallery-chip-gap`                                      | 0.75rem                                            | The chip's distance from its face and from the band's edges                                       |
-| `--duration-stories-gallery-chip` / `-content-delay` / `-exit`    | 280ms / 90ms / 140ms                               | The chip's blob reveal, its content's fade-in delay, and its exit fade                            |
-| `--ease-stories-gallery-chip`                                     | the blob reveal's                                  | The reveal's ease                                                                                 |
-| `--stories-gallery-chip-blob`                                     | 46% 54% 58% 42% / 52% 44% 56% 48%                  | The chip blob's organic radii                                                                     |
-| `--stories-gallery-chip-from-scale` / `-from-shift` / `-to-scale` | 0.15 / 35% / 1.8                                   | The blob's start (small, towards the face) and end (covering the chip)                            |
+| Token                                                  | Value                                              | Use                                                                                               |
+| ------------------------------------------------------ | -------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `--stories-gallery-face`                               | 6rem / 7.5rem from md / 11rem from xl              | A face at full size (at the centre); the field's unit                                             |
+| `--stories-gallery-column` / `--stories-gallery-row`   | 1.35 / 1.32 faces                                  | The lattice's spacing, unlensed (238 and 232 units on desktop; Figma's 250 and 245)               |
+| `--stories-gallery-lens` / `--stories-gallery-reach`   | 2.6 / 3.4 from md / 4.54545 from xl; 4.09091 faces | The lens radius (desktop's Figma's 800 units), and the half-width past which it grows (720 units) |
+| `--stories-gallery-lens-y`                             | 0.6                                                | How much vertical distance counts towards a face's size                                           |
+| `--stories-gallery-focus-boost`                        | 0.1                                                | How much smaller than the lens alone the centre's neighbours are                                  |
+| `--stories-gallery-band` / `--stories-gallery-content` | 5.6 / 5.4 from md / 4 from xl; 2.55 / 1.85 from xl | The band's height, and how far from its middle faces may be                                       |
+| `--stories-gallery-cull`                               | 0.06                                               | Faces smaller than this are not drawn                                                             |
+| `--duration-stories-gallery-glide`                     | 325ms                                              | A released drag's glide (its speed falls by e every this long)                                    |
+| `--duration-stories-gallery-pan`                       | 160ms                                              | The keyboard panning a face to the middle (time constant)                                         |
+| `--stories-gallery-drag-threshold`                     | 6px                                                | A press moving less than this stays a click                                                       |
+| `--duration-stories-gallery-hint`                      | 2000ms                                             | How long "Drag to explore" shows as the cursor comes onto the band                                |
+| `--stories-gallery-hint-offset`                        | 1.25rem                                            | The hint's distance below and right of the cursor                                                 |
+| `--duration-stories-gallery-hint-fade`                 | the map hint's (240ms)                             | The hint's fade in and out (standard button ease)                                                 |
+| `--stories-gallery-chip-gap`                           | 0.75rem                                            | The chip's distance from its face and from the band's edges                                       |
+| `--duration-stories-gallery-chip` / `-exit`            | 320ms / 140ms                                      | The chip's blob sweep and its exit fade                                                           |
+| `--ease-stories-gallery-chip`                          | the blob reveal's                                  | The sweep's ease                                                                                  |
+| `--stories-gallery-chip-sweep-size`                    | 200%                                               | The blob mask's width, of the chip's (a square, centred on the chip)                              |
+| `--stories-gallery-chip-sweep-from`                    | 1.5                                                | Where the sweep starts: this many chip widths to the left                                         |
 
 ## Story pages
 

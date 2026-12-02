@@ -63,10 +63,9 @@
 
 /* The quote chip beside the hovered (or focused) face, placed by its
    transform (stories-gallery-field.tsx). Shown (`data-show`) at once, as
-   the field plays its blob reveal (the blob below growing out of the
-   face's side, inside the chip's static clip; its content fading in);
-   hidden by a quick opacity fade. Above the faces, under the hint; it
-   takes no pointer input. */
+   the field sweeps its blob mask in from the left; hidden by a quick
+   opacity fade. Above the faces, under the hint; it takes no pointer
+   input. */
 .chip {
   opacity: 0;
   transition: opacity var(--duration-stories-gallery-chip-exit)
@@ -79,15 +78,43 @@
   transition: none;
 }
 
-/* The chip's colour: an organic blob, at rest scaled to cover the chip. */
-.chipBlob {
-  border-radius: var(--stories-gallery-chip-blob);
-  transform: scale(var(--stories-gallery-chip-to-scale));
+/* The chip's blob mask: one of the curated BlobReveal shapes
+   (`data-shape`, 1 by default), a square as wide as the sweep size (of the
+   chip's width: the layer's content box), centred on the chip. At rest it
+   covers the chip. The layer's widened box clips it nowhere. The field
+   sweeps it in from the left by sliding this layer and sliding its face
+   (the colour and content) back by as much, transforms only. */
+.chipSweep {
+  mask-image: var(--blob-reveal-shape-1);
+  mask-repeat: no-repeat;
+  mask-origin: content-box;
+  mask-size: var(--stories-gallery-chip-sweep-size) auto;
+  mask-position: 50% 50%;
   will-change: transform;
 }
 
-.chipContent {
-  will-change: opacity;
+.chipFace {
+  will-change: transform;
+}
+
+.chipSweep[data-shape="2"] {
+  mask-image: var(--blob-reveal-shape-2);
+}
+
+.chipSweep[data-shape="3"] {
+  mask-image: var(--blob-reveal-shape-3);
+}
+
+.chipSweep[data-shape="4"] {
+  mask-image: var(--blob-reveal-shape-4);
+}
+
+.chipSweep[data-shape="5"] {
+  mask-image: var(--blob-reveal-shape-5);
+}
+
+.chipSweep[data-shape="6"] {
+  mask-image: var(--blob-reveal-shape-6);
 }
 
 /* The story pages' quote mark (a solid copy, quote-mark-solid.svg), as a

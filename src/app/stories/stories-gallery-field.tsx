@@ -3,7 +3,10 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, type ReactNode } from "react";
 
-import { readTimeToken } from "@/components/site/blob-reveal";
+import {
+  pickFreshBlobRevealShape,
+  readTimeToken,
+} from "@/components/site/blob-reveal";
 import {
   type BrandColor,
   needsDarkText,
@@ -52,10 +55,16 @@ const MASKS = styles as Record<string, string>;
 
 /** The quote chip's frame (its text colour is added per face). */
 const CHIP =
-  "pointer-events-none absolute top-0 left-0 z-10 isolate w-max max-w-64 overflow-clip p-4 xl:max-w-80";
+  "pointer-events-none absolute top-0 left-0 z-10 w-max max-w-64 xl:max-w-80";
 
-/** The chip's colour blob (its colour is added per face). */
-const BLOB = "absolute inset-0 -z-10";
+/**
+ * The chip's blob-masked layer: the chip's size, its box widened each side
+ * (more than the chip's widest) so the moving blob never meets its edge.
+ */
+const SWEEP = "-mx-80 px-80";
+
+/** The chip's colour (added per face) and content, behind the blob mask. */
+const FACE = "flex items-start gap-3 p-4";
 
 /** What the chip says for a face with no story yet. */
 const COMING_SOON = "Story coming soon";
@@ -89,9 +98,9 @@ type Cell = { key: string; i: number; j: number; face: number };
  * - **Hint (fine pointers):** "Drag to explore" by the cursor as it comes
  *   onto the band, until the first drag (see `showHint`).
  * - **Quote chip:** beside the hovered face (a mouse) or the focused one
- *   (the keyboard), entering by a blob reveal from the face's side (its
- *   colour blob growing by transform inside its clip, the content fading
- *   in) and leaving by a quick fade, at a fixed size
+ *   (the keyboard), entering by the leadership panel's blob sweep (a
+ *   curated blob mask sweeping in from the left over its colour and
+ *   content) and leaving by a quick fade, at a fixed size
  *   whatever the face's: the story pages' quote mark, the quote (two
  *   lines at most) and "Name, YM City", or "Story coming soon" for a face
  *   with no story, on the face's pop colour (text dark or light by its
@@ -135,14 +144,7 @@ export function StoriesGalleryField({
     let glideTime = 325;
     let panTime = 160;
     let chipGap = 12;
-    let chipReveal = {
-      time: 280,
-      delay: 90,
-      ease: "ease-out",
-      fromScale: "0.15",
-      fromShift: "35%",
-      toScale: "1.8",
-    };
+    let chipReveal = { time: 320, ease: "ease-out", from: 1.5 };
     const measure = () => {
       const ratio = (name: string, fallback: number) =>
         Number.parseFloat(readRootToken(name, String(fallback))) || fallback;
@@ -167,15 +169,9 @@ export function StoriesGalleryField({
       panTime = readTimeToken("--duration-stories-gallery-pan", 160);
       chipGap = readLengthToken("--stories-gallery-chip-gap", 12);
       chipReveal = {
-        time: readTimeToken("--duration-stories-gallery-chip", 280),
-        delay: readTimeToken(
-          "--duration-stories-gallery-chip-content-delay",
-          90,
-        ),
+        time: readTimeToken("--duration-stories-gallery-chip", 320),
         ease: readRootToken("--ease-stories-gallery-chip", "ease-out"),
-        fromScale: readRootToken("--stories-gallery-chip-from-scale", "0.15"),
-        fromShift: readRootToken("--stories-gallery-chip-from-shift", "35%"),
-        toScale: readRootToken("--stories-gallery-chip-to-scale", "1.8"),
+        from: ratio("--stories-gallery-chip-sweep-from", 1.5),
       };
     };
     measure();
@@ -406,37 +402,40 @@ export function StoriesGalleryField({
     let chipShown = false;
     let chipSize = { width: 0, height: 0 };
     let chipAt = "";
-    const chipBlob = chip?.querySelector<HTMLElement>('[data-chip="blob"]');
-    const chipContent = chip?.querySelector<HTMLElement>(
-      '[data-chip="content"]',
-    );
+    const chipSweep = chip?.querySelector<HTMLElement>('[data-chip="sweep"]');
+    const chipFaceLayer =
+      chip?.querySelector<HTMLElement>('[data-chip="face"]');
     let chipAnimations: Animation[] = [];
+    let chipShape = 0;
     /**
-     * The chip's entrance: inside its static clip, its colour blob grows
-     * out of the face's side (a small blob shifted that way, to the scale
-     * that covers the chip), and its content fades in after the delay.
-     * Transform and opacity only, so the compositor runs it.
+     * The chip's entrance, the leadership panel's blob sweep (BlobReveal's
+     * mask, entering from the left): a curated blob shape (a fresh one each
+     * play) masks the chip, starting off its left edge and sweeping right
+     * until it covers it, uncovering the colour and the quote behind its
+     * organic leading edge. Chrome repaints an animated mask-position every
+     * frame, so the same sweep is made of transforms: the masked layer
+     * slides right while its contents slide back by as much, holding them
+     * still under the moving blob. The compositor runs it.
      */
-    const revealChip = (fromLeft: boolean) => {
+    const revealChip = () => {
       for (const animation of chipAnimations) animation.cancel();
       chipAnimations = [];
-      if (!chipBlob || !chipContent || reduced.matches) return;
-      const { time, delay, ease, fromScale, fromShift, toScale } = chipReveal;
-      const shift = fromLeft ? `-${fromShift}` : fromShift;
+      if (!chipSweep || !chipFaceLayer) return;
+      chipShape = pickFreshBlobRevealShape(chipShape);
+      chipSweep.dataset.shape = String(chipShape);
+      if (reduced.matches) return;
+      const { time, ease, from } = chipReveal;
+      const shift = Math.round(from * chipSize.width);
+      const timing = { duration: time, easing: ease };
       chipAnimations = [
-        chipBlob.animate(
-          [
-            { transform: `translateX(${shift}) scale(${fromScale})` },
-            { transform: `translateX(0) scale(${toScale})` },
-          ],
-          { duration: time, easing: ease },
+        chipSweep.animate(
+          [{ transform: `translateX(${-shift}px)` }, { transform: "none" }],
+          timing,
         ),
-        chipContent.animate([{ opacity: 0 }, { opacity: 1 }], {
-          duration: Math.max(0, time - delay),
-          delay,
-          easing: ease,
-          fill: "backwards",
-        }),
+        chipFaceLayer.animate(
+          [{ transform: `translateX(${shift}px)` }, { transform: "none" }],
+          timing,
+        ),
       ];
     };
     // The mouse's last place, and whether the face under it must be found
@@ -458,7 +457,7 @@ export function StoriesGalleryField({
     };
     /** Shows, moves or hides the chip for the focused or hovered face. */
     const placeChip = () => {
-      if (!chip || !chipQuote || !chipBy || !chipBlob) return;
+      if (!chip || !chipQuote || !chipBy || !chipFaceLayer) return;
       const still = !dragging && !wheelTimer && !velocityX && !velocityY;
       if (!still) rehover = true;
       else if (rehover) {
@@ -495,7 +494,7 @@ export function StoriesGalleryField({
           styles.chip,
           darkText.get(color) ? "text-brand-obsidian" : "text-brand-pure-white",
         );
-        chipBlob.className = cn(BLOB, styles.chipBlob, color.bg);
+        chipFaceLayer.className = cn(FACE, styles.chipFace, color.bg);
         chipQuote.textContent = faces[face].quote ?? COMING_SOON;
         chipBy.textContent = faces[face].attribution ?? "";
         chipSize = { width: chip.offsetWidth, height: chip.offsetHeight };
@@ -523,8 +522,8 @@ export function StoriesGalleryField({
         chipShown = true;
         chip.setAttribute("data-show", "");
       }
-      // A new face (or colour): its blob grows out of the face's side.
-      if (fresh) revealChip(x >= drawn.x);
+      // A new face (or colour): a blob sweeps it in from the left.
+      if (fresh) revealChip();
     };
     afterLayout = placeChip;
 
@@ -818,21 +817,19 @@ export function StoriesGalleryField({
       </p>
       {/* The quote chip (mouse and keyboard), placed by the field. */}
       <div aria-hidden data-gallery-chip="" className={cn(CHIP, styles.chip)}>
-        <span data-chip="blob" className={cn(BLOB, styles.chipBlob)} />
-        <div
-          data-chip="content"
-          className={cn("flex items-start gap-3", styles.chipContent)}
-        >
-          <span className={cn("mt-0.5 size-5 shrink-0", styles.chipMark)} />
-          <div className="min-w-0">
-            <p
-              data-chip="quote"
-              className="line-clamp-2 text-nav font-medium"
-            />
-            <p
-              data-chip="by"
-              className="mt-1 text-nav font-bold empty:hidden"
-            />
+        <div data-chip="sweep" className={cn(SWEEP, styles.chipSweep)}>
+          <div data-chip="face" className={cn(FACE, styles.chipFace)}>
+            <span className={cn("mt-0.5 size-5 shrink-0", styles.chipMark)} />
+            <div className="min-w-0">
+              <p
+                data-chip="quote"
+                className="line-clamp-2 text-nav font-medium"
+              />
+              <p
+                data-chip="by"
+                className="mt-1 text-nav font-bold empty:hidden"
+              />
+            </div>
           </div>
         </div>
       </div>
