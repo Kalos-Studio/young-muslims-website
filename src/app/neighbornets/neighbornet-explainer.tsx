@@ -87,7 +87,7 @@ export function NeighborNetExplainer() {
     <PhotoMarqueeMotion
       labelledBy="neighbornet-explainer-heading"
       depths={ROW_DEPTHS}
-      className="overflow-x-clip bg-brand-warm-snow pt-25.75 pb-42.75 md:pb-36 xl:pb-33.5"
+      className="overflow-x-clip bg-brand-warm-snow pt-12 pb-42.75 md:pt-14 md:pb-36 xl:pt-16 xl:pb-33.5"
     >
       <TextReveal className="mx-auto w-full max-w-360 px-8 text-center md:px-16 xl:px-22.5">
         <h2
@@ -98,7 +98,7 @@ export function NeighborNetExplainer() {
         </h2>
       </TextReveal>
 
-      <div className={cn("mt-17.75 md:mt-25 xl:mt-35.75", styles.marquee)}>
+      <div className={cn("mt-12 md:mt-16 xl:mt-20", styles.marquee)}>
         <div aria-hidden className={styles.watermarkLine}>
           <Image
             src={logo}

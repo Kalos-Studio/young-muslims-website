@@ -44,7 +44,7 @@ export function NeighborNetInvolvement() {
   return (
     <section
       aria-labelledby="other-ways-heading"
-      className="bg-brand-warm-snow pt-19.25 pb-31 md:pt-16.75 md:pb-33.5 xl:pt-20.5 xl:pb-37.5"
+      className="bg-brand-warm-snow pt-19.25 pb-20 md:pt-16.75 xl:pt-20.5 xl:pb-24"
     >
       <TextReveal className="mx-auto flex w-full max-w-360 flex-col items-center px-8 text-center md:px-16 xl:px-22.5">
         <h2
@@ -65,7 +65,7 @@ export function NeighborNetInvolvement() {
         />
       </TextReveal>
 
-      <NeighborNetInvolvementMotion className="mx-auto mt-14.75 flex w-full max-w-360 flex-col items-center gap-15 px-8 md:mt-26.25 md:max-w-192 md:flex-row md:flex-wrap md:justify-center md:gap-x-16 md:gap-y-18.75 md:px-16 xl:mt-36.5 xl:max-w-360 xl:flex-nowrap xl:gap-x-17 xl:px-22.5">
+      <NeighborNetInvolvementMotion className="mx-auto mt-12 flex w-full max-w-360 flex-col items-center gap-15 px-8 md:mt-16 md:max-w-192 md:flex-row md:flex-wrap md:justify-center md:gap-x-16 md:gap-y-18.75 md:px-16 xl:mt-20 xl:max-w-360 xl:flex-nowrap xl:gap-x-17 xl:px-22.5">
         {CARDS.map(({ title, art, description }) => (
           <li
             key={title}
