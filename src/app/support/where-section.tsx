@@ -128,9 +128,7 @@ export function WhereSection() {
     >
       <WhereMotion />
       <div className="mx-auto max-w-360 px-8 md:px-16 xl:px-0">
-        {/* Above the items' drifting pale shapes, which tuck under it, and
-            the legacy section's Jade monogram hanging over this one's top
-            (that section is z-10, under this later z-10). */}
+        {/* Above the items' drifting pale shapes, which tuck under it. */}
         <TextReveal className="relative z-10">
           <h2
             id="where-title"

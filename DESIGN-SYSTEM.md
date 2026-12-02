@@ -1466,7 +1466,12 @@ its lettering in `legacy-lettering.tsx`, its monograms in
   (StickyHero `fit`), so the whole form is in view; from the keyboard it
   then focuses the form. Without script it is a link to `#donate`.
 - **Lettering:** the landing "show you" rows (its tiles recoloured
-  Obsidian, its row geometry and `--show-marquee-row-height` /
+  Obsidian; the outlined middle row from
+  `marquee-row-outline-obsidian-clip.svg`, built by
+  `scripts/support-legacy-marquee-outline.mjs`: Figma's outside-only stroke
+  under a clip path instead of a `<mask>`, which WebKit rasterised soft at
+  DPR 3 while the plain-path rows stayed sharp; each row's offset snapped
+  to whole device pixels, its row geometry and `--show-marquee-row-height` /
   `--show-marquee-drift`), behind the video, 318 / 96 / 155 below its top;
   the block sits 7.4928 / 3.0119 / 0 row heights right of the landing's,
   as the frames place it. Scroll-linked like the landing's: top and bottom
@@ -1489,10 +1494,13 @@ legacy-poster.jpg`) under Obsidian at 40% (Figma's black; there is no
   phones and tablet (29 / -96 from its top) and 187 above the video's top
   right on desktop; the Jade one 145 / 91 under the video's foot (phones /
   tablet) and beside its bottom left on desktop (86 above its foot). The
-  Jade one hangs past the section's foot over the next section's top, so
-  the section stacks above it (`z-10`): the monogram stays in front of the
-  next section's pale shapes and photos through its whole drift (only that
-  section's heading, a later `z-10`, sits over it). The monograms' layer
+  Jade one hangs past the section's foot into the next section's top. Neither
+  section sets a z-index or a background (the page's Warm Snow is behind
+  both) and this one clips only sideways, so the monogram is drawn whole and
+  under the next section's pale shapes, photos and text through its whole
+  drift: a watermark showing through from behind, never sliced at the
+  boundary (the About-to-CTA bug was a later section's opaque background).
+  The monograms' layer
   takes no pointer input. Their layers are paint-contained: without it
   Chrome repaints an inline SVG's layer on every move.
 - **Rhythm** (mobile / tablet / desktop), tightened from Figma's: the video
@@ -1535,7 +1543,9 @@ from `scripts/support-where-assets.mjs`. Warm Snow.
   frame's box, placed
   from its item's top left as each frame places it. Each drifts with the
   scroll (`ScrollDrift`, `--support-where-shape-drift`, half above to half
-  below its place), its layer paint-contained (the legacy monograms' fix).
+  below its place; 6rem, but 1rem on tablet, where the stacked items sit
+  close enough that a larger drift slides a shape over the next item's line),
+  its layer paint-contained (the legacy monograms' fix).
 - **Photo motion:** About youth's faces' mechanic (`armShapeEntrances`,
   `trackPointerDrift`): each photo grows from 0.92 as it fades in, once,
   as it enters view, one stagger after the last; with a fine pointer, and
@@ -1548,7 +1558,7 @@ from `scripts/support-where-assets.mjs`. Warm Snow.
 
 | Token                                    | Value                                 | Use                                        |
 | ---------------------------------------- | ------------------------------------- | ------------------------------------------ |
-| `--support-where-shape-drift`            | 6rem                                  | The shapes' drift (half above, half below) |
+| `--support-where-shape-drift`            | 6rem; tablet 1rem                     | The shapes' drift (half above, half below) |
 | `--duration-support-where-photo`         | `--duration-everywhere-shape` (900ms) | Each photo's entrance                      |
 | `--support-where-photo-from-scale`       | `--everywhere-shape-from-scale`       | The entrance's start scale (0.92)          |
 | `--ease-support-where-photo`             | `--ease-everywhere-enter`             | The entrance's and cursor drift's easing   |

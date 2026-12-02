@@ -2725,6 +2725,15 @@
   --duration-support-where-pointer: var(--duration-everywhere-pointer);
 }
 
+/* Tablet's items stack close enough that a shape drifting the full 6rem
+   slides over the next item's line; 1rem keeps every shape clear of every
+   item's text (swept 768 to 1279: 1.5rem already covers a line). */
+@media (width >= 48rem) and (width < 80rem) {
+  :root {
+    --support-where-shape-drift: 1rem;
+  }
+}
+
 /* WIREFRAME:start ------------------------------------------------------------
  * Wireframe-only design tokens. Delete this entire fenced block when the
  * wireframe comes out; nothing in the real site should reference `--wf-*` or

@@ -7,7 +7,9 @@ import { useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
 
 import marqueeRow from "../../../design-assets/figma/support/legacy/marquee-row-obsidian.svg";
-import marqueeRowOutline from "../../../design-assets/figma/support/legacy/marquee-row-outline-obsidian.svg";
+// The outlined row without an SVG mask (scripts/support-legacy-marquee-
+// outline.mjs): WebKit rasterised the mask soft at DPR 3.
+import marqueeRowOutline from "../../../design-assets/figma/support/legacy/marquee-row-outline-obsidian-clip.svg";
 import showYou from "../landing/show-you-section.module.css";
 import styles from "./legacy-section.module.css";
 
@@ -59,11 +61,13 @@ export function LegacyLettering() {
     const drift = driftRef.current;
     if (drift === null) return;
     const centred = Math.min(1, Math.max(0, progress)) - 0.5;
+    // Whole device pixels, so a row's layer never lands between them.
+    const density = window.devicePixelRatio || 1;
     ROWS.forEach((row, index) => {
       const element = rowRefs.current[index];
       if (!element) return;
-      const x = row.direction * centred * drift;
-      element.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0)`;
+      const x = Math.round(row.direction * centred * drift * density) / density;
+      element.style.transform = `translate3d(${x}px, 0, 0)`;
     });
   };
 

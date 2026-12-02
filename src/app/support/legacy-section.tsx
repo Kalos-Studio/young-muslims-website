@@ -29,20 +29,23 @@ import { SupportFormLink } from "./support-form-link";
  * what they sit by: the Royal one beside the heading (the video's top right
  * corner on desktop), the Jade one under the video's bottom left (beside it
  * on desktop), hanging past the foot. Each drifts 64px either way; the Royal
- * one never reaches the ticker above, and the Jade one stays in front of the
- * next section (see the section's z-10).
+ * one never reaches the ticker above, and the Jade one runs whole under the
+ * next section's content (see the monograms' layer).
  */
 export function LegacySection() {
   return (
     <section
       aria-labelledby="legacy-title"
-      className="relative z-10 overflow-x-clip pt-12 pb-36 md:pt-24 xl:pt-16 xl:pb-30"
+      className="relative overflow-x-clip pt-12 pb-36 md:pt-24 xl:pt-16 xl:pb-30"
     >
       {/* The monograms, in the 1440 column, behind the content. The Jade
-          one hangs past the section's foot over the next section's top;
-          the section sits above that one (z-10) so it is never covered by
-          its pale shapes, and the layer takes no pointer input so the
-          photos under it still follow the cursor. */}
+          one hangs past the section's foot into the next section's top.
+          Neither section sets a z-index or a background (the page's Warm
+          Snow is behind both) and this one clips only sideways, so the
+          monogram is drawn whole, before (under) the next section's pale
+          shapes, photos and text: a watermark showing through from behind,
+          never sliced at the boundary. The layer takes no pointer input,
+          so the photos over it still follow the cursor. */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 mx-auto max-w-360"
