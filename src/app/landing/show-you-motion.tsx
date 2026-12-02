@@ -8,7 +8,9 @@ import { readLengthToken } from "@/lib/motion-tokens";
 import { cn } from "@/lib/utils";
 
 import marqueeRow from "../../../design-assets/figma/landing-2026/show-you/marquee-row.svg";
-import marqueeRowOutline from "../../../design-assets/figma/landing-2026/show-you/marquee-row-outline.svg";
+// The outlined row as a clip path, not Figma's mask, so WebKit keeps it sharp
+// at any device scale (scripts/marquee-outline-clip.mjs).
+import marqueeRowOutline from "../../../design-assets/figma/landing-2026/show-you/marquee-row-outline-clip.svg";
 import {
   BLOB_BOTTOM_OBSIDIAN,
   BLOB_BOTTOM_TWILIGHT,
@@ -139,11 +141,14 @@ export function ShowYouMotion() {
     if (!metrics) return;
     // -0.5 to 0.5 across the section; 0 when it is centred in the viewport.
     const centred = Math.min(1, Math.max(0, progress)) - 0.5;
+    // Whole device pixels, so the lettering's edges land on the pixel grid.
+    const density = window.devicePixelRatio || 1;
     ROWS.forEach((row, index) => {
       const element = rowRefs.current[index];
       if (!element) return;
-      const x = row.direction * centred * metrics.drift;
-      element.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0)`;
+      const x =
+        Math.round(row.direction * centred * metrics.drift * density) / density;
+      element.style.transform = `translate3d(${x}px, 0, 0)`;
     });
     // Each edge's share of its outward move: the top edge over the first
     // half of the scroll, the bottom edge over the second.
