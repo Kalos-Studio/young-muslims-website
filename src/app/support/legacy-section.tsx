@@ -23,23 +23,35 @@ import { SupportFormLink } from "./support-form-link";
  * VideoPlaceholder). Behind everything, the two YM monograms at 4%, Royal
  * top right and Jade bottom left, drifting with the scroll (ScrollDrift).
  *
- * Vertical rhythm, Figma's own (mobile / tablet / desktop): the heading
- * 67 / 152 / 152 below the section's top, the video 64 / 103 / 170 below
- * the button, and 463 / 486 / 281 under it (the frames' heights).
+ * Vertical rhythm (mobile / tablet / desktop), tightened from Figma's: the
+ * heading 48 / 96 / 64 below the section's top, the video 48 / 64 / 80
+ * below the button, and 144 / 144 / 120 under it. The monograms move with
+ * what they sit by: the Royal one beside the heading (the video's top right
+ * corner on desktop), the Jade one under the video's bottom left (beside it
+ * on desktop), hanging past the foot. Each drifts 64px either way; the Royal
+ * one never reaches the ticker above, and the Jade one stays in front of the
+ * next section (see the section's z-10).
  */
 export function LegacySection() {
   return (
     <section
       aria-labelledby="legacy-title"
-      className="relative overflow-x-clip pt-16.75 pb-115.75 md:pt-38 md:pb-121.5 xl:pb-70.25"
+      className="relative z-10 overflow-x-clip pt-12 pb-36 md:pt-24 xl:pt-16 xl:pb-30"
     >
-      {/* The monograms, in the 1440 column, behind the content. */}
-      <div aria-hidden className="absolute inset-0 mx-auto max-w-360">
+      {/* The monograms, in the 1440 column, behind the content. The Jade
+          one hangs past the section's foot over the next section's top;
+          the section sits above that one (z-10) so it is never covered by
+          its pale shapes, and the layer takes no pointer input so the
+          photos under it still follow the cursor. */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 mx-auto max-w-360"
+      >
         <ScrollDrift
           token="--support-legacy-mark-drift"
           fallback={128}
           className={cn(
-            "absolute top-24 -right-12.5 md:top-12.5 md:-right-13.25 xl:top-66.5 xl:right-4.5",
+            "absolute top-19.25 -right-12.5 md:top-0 md:-right-13.25 xl:top-22 xl:right-4.5",
             styles.mark,
           )}
         >
@@ -54,7 +66,7 @@ export function LegacySection() {
           token="--support-legacy-mark-drift"
           fallback={128}
           className={cn(
-            "absolute bottom-18.75 -left-3.75 md:bottom-21 md:left-0 xl:bottom-14 xl:left-4.25",
+            "absolute -bottom-61 -left-3.75 md:-bottom-64.5 md:left-0 xl:-bottom-26.25 xl:left-4.25",
             styles.mark,
           )}
         >
@@ -83,7 +95,7 @@ export function LegacySection() {
         </div>
       </div>
 
-      <div className="relative mt-16 md:mt-25.75 xl:mt-42.5">
+      <div className="relative mt-12 md:mt-16 xl:mt-20">
         <LegacyLettering />
         <div className="relative mx-auto max-w-360 px-8 md:px-16 xl:px-0">
           <VideoPlaceholder />

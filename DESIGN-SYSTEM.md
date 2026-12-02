@@ -370,12 +370,12 @@ A short hero (the default) is finished for being in view whole:
   turned 0.265deg). The overlay holds the copy and the live Fundraise Up
   donation form: desktop, "YOUR SUPPORT / REACHES THE NEXT ONE"
   (`text-landing-display`) and its subline (`text-landing-hero-subtitle`,
-  SemiBold, 16 below) in a 631 column at x 89, 62 above the box's centre,
+  SemiBold, 16 below) in a 631 column at x 89, centred vertically on the
+  box (both centred in the hero above the wave's rise),
   and the form's Warm Snow box (`p-4`, square, as Figma) at the right (112
-  from the edge); tablet and phones stacked (72 / 36 apart), the copy left
-  on tablet and centred on phones (`text-mobile-display`, as the other
-  heroes' tablets: Figma's 34px tablet heading has no token), the box
-  left-aligned with the copy on tablet and centred on phones. The box hugs
+  from the edge); tablet and phones stacked (72 / 36 apart) and centred, the
+  copy (`text-mobile-display`, as the other heroes' tablets: Figma's 34px
+  tablet heading has no token) above the box, the box centred under it. The box hugs
   the form and is the one visible frame: Fundraise Up's iframe is 100% of
   the width it is given, 286 to 376px (its cap, inline `!important`), 450
   tall, with its card 8px inside it, so the iframe sits in a window 12px
@@ -1437,9 +1437,9 @@ its supporters row in `supporter-feed.tsx`, and its photo from
   every `--duration-support-supporters-loop`. **Placeholder:** the entries
   are Figma's sample supporters, not real gifts; `SupporterFeed` takes
   real ones as `supporters`.
-- **Rhythm** (mobile / tablet / desktop): the copy 77 / 97 / 88 below the
-  hero's wave band; the band 70 / 107 / 90 below the copy; the supporters
-  40 below the band; 67 under them.
+- **Rhythm** (mobile / tablet / desktop), tightened from Figma's: the copy
+  48 / 56 / 48 below the hero's wave band; the band 70 / 107 / 90 below the
+  copy; the supporters 40 below the band; 48 / 67 / 48 under them.
 
 | Token                                | Value                                | Use                                           |
 | ------------------------------------ | ------------------------------------ | --------------------------------------------- |
@@ -1459,7 +1459,7 @@ its lettering in `legacy-lettering.tsx`, its monograms in
   `text-landing-section`, ExtraBold, `TextReveal`; one line from tablet, as
   Figma) and, 32 below, a `StandardButton` "Support" (light
   tone; Figma draws a solid Royal box). Left in the 1440 column at 32 / 64
-  / 90, top 67 / 152 / 152.
+  / 90, top 48 / 96 / 64.
 - **Support button:** back up to the hero's donation form: it scrolls
   (`smoothScrollTo`, Lenis's easing; a jump under reduced motion) to where
   the form's box is centred in the viewport, clamped to the hero's runway
@@ -1482,12 +1482,22 @@ legacy-poster.jpg`) under Obsidian at 40% (Figma's black; there is no
   396 at the column's left on tablet (as Figma), the column's width x 397
   on phones. Not a control. Swap in the real video in the same box.
 - **Monograms:** the "YM" mark (Royal) top right and the round "ym" mark
-  (Jade) bottom left, at 4%, 311 / 243 px, placed as each frame places
-  them in the 1440 column, drifting with the scroll (`ScrollDrift`,
-  `--support-legacy-mark-drift`). Their layers are paint-contained:
-  without it Chrome repaints an inline SVG's layer on every move.
-- **Rhythm** (mobile / tablet / desktop): the video 64 / 103 / 170 below
-  the button; 463 / 486 / 281 under it (the frames' heights).
+  (Jade) bottom left, at 4%, 311 / 243 px, in the 1440 column, drifting
+  with the scroll (`ScrollDrift`, `--support-legacy-mark-drift`, 64 either
+  way). Each keeps its frame's place relative to what it sits by, so they
+  moved up with the tightened rhythm: the Royal one beside the heading on
+  phones and tablet (29 / -96 from its top) and 187 above the video's top
+  right on desktop; the Jade one 145 / 91 under the video's foot (phones /
+  tablet) and beside its bottom left on desktop (86 above its foot). The
+  Jade one hangs past the section's foot over the next section's top, so
+  the section stacks above it (`z-10`): the monogram stays in front of the
+  next section's pale shapes and photos through its whole drift (only that
+  section's heading, a later `z-10`, sits over it). The monograms' layer
+  takes no pointer input. Their layers are paint-contained: without it
+  Chrome repaints an inline SVG's layer on every move.
+- **Rhythm** (mobile / tablet / desktop), tightened from Figma's: the video
+  48 / 64 / 80 below the button; 144 / 144 / 120 under it. The lettering
+  and monograms move with the video.
 
 | Token                         | Value | Use                                           |
 | ----------------------------- | ----- | --------------------------------------------- |
@@ -1503,7 +1513,8 @@ from `scripts/support-where-assets.mjs`. Warm Snow.
 
 - **Heading:** "Where your support goes." centred (`text-mobile-section` /
   `text-tablet-section` / `text-landing-section`, ExtraBold, `TextReveal`),
-  43 / 81 / 81 below the section's top.
+  43 / 81 / 81 below the section's top, above the items' pale shapes
+  (`z-10`), the first item 48 / 88 / 96 under it (tightened from Figma's).
 - **Items:** NeighborNets, Retreats & Conferences, Leadership & Mentorship,
   Advocacy & Service, each a photo in its organic shape (Figma's own
   shaped 2x exports, re-encoded as WebP; 450 wide on desktop, 533 on

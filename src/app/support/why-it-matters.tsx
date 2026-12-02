@@ -99,7 +99,7 @@ export function WhyItMatters() {
   return (
     <section
       aria-labelledby="why-title"
-      className="pt-19.25 pb-16.75 md:pt-24.25 xl:pt-22"
+      className="pt-12 pb-12 md:pt-14 md:pb-16.75 xl:pt-12 xl:pb-12"
     >
       <div className="mx-auto max-w-360 px-8 md:px-16 xl:px-22.5">
         <div className="flex max-w-160 flex-col gap-4 xl:max-w-262">

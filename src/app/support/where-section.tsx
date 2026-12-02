@@ -113,7 +113,8 @@ const SIZES = "(width >= 80rem) 450px, (width >= 48rem) 533px, 294px";
  * (WhereMotion).
  *
  * Rhythm (mobile / tablet / desktop): the heading 43 / 81 / 81 below the
- * section's top, the first item 69 / 125 / 167 under it; then each item's
+ * section's top, the first item 48 / 88 / 96 under it (its pale shape
+ * tucks under the heading, which sits above it); then each item's
  * margin keeps its top where its frame puts it (the frames kept the item
  * tops when the titles became Boldonse): 104 / 82 / 82 on phones, 134 / 65
  * / 65 on tablet, and on desktop the right-hand items pulled up (389, 447)
@@ -127,7 +128,10 @@ export function WhereSection() {
     >
       <WhereMotion />
       <div className="mx-auto max-w-360 px-8 md:px-16 xl:px-0">
-        <TextReveal>
+        {/* Above the items' drifting pale shapes, which tuck under it, and
+            the legacy section's Jade monogram hanging over this one's top
+            (that section is z-10, under this later z-10). */}
+        <TextReveal className="relative z-10">
           <h2
             id="where-title"
             className="text-center text-mobile-section font-extrabold md:text-tablet-section xl:text-landing-section"
@@ -135,7 +139,7 @@ export function WhereSection() {
             Where your support goes.
           </h2>
         </TextReveal>
-        <ul className="mt-17.25 flex flex-col items-center md:mt-31.25 xl:mt-41.75">
+        <ul className="mt-12 flex flex-col items-center md:mt-22 xl:mt-24">
           {ITEMS.map((item) => (
             <li
               key={item.title}
