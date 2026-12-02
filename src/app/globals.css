@@ -129,6 +129,8 @@
       color-mix(in srgb, var(--color-brand-obsidian) 8%, transparent),
     0 0.75rem 1.5rem
       color-mix(in srgb, var(--color-brand-obsidian) 14%, transparent);
+  /* The Stories quote chip's lift off the field: the same soft float. */
+  --shadow-stories-gallery-chip: var(--shadow-neighbornets-search);
   /* The map search's suggestion under the arrow keys or the pointer: the
      map's hover fill (Obsidian 10% into Warm Snow), on the white list. */
   --color-neighbornets-search-active: var(--color-neighbornets-map-hover);

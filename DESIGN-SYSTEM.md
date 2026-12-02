@@ -1978,6 +1978,9 @@ hero's wave and before the closing CTA.
     box is widened 20rem each side (`-mx-80 px-80`, the mask placed on its
     content box) so the blob never meets its clip edge. Each new face
     re-sweeps from the left; a sweep in progress is replaced.
+  - **Lift:** a soft shadow under its face (`shadow-stories-gallery-chip`,
+    the NeighborNets search float: Obsidian 8% close, 14% wide), revealed
+    with it by the sweep, so it reads above the face's pop shape.
   - **Exit:** a quick opacity fade (`--duration-stories-gallery-chip-exit`).
   - It hides while the field is dragged, gliding or wheel-panned and comes
     back as it settles, on the face then under the cursor; it adds to the
@@ -2370,7 +2373,15 @@ Plain SVG, no map library and no runtime fetch.
   after a box check), never its outline, which reaches into its neighbours.
   The section clips the lens, and the heading's block (Figma's "Top") lies
   over it, Warm Snow fading out over its last 17%, so the zoomed map slides
-  under the heading. Touch gets neither (the map stays put). Under reduced
+  under the heading. The section's foot mirrors it: a layer over its bottom
+  padding (`pb-16` / `md:pb-28` / `xl:pb-48`, as tall), clear at the top and
+  Warm Snow fading in over its last 60% on phones and 30% from `md`, so a
+  zoomed or flown map that runs past the frame fades out rather than ending
+  on the clip. The padding is the lens's room, not slack: the deepest
+  magnified southern state (Texas, hovered from Dallas) runs 135px past the
+  frame at 1440, 107 at 1024 and 79 at 768, all inside the section, and every
+  marker stays above the fade. Below `xl` the map is inset `px-2` so the
+  west coast's paired markers (Berkeley's) stay on screen at 360. Touch gets neither (the map stays put). Under reduced
   motion there is no lens; the highlight, which does not move, stays.
 - **A state or a NeighborNet (click, tap, or the URL):** the page never
   locks; when nothing was open it scrolls the map's top under the header,
@@ -2650,7 +2661,7 @@ Plain SVG, no map library and no runtime fetch.
 | `--neighbornets-map-search-radius`              | `25`                                                           | Miles around a searched place within which NeighborNets are its results                                                                                |
 | `--neighbornets-map-search-nearest`             | `3`                                                            | How many nearest NeighborNets a place with none in reach offers                                                                                        |
 | `--neighbornets-map-search-suggestions`         | `6`                                                            | The most suggestions the search lists                                                                                                                  |
-| `--shadow-neighbornets-search`                  | Obsidian 8% at 2/4px, 14% at 12/24px                           | Unused (kept): was the search suggestions' float; the search now uses the shared dropdown                                                              |
+| `--shadow-neighbornets-search`                  | Obsidian 8% at 2/4px, 14% at 12/24px                           | Was the search suggestions' float (they now use the shared dropdown); kept as the Stories quote chip's lift (`--shadow-stories-gallery-chip`)          |
 | `--duration-neighbornets-map-zoom-hint`         | `1500ms`                                                       | How long "Use ⌘ + scroll to zoom" stays after the last plain scroll over the map                                                                       |
 | `--duration-neighbornets-map-zoom-hint-fade`    | `240ms`                                                        | The zoom hint's fade in and out (standard button ease)                                                                                                 |
 

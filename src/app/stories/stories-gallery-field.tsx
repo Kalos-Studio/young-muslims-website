@@ -64,7 +64,7 @@ const CHIP =
 const SWEEP = "-mx-80 px-80";
 
 /** The chip's colour (added per face) and content, behind the blob mask. */
-const FACE = "flex items-start gap-3 p-4";
+const FACE = "flex items-start gap-3 p-4 shadow-stories-gallery-chip";
 
 /** What the chip says for a face with no story yet. */
 const COMING_SOON = "Story coming soon";
