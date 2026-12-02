@@ -87,7 +87,7 @@ export function NeighborNetExplainer() {
     <PhotoMarqueeMotion
       labelledBy="neighbornet-explainer-heading"
       depths={ROW_DEPTHS}
-      className="overflow-x-clip bg-brand-warm-snow pt-12 pb-42.75 md:pt-14 md:pb-36 xl:pt-16 xl:pb-33.5"
+      className="overflow-x-clip bg-brand-warm-snow pt-12 pb-42.75 md:pt-14 md:pb-36 xl:pt-0 xl:pb-33.5"
     >
       <TextReveal className="mx-auto w-full max-w-360 px-8 text-center md:px-16 xl:px-22.5">
         <h2

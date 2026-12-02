@@ -40,7 +40,7 @@ export function StoriesGallery() {
   return (
     <section
       aria-labelledby="stories-heading"
-      className="overflow-x-clip bg-brand-warm-snow pt-20 pb-10 text-brand-obsidian md:pt-22 md:pb-12 xl:pt-28"
+      className="overflow-x-clip bg-brand-warm-snow pt-20 pb-10 text-brand-obsidian md:pt-22 md:pb-12 xl:pt-16"
     >
       <TextReveal className="mx-auto flex w-full max-w-360 flex-col gap-4 px-8 text-center md:px-16 xl:px-22.5">
         <h2
