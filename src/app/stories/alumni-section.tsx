@@ -114,7 +114,7 @@ export function AlumniSection() {
       aria-labelledby="alumni-heading"
       className="bg-brand-warm-snow text-brand-obsidian"
     >
-      <div className="mx-auto max-w-360 px-8 pt-12.5 pb-19.75 md:px-16 md:pt-22 md:pb-34.75 xl:px-22.5 xl:pt-19.5 xl:pb-31">
+      <div className="mx-auto max-w-360 px-8 pt-12.5 pb-19.75 md:px-16 md:pt-22 md:pb-20 xl:px-22.5 xl:pt-19.5 xl:pb-16">
         <TextReveal>
           <h2
             id="alumni-heading"

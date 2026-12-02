@@ -3,17 +3,11 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import {
-  BLOB_REVEAL_SHAPE_COUNT,
   BlobReveal,
+  pickFreshBlobRevealShape,
 } from "@/components/site/blob-reveal";
 import { readRootToken } from "@/lib/shape-motion";
 import { cn } from "@/lib/utils";
-
-/** A random curated blob shape (1-based), never `previous`. */
-function freshShape(previous: number) {
-  const pick = 1 + Math.floor(Math.random() * (BLOB_REVEAL_SHAPE_COUNT - 1));
-  return pick >= previous ? pick + 1 : pick;
-}
 
 /**
  * The leadership section's pinned image panel (tablet and desktop): its
@@ -84,7 +78,7 @@ export function LeadershipPanel({
               ? [current.active, next]
               : [next, current.active];
           for (let layer = from; layer < to; layer++) {
-            last = freshShape(last);
+            last = pickFreshBlobRevealShape(last);
             shapes[layer] = last;
           }
           return { active: next, shapes, last };

@@ -370,12 +370,12 @@ A short hero (the default) is finished for being in view whole:
   turned 0.265deg). The overlay holds the copy and the live Fundraise Up
   donation form: desktop, "YOUR SUPPORT / REACHES THE NEXT ONE"
   (`text-landing-display`) and its subline (`text-landing-hero-subtitle`,
-  SemiBold, 16 below) in a 631 column at x 89, 62 above the box's centre,
+  SemiBold, 16 below) in a 631 column at x 89, centred vertically on the
+  box (both centred in the hero above the wave's rise),
   and the form's Warm Snow box (`p-4`, square, as Figma) at the right (112
-  from the edge); tablet and phones stacked (72 / 36 apart), the copy left
-  on tablet and centred on phones (`text-mobile-display`, as the other
-  heroes' tablets: Figma's 34px tablet heading has no token), the box
-  left-aligned with the copy on tablet and centred on phones. The box hugs
+  from the edge); tablet and phones stacked (72 / 36 apart) and centred, the
+  copy (`text-mobile-display`, as the other heroes' tablets: Figma's 34px
+  tablet heading has no token) above the box, the box centred under it. The box hugs
   the form and is the one visible frame: Fundraise Up's iframe is 100% of
   the width it is given, 286 to 376px (its cap, inline `!important`), 450
   tall, with its card 8px inside it, so the iframe sits in a window 12px
@@ -1437,9 +1437,9 @@ its supporters row in `supporter-feed.tsx`, and its photo from
   every `--duration-support-supporters-loop`. **Placeholder:** the entries
   are Figma's sample supporters, not real gifts; `SupporterFeed` takes
   real ones as `supporters`.
-- **Rhythm** (mobile / tablet / desktop): the copy 77 / 97 / 88 below the
-  hero's wave band; the band 70 / 107 / 90 below the copy; the supporters
-  40 below the band; 67 under them.
+- **Rhythm** (mobile / tablet / desktop), tightened from Figma's: the copy
+  48 / 56 / 48 below the hero's wave band; the band 70 / 107 / 90 below the
+  copy; the supporters 40 below the band; 48 / 67 / 48 under them.
 
 | Token                                | Value                                | Use                                           |
 | ------------------------------------ | ------------------------------------ | --------------------------------------------- |
@@ -1459,14 +1459,19 @@ its lettering in `legacy-lettering.tsx`, its monograms in
   `text-landing-section`, ExtraBold, `TextReveal`; one line from tablet, as
   Figma) and, 32 below, a `StandardButton` "Support" (light
   tone; Figma draws a solid Royal box). Left in the 1440 column at 32 / 64
-  / 90, top 67 / 152 / 152.
+  / 90, top 48 / 96 / 64.
 - **Support button:** back up to the hero's donation form: it scrolls
   (`smoothScrollTo`, Lenis's easing; a jump under reduced motion) to where
   the form's box is centred in the viewport, clamped to the hero's runway
   (StickyHero `fit`), so the whole form is in view; from the keyboard it
   then focuses the form. Without script it is a link to `#donate`.
 - **Lettering:** the landing "show you" rows (its tiles recoloured
-  Obsidian, its row geometry and `--show-marquee-row-height` /
+  Obsidian; the outlined middle row from
+  `marquee-row-outline-obsidian-clip.svg`, built by
+  `scripts/support-legacy-marquee-outline.mjs`: Figma's outside-only stroke
+  under a clip path instead of a `<mask>`, which WebKit rasterised soft at
+  DPR 3 while the plain-path rows stayed sharp; each row's offset snapped
+  to whole device pixels, its row geometry and `--show-marquee-row-height` /
   `--show-marquee-drift`), behind the video, 318 / 96 / 155 below its top;
   the block sits 7.4928 / 3.0119 / 0 row heights right of the landing's,
   as the frames place it. Scroll-linked like the landing's: top and bottom
@@ -1482,12 +1487,25 @@ legacy-poster.jpg`) under Obsidian at 40% (Figma's black; there is no
   396 at the column's left on tablet (as Figma), the column's width x 397
   on phones. Not a control. Swap in the real video in the same box.
 - **Monograms:** the "YM" mark (Royal) top right and the round "ym" mark
-  (Jade) bottom left, at 4%, 311 / 243 px, placed as each frame places
-  them in the 1440 column, drifting with the scroll (`ScrollDrift`,
-  `--support-legacy-mark-drift`). Their layers are paint-contained:
-  without it Chrome repaints an inline SVG's layer on every move.
-- **Rhythm** (mobile / tablet / desktop): the video 64 / 103 / 170 below
-  the button; 463 / 486 / 281 under it (the frames' heights).
+  (Jade) bottom left, at 4%, 311 / 243 px, in the 1440 column, drifting
+  with the scroll (`ScrollDrift`, `--support-legacy-mark-drift`, 64 either
+  way). Each keeps its frame's place relative to what it sits by, so they
+  moved up with the tightened rhythm: the Royal one beside the heading on
+  phones and tablet (29 / -96 from its top) and 187 above the video's top
+  right on desktop; the Jade one 145 / 91 under the video's foot (phones /
+  tablet) and beside its bottom left on desktop (86 above its foot). The
+  Jade one hangs past the section's foot into the next section's top. Neither
+  section sets a z-index or a background (the page's Warm Snow is behind
+  both) and this one clips only sideways, so the monogram is drawn whole and
+  under the next section's pale shapes, photos and text through its whole
+  drift: a watermark showing through from behind, never sliced at the
+  boundary (the About-to-CTA bug was a later section's opaque background).
+  The monograms' layer
+  takes no pointer input. Their layers are paint-contained: without it
+  Chrome repaints an inline SVG's layer on every move.
+- **Rhythm** (mobile / tablet / desktop), tightened from Figma's: the video
+  48 / 64 / 80 below the button; 144 / 144 / 120 under it. The lettering
+  and monograms move with the video.
 
 | Token                         | Value | Use                                           |
 | ----------------------------- | ----- | --------------------------------------------- |
@@ -1503,7 +1521,8 @@ from `scripts/support-where-assets.mjs`. Warm Snow.
 
 - **Heading:** "Where your support goes." centred (`text-mobile-section` /
   `text-tablet-section` / `text-landing-section`, ExtraBold, `TextReveal`),
-  43 / 81 / 81 below the section's top.
+  43 / 81 / 81 below the section's top, above the items' pale shapes
+  (`z-10`), the first item 48 / 88 / 96 under it (tightened from Figma's).
 - **Items:** NeighborNets, Retreats & Conferences, Leadership & Mentorship,
   Advocacy & Service, each a photo in its organic shape (Figma's own
   shaped 2x exports, re-encoded as WebP; 450 wide on desktop, 533 on
@@ -1524,7 +1543,9 @@ from `scripts/support-where-assets.mjs`. Warm Snow.
   frame's box, placed
   from its item's top left as each frame places it. Each drifts with the
   scroll (`ScrollDrift`, `--support-where-shape-drift`, half above to half
-  below its place), its layer paint-contained (the legacy monograms' fix).
+  below its place; 6rem, but 1rem on tablet, where the stacked items sit
+  close enough that a larger drift slides a shape over the next item's line),
+  its layer paint-contained (the legacy monograms' fix).
 - **Photo motion:** About youth's faces' mechanic (`armShapeEntrances`,
   `trackPointerDrift`): each photo grows from 0.92 as it fades in, once,
   as it enters view, one stagger after the last; with a fine pointer, and
@@ -1537,7 +1558,7 @@ from `scripts/support-where-assets.mjs`. Warm Snow.
 
 | Token                                    | Value                                 | Use                                        |
 | ---------------------------------------- | ------------------------------------- | ------------------------------------------ |
-| `--support-where-shape-drift`            | 6rem                                  | The shapes' drift (half above, half below) |
+| `--support-where-shape-drift`            | 6rem; tablet 1rem                     | The shapes' drift (half above, half below) |
 | `--duration-support-where-photo`         | `--duration-everywhere-shape` (900ms) | Each photo's entrance                      |
 | `--support-where-photo-from-scale`       | `--everywhere-shape-from-scale`       | The entrance's start scale (0.92)          |
 | `--ease-support-where-photo`             | `--ease-everywhere-enter`             | The entrance's and cursor drift's easing   |
@@ -1887,6 +1908,11 @@ maths) and `gallery-people.ts` (the faces). "Pick someone. Get their story."
 full-bleed band of the community's faces on Warm Snow, after the Stories
 hero's wave and before the closing CTA.
 
+- **Spacing (tighter than Figma, outside the band only):** the heading
+  112 / 88 / 80 below the section's top (desktop / tablet / phones; Figma
+  196), the band 64 / 48 / 32 under the line, and the section's foot
+  48 / 48 / 40 under the band. The band and its lens are Figma's.
+
 - **The field:** an endless honeycomb of the 23 Figma faces (columns
   `--stories-gallery-column` apart, rows `--stories-gallery-row`, odd
   columns half a row lower; 238 and 232 units on desktop, a little tighter
@@ -1945,6 +1971,46 @@ hero's wave and before the closing CTA.
   its own silhouette (`<face>-mask.png`) slides out behind it in a random
   brand colour, never that face's last. Inside the face's layer, so it
   scales with the lens.
+- **Quote chip:** beside the hovered face (a mouse) or the face focused
+  from the keyboard (panned to the centre), at a fixed size whatever the
+  face's (`max-w-64`, `max-w-80` from `xl`, fitting its text): the story
+  pages' quote mark (`quote-mark-solid.svg`, a full-opacity copy of their
+  6% white mark built by `scripts/stories-chip-quote-mark.mjs`, as a mask
+  in the chip's text colour), the quote (`text-nav` medium, two lines at
+  most) and "Name, YM City" (`text-nav` bold), on the face's pop colour
+  with Obsidian or white text by its luminance (`needsDarkText`, as the
+  story overlay). The 17 faces with no story read "Story coming soon"
+  (never their story page's placeholder quote). It sits
+  `--stories-gallery-chip-gap` from the face on whichever side has room (the
+  roomier if neither fits), centred on it and kept that far inside the band;
+  above the faces, under the hint.
+  - **Entrance, the leadership panel's blob sweep, from the left:** one
+    of the curated BlobReveal shapes (`--blob-reveal-shape-*`, a fresh one
+    each play, never the last; `data-shape`) masks the chip, a square
+    `--stories-gallery-chip-sweep-size` of the chip's width centred on it,
+    so at rest it covers the chip. It starts `--stories-gallery-chip-sweep-from`
+    chip widths to the left (its right edge just off the chip) and sweeps
+    right over `--duration-stories-gallery-chip` (320ms) on the site's
+    blob-reveal ease, uncovering the colour and the quote behind its organic
+    leading edge. Chrome repaints an animated `mask-position` (or
+    `clip-path`) every frame, so the sweep is made of transforms: the masked
+    layer slides right while its face (colour and content) slides back by as
+    much, holding the quote still under the moving blob. The masked layer's
+    box is widened 20rem each side (`-mx-80 px-80`, the mask placed on its
+    content box) so the blob never meets its clip edge. Each new face
+    re-sweeps from the left; a sweep in progress is replaced.
+  - **Lift:** a soft shadow under its face (`shadow-stories-gallery-chip`,
+    the NeighborNets search float: Obsidian 8% close, 14% wide), revealed
+    with it by the sweep, so it reads above the face's pop shape.
+  - **Exit:** a quick opacity fade (`--duration-stories-gallery-chip-exit`).
+  - It hides while the field is dragged, gliding or wheel-panned and comes
+    back as it settles, on the face then under the cursor; it adds to the
+    pop. Touch has no chip: a tap opens the story. Reduced motion: it simply
+    appears and disappears. Its text is written only when its face changes;
+    it moves by one transform, only when its face moves. It is
+    `aria-hidden`: each person's screen-reader link carries the quote (or
+    "story coming soon") in its name. Four of the six quotes (Yusuf, Layla,
+    Bilal, Maryam) are placeholder text until YM's real ones arrive.
 - **Click:** each face links to `/stories/[slug]` through the page
   transition, whose cover takes the face's pop colour
   (`data-transition-color`; on touch the colour is picked as the face is
@@ -1982,6 +2048,11 @@ hero's wave and before the closing CTA.
 | `--duration-stories-gallery-hint`                      | 2000ms                                             | How long "Drag to explore" shows as the cursor comes onto the band                                |
 | `--stories-gallery-hint-offset`                        | 1.25rem                                            | The hint's distance below and right of the cursor                                                 |
 | `--duration-stories-gallery-hint-fade`                 | the map hint's (240ms)                             | The hint's fade in and out (standard button ease)                                                 |
+| `--stories-gallery-chip-gap`                           | 0.75rem                                            | The chip's distance from its face and from the band's edges                                       |
+| `--duration-stories-gallery-chip` / `-exit`            | 320ms / 140ms                                      | The chip's blob sweep and its exit fade                                                           |
+| `--ease-stories-gallery-chip`                          | the blob reveal's                                  | The sweep's ease                                                                                  |
+| `--stories-gallery-chip-sweep-size`                    | 200%                                               | The blob mask's width, of the chip's (a square, centred on the chip)                              |
+| `--stories-gallery-chip-sweep-from`                    | 1.5                                                | Where the sweep starts: this many chip widths to the left                                         |
 
 ## Story pages
 
@@ -2323,7 +2394,15 @@ Plain SVG, no map library and no runtime fetch.
   after a box check), never its outline, which reaches into its neighbours.
   The section clips the lens, and the heading's block (Figma's "Top") lies
   over it, Warm Snow fading out over its last 17%, so the zoomed map slides
-  under the heading. Touch gets neither (the map stays put). Under reduced
+  under the heading. The section's foot mirrors it: a layer over its bottom
+  padding (`pb-16` / `md:pb-28` / `xl:pb-48`, as tall), clear at the top and
+  Warm Snow fading in over its last 60% on phones and 30% from `md`, so a
+  zoomed or flown map that runs past the frame fades out rather than ending
+  on the clip. The padding is the lens's room, not slack: the deepest
+  magnified southern state (Texas, hovered from Dallas) runs 135px past the
+  frame at 1440, 107 at 1024 and 79 at 768, all inside the section, and every
+  marker stays above the fade. Below `xl` the map is inset `px-2` so the
+  west coast's paired markers (Berkeley's) stay on screen at 360. Touch gets neither (the map stays put). Under reduced
   motion there is no lens; the highlight, which does not move, stays.
 - **A state or a NeighborNet (click, tap, or the URL):** the page never
   locks; when nothing was open it scrolls the map's top under the header,
@@ -2457,7 +2536,8 @@ Plain SVG, no map library and no runtime fetch.
 - **Search** (`NeighborNetsMapSearch`, `map-search.ts`; Figma 371:394 /
   401:2181 / 401:3214): under the heading, 60px down from `md` (32px on
   phones). "Search for city or ZIP": the 18px search icon, the query in
-  `text-nav` Bold, a clear button once there is text, all on the shared
+  Bold, `text-body` (16px) on phones so iOS doesn't zoom into the field when
+  it is tapped (the Contact fields' treatment) and `text-nav` from tablet, a clear button once there is text, all on the shared
   field line (`fieldLine`, see "Fields"). The submit button (Figma 370:120, at every width; full width
   on phones): a `<button>` ("Search", pointer cursor) with the standard
   button's 2px Royal underline, rising into a Royal fill on hover or focus
@@ -2603,7 +2683,7 @@ Plain SVG, no map library and no runtime fetch.
 | `--neighbornets-map-search-radius`              | `25`                                                           | Miles around a searched place within which NeighborNets are its results                                                                                |
 | `--neighbornets-map-search-nearest`             | `3`                                                            | How many nearest NeighborNets a place with none in reach offers                                                                                        |
 | `--neighbornets-map-search-suggestions`         | `6`                                                            | The most suggestions the search lists                                                                                                                  |
-| `--shadow-neighbornets-search`                  | Obsidian 8% at 2/4px, 14% at 12/24px                           | Unused (kept): was the search suggestions' float; the search now uses the shared dropdown                                                              |
+| `--shadow-neighbornets-search`                  | Obsidian 8% at 2/4px, 14% at 12/24px                           | Was the search suggestions' float (they now use the shared dropdown); kept as the Stories quote chip's lift (`--shadow-stories-gallery-chip`)          |
 | `--duration-neighbornets-map-zoom-hint`         | `1500ms`                                                       | How long "Use ⌘ + scroll to zoom" stays after the last plain scroll over the map                                                                       |
 | `--duration-neighbornets-map-zoom-hint-fade`    | `240ms`                                                        | The zoom hint's fade in and out (standard button ease)                                                                                                 |
 

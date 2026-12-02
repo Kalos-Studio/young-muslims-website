@@ -129,6 +129,8 @@
       color-mix(in srgb, var(--color-brand-obsidian) 8%, transparent),
     0 0.75rem 1.5rem
       color-mix(in srgb, var(--color-brand-obsidian) 14%, transparent);
+  /* The Stories quote chip's lift off the field: the same soft float. */
+  --shadow-stories-gallery-chip: var(--shadow-neighbornets-search);
   /* The map search's suggestion under the arrow keys or the pointer: the
      map's hover fill (Obsidian 10% into Warm Snow), on the white list. */
   --color-neighbornets-search-active: var(--color-neighbornets-map-hover);
@@ -1573,6 +1575,21 @@
   --duration-stories-gallery-hint-fade: var(
     --duration-neighbornets-map-zoom-hint-fade
   );
+  /* The quote chip beside the hovered face, this far from the face and the
+     band's edges. It enters by the leadership panel's blob sweep, from the
+     left: one of the curated BlobReveal shapes (--blob-reveal-shape-*), a
+     square the sweep size wide (of the chip's width), masks the chip; it
+     starts shifted left by the from distance (in chip widths; its right
+     edge just off the chip's left) and sweeps right to centred, covering
+     the chip, over the reveal time on the site's blob-reveal ease. Made of
+     transforms (the masked layer slides, its contents slide back), so the
+     compositor runs it. It leaves by a quick fade. */
+  --stories-gallery-chip-gap: 0.75rem;
+  --duration-stories-gallery-chip: 320ms;
+  --duration-stories-gallery-chip-exit: 140ms;
+  --ease-stories-gallery-chip: var(--ease-blob-reveal);
+  --stories-gallery-chip-sweep-size: 200%;
+  --stories-gallery-chip-sweep-from: 1.5;
 }
 
 @media (width >= 48rem) {
@@ -2706,6 +2723,15 @@
   );
   --support-where-pointer-drift: var(--everywhere-pointer-drift);
   --duration-support-where-pointer: var(--duration-everywhere-pointer);
+}
+
+/* Tablet's items stack close enough that a shape drifting the full 6rem
+   slides over the next item's line; 1rem keeps every shape clear of every
+   item's text (swept 768 to 1279: 1.5rem already covers a line). */
+@media (width >= 48rem) and (width < 80rem) {
+  :root {
+    --support-where-shape-drift: 1rem;
+  }
 }
 
 /* WIREFRAME:start ------------------------------------------------------------

@@ -53,10 +53,10 @@ function HeroPhoto() {
  * (SupportHeroWave) handing off to the page below.
  *
  * Over it, the copy and the live Fundraise Up donation form. Desktop: the
- * copy in a 631 column at the left, a little above centre, and the form in
- * its Warm Snow box at the right. Tablet and phones: stacked, the
- * copy (left on tablet, centred on phones) above the box, in a 640 column
- * (tablet) or between the 32px gutters (phones); the box hugs the form.
+ * copy in a 631 column at the left, centred vertically on the form in its
+ * Warm Snow box at the right. Tablet and phones: stacked and centred, the
+ * copy above the box, in a 640 column (tablet) or between the 32px gutters
+ * (phones); the box hugs the form.
  *
  * The box is our frame, hugging the form inside it: Fundraise Up's, its look
  * set in their dashboard, at most 376 wide (their cap). The iframe is
@@ -87,7 +87,7 @@ export function SupportHero({ children }: { children: ReactNode }) {
             styles.overlay,
           )}
         >
-          <div className="flex w-full max-w-160 flex-col gap-3 text-center text-brand-pure-white md:text-left xl:mb-31 xl:w-157.75 xl:max-w-none xl:gap-4">
+          <div className="flex w-full max-w-160 flex-col gap-3 text-center text-brand-pure-white xl:w-157.75 xl:max-w-none xl:gap-4 xl:text-left">
             <h1
               id="support-title"
               className="font-display text-mobile-display xl:text-landing-display"
@@ -100,8 +100,8 @@ export function SupportHero({ children }: { children: ReactNode }) {
               and finds their people — it runs on support like yours.
             </p>
           </div>
-          {/* The box's place: the copy's column when stacked (left on
-              tablet, centred on phones), the right side from desktop. */}
+          {/* The box's place: the copy's column when stacked (centred on
+              tablets and phones), the right side from desktop. */}
           <div className="w-full max-w-160 xl:w-96 xl:max-w-none">
             {/* The box hugs the form. Fundraise Up's iframe is 100% of the
                 width it is given, between 286 and its 376 cap (inline,
@@ -114,7 +114,7 @@ export function SupportHero({ children }: { children: ReactNode }) {
                 together. If Fundraise Up's cap changes, so must max-w-96. */}
             <div
               id="donate"
-              className="mx-auto w-full max-w-96 scroll-mt-40 bg-brand-warm-snow p-4 md:mx-0"
+              className="mx-auto w-full max-w-96 scroll-mt-40 bg-brand-warm-snow p-4 xl:mx-0"
             >
               <div className="overflow-hidden">
                 <div className="-m-3">

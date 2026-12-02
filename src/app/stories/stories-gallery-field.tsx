@@ -3,8 +3,15 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, type ReactNode } from "react";
 
-import { readTimeToken } from "@/components/site/blob-reveal";
-import { type BrandColor, pickPopColor } from "@/lib/brand-palette";
+import {
+  pickFreshBlobRevealShape,
+  readTimeToken,
+} from "@/components/site/blob-reveal";
+import {
+  type BrandColor,
+  needsDarkText,
+  pickPopColor,
+} from "@/lib/brand-palette";
 import {
   FINE_POINTER,
   readRootToken,
@@ -27,6 +34,9 @@ export type FieldFace = {
   face: string;
   slug: string;
   name: string;
+  /** The chip's quote and "Name, YM City"; null for a face with no story. */
+  quote: string | null;
+  attribution: string | null;
   src: string;
   srcSet?: string;
   sizes?: string;
@@ -42,6 +52,22 @@ export type FieldFace = {
 const POOL = 72;
 
 const MASKS = styles as Record<string, string>;
+
+/** The quote chip's frame (its text colour is added per face). */
+const CHIP =
+  "pointer-events-none absolute top-0 left-0 z-10 w-max max-w-64 xl:max-w-80";
+
+/**
+ * The chip's blob-masked layer: the chip's size, its box widened each side
+ * (more than the chip's widest) so the moving blob never meets its edge.
+ */
+const SWEEP = "-mx-80 px-80";
+
+/** The chip's colour (added per face) and content, behind the blob mask. */
+const FACE = "flex items-start gap-3 p-4 shadow-stories-gallery-chip";
+
+/** What the chip says for a face with no story yet. */
+const COMING_SOON = "Story coming soon";
 
 type Cell = { key: string; i: number; j: number; face: number };
 
@@ -71,6 +97,18 @@ type Cell = { key: string; i: number; j: number; face: number };
  *   face to the middle and pops it.
  * - **Hint (fine pointers):** "Drag to explore" by the cursor as it comes
  *   onto the band, until the first drag (see `showHint`).
+ * - **Quote chip:** beside the hovered face (a mouse) or the focused one
+ *   (the keyboard), entering by the leadership panel's blob sweep (a
+ *   curated blob mask sweeping in from the left over its colour and
+ *   content) and leaving by a quick fade, at a fixed size
+ *   whatever the face's: the story pages' quote mark, the quote (two
+ *   lines at most) and "Name, YM City", or "Story coming soon" for a face
+ *   with no story, on the face's pop colour (text dark or light by its
+ *   luminance). It sits on whichever side of the face has room, centred on
+ *   it, kept inside the band. It hides while the field is dragged, gliding
+ *   or wheel-panned and comes back as it settles; nothing shows on touch (a
+ *   tap opens the story). Its text is written only when its face changes;
+ *   it moves by one transform, only when its face does.
  * - **Reduced motion:** no glide or keyboard easing; drags and the keyboard
  *   move the field directly, and the hint appears without fading.
  */
@@ -105,6 +143,8 @@ export function StoriesGalleryField({
     let hintOffset = 20;
     let glideTime = 325;
     let panTime = 160;
+    let chipGap = 12;
+    let chipReveal = { time: 320, ease: "ease-out", from: 1.5 };
     const measure = () => {
       const ratio = (name: string, fallback: number) =>
         Number.parseFloat(readRootToken(name, String(fallback))) || fallback;
@@ -127,6 +167,12 @@ export function StoriesGalleryField({
       hintOffset = readLengthToken("--stories-gallery-hint-offset", 20);
       glideTime = readTimeToken("--duration-stories-gallery-glide", 325);
       panTime = readTimeToken("--duration-stories-gallery-pan", 160);
+      chipGap = readLengthToken("--stories-gallery-chip-gap", 12);
+      chipReveal = {
+        time: readTimeToken("--duration-stories-gallery-chip", 320),
+        ease: readRootToken("--ease-stories-gallery-chip", "ease-out"),
+        from: ratio("--stories-gallery-chip-sweep-from", 1.5),
+      };
     };
     measure();
 
@@ -146,6 +192,8 @@ export function StoriesGalleryField({
     const nodeFocused = nodes.map(() => false);
     const cellNode = new Map<string, number>();
     const colors = new Map<number, BrandColor>();
+    /** Runs after every layout (the quote chip, once it is set up). */
+    let afterLayout = () => {};
 
     /** The face lattice cell (i, j) shows (gallery-people.ts). */
     const faceAt = (i: number, j: number) => {
@@ -273,6 +321,7 @@ export function StoriesGalleryField({
           if (focused) paint(n, false);
         }
       }
+      afterLayout();
     };
 
     // The frame loop: runs while something moves and the band is on screen.
@@ -343,6 +392,140 @@ export function StoriesGalleryField({
     });
     resize.observe(band);
     layout();
+
+    // The quote chip (see the component's notes).
+    const chip = band.querySelector<HTMLElement>("[data-gallery-chip]");
+    const chipQuote = chip?.querySelector<HTMLElement>('[data-chip="quote"]');
+    const chipBy = chip?.querySelector<HTMLElement>('[data-chip="by"]');
+    let chipFace = -1;
+    let chipColor: BrandColor | null = null;
+    let chipShown = false;
+    let chipSize = { width: 0, height: 0 };
+    let chipAt = "";
+    const chipSweep = chip?.querySelector<HTMLElement>('[data-chip="sweep"]');
+    const chipFaceLayer =
+      chip?.querySelector<HTMLElement>('[data-chip="face"]');
+    let chipAnimations: Animation[] = [];
+    let chipShape = 0;
+    /**
+     * The chip's entrance, the leadership panel's blob sweep (BlobReveal's
+     * mask, entering from the left): a curated blob shape (a fresh one each
+     * play) masks the chip, starting off its left edge and sweeping right
+     * until it covers it, uncovering the colour and the quote behind its
+     * organic leading edge. Chrome repaints an animated mask-position every
+     * frame, so the same sweep is made of transforms: the masked layer
+     * slides right while its contents slide back by as much, holding them
+     * still under the moving blob. The compositor runs it.
+     */
+    const revealChip = () => {
+      for (const animation of chipAnimations) animation.cancel();
+      chipAnimations = [];
+      if (!chipSweep || !chipFaceLayer) return;
+      chipShape = pickFreshBlobRevealShape(chipShape);
+      chipSweep.dataset.shape = String(chipShape);
+      if (reduced.matches) return;
+      const { time, ease, from } = chipReveal;
+      const shift = Math.round(from * chipSize.width);
+      const timing = { duration: time, easing: ease };
+      chipAnimations = [
+        chipSweep.animate(
+          [{ transform: `translateX(${-shift}px)` }, { transform: "none" }],
+          timing,
+        ),
+        chipFaceLayer.animate(
+          [{ transform: `translateX(${shift}px)` }, { transform: "none" }],
+          timing,
+        ),
+      ];
+    };
+    // The mouse's last place, and whether the face under it must be found
+    // again (faces moved under it while the hover was not followed).
+    let mouse: { x: number; y: number } | null = null;
+    let rehover = false;
+    let wheelTimer = 0;
+    const darkText = new Map<BrandColor, boolean>();
+    /** The face's pop colour, picked (and given its nodes) if it has none. */
+    const colorOf = (face: number) => {
+      let color = colors.get(face);
+      if (!color) {
+        color = pickPopColor(undefined);
+        colors.set(face, color);
+        for (let n = 0; n < nodes.length; n++)
+          if (nodeFace[n] === face) paint(n, false);
+      }
+      return color;
+    };
+    /** Shows, moves or hides the chip for the focused or hovered face. */
+    const placeChip = () => {
+      if (!chip || !chipQuote || !chipBy || !chipFaceLayer) return;
+      const still = !dragging && !wheelTimer && !velocityX && !velocityY;
+      if (!still) rehover = true;
+      else if (rehover) {
+        rehover = false;
+        hovered = mouse
+          ? (document
+              .elementFromPoint(mouse.x, mouse.y)
+              ?.closest("[data-gallery-face]") ?? null)
+          : null;
+      }
+      let n = -1;
+      if (focusedKey !== null) n = cellNode.get(focusedKey) ?? -1;
+      else if (still && hovered)
+        n = nodes.indexOf(hovered as HTMLAnchorElement);
+      const drawn = n >= 0 ? nodeDrawn[n] : null;
+      if (!drawn || nodeFace[n] < 0 || !(drawn.scale > 0)) {
+        if (chipShown) {
+          chipShown = false;
+          chip.removeAttribute("data-show");
+          // The next show reveals afresh, even on the same face.
+          chipFace = -1;
+        }
+        return;
+      }
+      const face = nodeFace[n];
+      const color = colorOf(face);
+      const fresh = face !== chipFace || color !== chipColor;
+      if (fresh) {
+        chipFace = face;
+        chipColor = color;
+        if (!darkText.has(color)) darkText.set(color, needsDarkText(color));
+        chip.className = cn(
+          CHIP,
+          styles.chip,
+          darkText.get(color) ? "text-brand-obsidian" : "text-brand-pure-white",
+        );
+        chipFaceLayer.className = cn(FACE, styles.chipFace, color.bg);
+        chipQuote.textContent = faces[face].quote ?? COMING_SOON;
+        chipBy.textContent = faces[face].attribution ?? "";
+        chipSize = { width: chip.offsetWidth, height: chip.offsetHeight };
+      }
+      // Beside the face, on the side with room (the roomier one if
+      // neither fits), centred on it, kept inside the band.
+      const { width, height, face: full } = geometry;
+      const half = (full * drawn.scale) / 2;
+      const right = width - (drawn.x + half);
+      const left = drawn.x - half;
+      const need = chipSize.width + 2 * chipGap;
+      const onRight = right >= need || (left < need && right >= left);
+      let x = onRight
+        ? drawn.x + half + chipGap
+        : drawn.x - half - chipGap - chipSize.width;
+      x = Math.min(Math.max(x, chipGap), width - chipSize.width - chipGap);
+      let y = drawn.y - chipSize.height / 2;
+      y = Math.min(Math.max(y, chipGap), height - chipSize.height - chipGap);
+      const at = `translate3d(${Math.round(x)}px, ${Math.round(y)}px, 0)`;
+      if (at !== chipAt) {
+        chipAt = at;
+        chip.style.transform = at;
+      }
+      if (!chipShown) {
+        chipShown = true;
+        chip.setAttribute("data-show", "");
+      }
+      // A new face (or colour): a blob sweeps it in from the left.
+      if (fresh) revealChip();
+    };
+    afterLayout = placeChip;
 
     // The hint ("Drag to explore", fine pointers): it fades in by the
     // cursor as the cursor comes onto the band, follows it, and fades out
@@ -424,6 +607,8 @@ export function StoriesGalleryField({
     };
     const onPointerMove = (event: PointerEvent) => {
       placeHint(event);
+      if (event.pointerType === "mouse")
+        mouse = { x: event.clientX, y: event.clientY };
       if (!press || event.pointerId !== press.id) return;
       const dx = event.clientX - press.x;
       const dy = event.clientY - press.y;
@@ -432,6 +617,7 @@ export function StoriesGalleryField({
         dragging = true;
         explored = true;
         hideHint();
+        placeChip();
         band.setPointerCapture(event.pointerId);
         hold(true);
       }
@@ -464,7 +650,11 @@ export function StoriesGalleryField({
     const onPointerLeave = (event: PointerEvent) => {
       if (event.pointerType !== "mouse") return;
       hovered = null;
-      if (!dragging) hideHint();
+      mouse = null;
+      if (!dragging) {
+        hideHint();
+        placeChip();
+      }
     };
 
     // A drag's click is dropped before the page transition sees it.
@@ -488,6 +678,12 @@ export function StoriesGalleryField({
       panX -= event.deltaX * unit;
       explored = true;
       hideHint();
+      window.clearTimeout(wheelTimer);
+      wheelTimer = window.setTimeout(() => {
+        wheelTimer = 0;
+        placeChip();
+      }, glideTime);
+      placeChip();
       velocityX = velocityY = 0;
       panTarget = null;
       schedule();
@@ -501,6 +697,7 @@ export function StoriesGalleryField({
       hovered = node;
       const n = node ? nodes.indexOf(node as HTMLAnchorElement) : -1;
       if (n >= 0 && nodeFace[n] >= 0) paint(n, true);
+      placeChip();
     };
 
     // The keyboard: a person's link pans their nearest face to the middle.
@@ -576,6 +773,8 @@ export function StoriesGalleryField({
       }
       hideHint();
       hold(false);
+      window.clearTimeout(wheelTimer);
+      for (const animation of chipAnimations) animation.cancel();
     };
   }, [faces]);
 
@@ -616,6 +815,24 @@ export function StoriesGalleryField({
       >
         Drag to explore
       </p>
+      {/* The quote chip (mouse and keyboard), placed by the field. */}
+      <div aria-hidden data-gallery-chip="" className={cn(CHIP, styles.chip)}>
+        <div data-chip="sweep" className={cn(SWEEP, styles.chipSweep)}>
+          <div data-chip="face" className={cn(FACE, styles.chipFace)}>
+            <span className={cn("mt-0.5 size-5 shrink-0", styles.chipMark)} />
+            <div className="min-w-0">
+              <p
+                data-chip="quote"
+                className="line-clamp-2 text-nav font-medium"
+              />
+              <p
+                data-chip="by"
+                className="mt-1 text-nav font-bold empty:hidden"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
       {Array.from({ length: POOL }, (_, n) => (
         <a
           key={n}
@@ -641,7 +858,13 @@ export function StoriesGalleryField({
       <ul aria-label="Stories" className="sr-only">
         {faces.map((face) => (
           <li key={face.face}>
-            <a href={`/stories/${face.slug}`} data-gallery-link={face.face}>
+            {/* The chip, for assistive tech: the quote (or "story
+                  coming soon") is part of the link's name. */}
+            <a
+              href={`/stories/${face.slug}`}
+              data-gallery-link={face.face}
+              aria-label={`${face.name}’s story: ${face.quote ? `“${face.quote}”` : COMING_SOON.toLowerCase()}`}
+            >
               {face.name}’s story
             </a>
           </li>

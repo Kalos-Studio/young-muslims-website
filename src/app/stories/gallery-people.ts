@@ -44,6 +44,14 @@ export type GalleryPerson = {
    * landing's stories snippet).
    */
   hasStory: boolean;
+  /**
+   * The gallery's quote chip: the six's `STORY_SNIPPETS` pull-quote (four
+   * of them, `placeholderStory`, are PLACEHOLDER text until YM's real
+   * quotes arrive) and "Name, YM City"; null for the 17 (their chip reads
+   * "Story coming soon", never their story page's placeholder quote).
+   */
+  quote: string | null;
+  attribution: string | null;
 };
 
 /** The six faces with a story: each face's snippet slug (its Figma face). */
@@ -100,6 +108,8 @@ export const GALLERY_PEOPLE: GalleryPerson[] = FACES.map(([face, image]) => {
       name: snippet.name,
       image,
       hasStory: true,
+      quote: snippet.quote,
+      attribution: `${snippet.name}, YM ${snippet.city}`,
     };
   placeholders += 1;
   return {
@@ -108,6 +118,8 @@ export const GALLERY_PEOPLE: GalleryPerson[] = FACES.map(([face, image]) => {
     name: `Community member ${placeholders}`,
     image,
     hasStory: false,
+    quote: null,
+    attribution: null,
   };
 });
 

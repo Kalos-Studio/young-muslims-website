@@ -50,6 +50,12 @@ export function pickBlobRevealShape() {
   return 1 + Math.floor(Math.random() * BLOB_REVEAL_SHAPE_COUNT);
 }
 
+/** A random curated blob shape (1-based), never `previous`. */
+export function pickFreshBlobRevealShape(previous: number) {
+  const pick = 1 + Math.floor(Math.random() * (BLOB_REVEAL_SHAPE_COUNT - 1));
+  return pick >= previous ? pick + 1 : pick;
+}
+
 /**
  * Reads a time token such as `--duration-blob-reveal` (in ms or s) from the
  * root, so timers in JavaScript follow the documented CSS tokens.

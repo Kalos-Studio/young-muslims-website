@@ -221,7 +221,9 @@ export function NeighborNetsMapSearch() {
           onBlur={() => setExpanded(false)}
           onKeyDown={onKeyDown}
           className={cn(
-            "min-w-0 flex-1 bg-transparent text-nav font-bold text-brand-obsidian outline-none placeholder:font-medium",
+            // 16px on phones (so iOS doesn't zoom into the field when it's
+            // tapped), 14px from tablet: the Contact fields' treatment.
+            "min-w-0 flex-1 bg-transparent text-body font-bold text-brand-obsidian outline-none placeholder:font-medium md:text-nav",
             fieldText,
           )}
         />

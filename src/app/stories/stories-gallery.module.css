@@ -61,6 +61,78 @@
   }
 }
 
+/* The quote chip beside the hovered (or focused) face, placed by its
+   transform (stories-gallery-field.tsx). Shown (`data-show`) at once, as
+   the field sweeps its blob mask in from the left; hidden by a quick
+   opacity fade. Above the faces, under the hint; it takes no pointer
+   input. */
+.chip {
+  opacity: 0;
+  transition: opacity var(--duration-stories-gallery-chip-exit)
+    var(--ease-stories);
+  will-change: transform, opacity;
+}
+
+.chip[data-show] {
+  opacity: 1;
+  transition: none;
+}
+
+/* The chip's blob mask: one of the curated BlobReveal shapes
+   (`data-shape`, 1 by default), a square as wide as the sweep size (of the
+   chip's width: the layer's content box), centred on the chip. At rest it
+   covers the chip. The layer's widened box clips it nowhere. The field
+   sweeps it in from the left by sliding this layer and sliding its face
+   (the colour and content) back by as much, transforms only. */
+.chipSweep {
+  mask-image: var(--blob-reveal-shape-1);
+  mask-repeat: no-repeat;
+  mask-origin: content-box;
+  mask-size: var(--stories-gallery-chip-sweep-size) auto;
+  mask-position: 50% 50%;
+  will-change: transform;
+}
+
+.chipFace {
+  will-change: transform;
+}
+
+.chipSweep[data-shape="2"] {
+  mask-image: var(--blob-reveal-shape-2);
+}
+
+.chipSweep[data-shape="3"] {
+  mask-image: var(--blob-reveal-shape-3);
+}
+
+.chipSweep[data-shape="4"] {
+  mask-image: var(--blob-reveal-shape-4);
+}
+
+.chipSweep[data-shape="5"] {
+  mask-image: var(--blob-reveal-shape-5);
+}
+
+.chipSweep[data-shape="6"] {
+  mask-image: var(--blob-reveal-shape-6);
+}
+
+/* The story pages' quote mark (a solid copy, quote-mark-solid.svg), as a
+   mask in the chip's text colour. */
+.chipMark {
+  background-color: currentColor;
+  mask-image: url("../../../design-assets/figma/stories/story-page/quote-mark-solid.svg");
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: top left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chip {
+    transition: none;
+  }
+}
+
 /* A face: a full-size square at the band's top left, placed and scaled by
    its transform (on its own layer, rastered at full size and only ever
    scaled down, so it stays sharp). Hidden until the field places it. */
