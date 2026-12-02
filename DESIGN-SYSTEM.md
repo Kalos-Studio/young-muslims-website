@@ -2536,7 +2536,8 @@ Plain SVG, no map library and no runtime fetch.
 - **Search** (`NeighborNetsMapSearch`, `map-search.ts`; Figma 371:394 /
   401:2181 / 401:3214): under the heading, 60px down from `md` (32px on
   phones). "Search for city or ZIP": the 18px search icon, the query in
-  `text-nav` Bold, a clear button once there is text, all on the shared
+  Bold, `text-body` (16px) on phones so iOS doesn't zoom into the field when
+  it is tapped (the Contact fields' treatment) and `text-nav` from tablet, a clear button once there is text, all on the shared
   field line (`fieldLine`, see "Fields"). The submit button (Figma 370:120, at every width; full width
   on phones): a `<button>` ("Search", pointer cursor) with the standard
   button's 2px Royal underline, rising into a Royal fill on hover or focus
