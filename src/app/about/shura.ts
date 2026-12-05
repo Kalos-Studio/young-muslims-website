@@ -39,7 +39,11 @@ export type ShuraMember = {
   photo: StaticImageData | { placeholder: "royal" | "jade" };
 };
 
-/** The Shura, in Figma's reading order (row by row, left to right). */
+/**
+ * The Shura, ordered by role seniority, brothers and sisters together:
+ * national leadership, then department and function leads, then Tarbiyyah,
+ * then Council. The grid shows it row by row, left to right.
+ */
 export const SHURA: ShuraMember[] = [
   {
     name: "Aqil Farooqui",
@@ -48,10 +52,22 @@ export const SHURA: ShuraMember[] = [
     photo: { placeholder: "royal" },
   },
   {
+    name: "Aisha Abouganba",
+    role: "National Coordinator",
+    tag: "New Jersey",
+    photo: aishaAbouganba,
+  },
+  {
     name: "Shaheer Iqbal",
     role: "Secretary - General and Finance Lead",
     tag: "New Jersey (Northeast)",
     photo: shaheerIqbal,
+  },
+  {
+    name: "Duaa Ali",
+    role: "Secretary General",
+    tag: "-",
+    photo: duaaAli,
   },
   {
     name: "Muneeb Syed",
@@ -66,10 +82,10 @@ export const SHURA: ShuraMember[] = [
     photo: zaidKhan,
   },
   {
-    name: "Ibraheem Mir",
-    role: "Civic Engagement Lead and Vision 2030 Societal Impact Lead",
-    tag: "Georgia (Northeast)",
-    photo: ibraheemMir,
+    name: "Iman Virani",
+    role: "Fundraising; National Shura",
+    tag: "New York",
+    photo: imanVirani,
   },
   {
     name: "Ammar Siddiqui",
@@ -78,52 +94,40 @@ export const SHURA: ShuraMember[] = [
     photo: { placeholder: "royal" },
   },
   {
+    name: "Ibraheem Mir",
+    role: "Civic Engagement Lead and Vision 2030 Societal Impact Lead",
+    tag: "Georgia (Northeast)",
+    photo: ibraheemMir,
+  },
+  {
+    name: "Dania Ali",
+    role: "Societal Impact; National Shura",
+    tag: "New Jersey",
+    photo: daniaAli,
+  },
+  {
+    name: "Sarah Siddiqui",
+    role: "Societal Impact; National Shura",
+    tag: "Texas",
+    photo: sarahSiddiqui,
+  },
+  {
     name: "Johaer Jilani",
     role: "Expansion and Outreach Lead; Vision 2030 Diversity Lead",
     tag: "DMV (Northeast)",
     photo: johaerJilani,
   },
   {
-    name: "Rayyan Hasan",
-    role: "Tarbiyyah rep for programming, research and scholarships",
-    tag: "Houston (South)",
-    photo: rayyanHasan,
-  },
-  {
-    name: "Farhan Ali",
-    role: "Tarbiyyah rep for study circles and murabbi development; YMLC Lead; Marketing/Merch department representative",
-    tag: "Dallas (South)",
-    photo: farhanAli,
-  },
-  {
-    name: "Moaz Ateya",
-    role: "Tarbiyyah rep for leadership development; League Coordinator; Vision 2030 Tarbiyyah Lead",
-    tag: "Houston (South)",
-    photo: moazAteya,
+    name: "Sunbul Shaikh",
+    role: "Expansion; National Shura",
+    tag: "New York",
+    photo: sunbulShaikh,
   },
   {
     name: "Imaad Khan",
     role: "Safety & Compliance Lead; Finance department rep; on the Council; Midwest Liaison; Vision 2030 Sustainability Lead",
     tag: "Chicago (Midwest)",
     photo: { placeholder: "royal" },
-  },
-  {
-    name: "Tauseef Siddique",
-    role: "Council Coordinator, Cloud Lead, and Quality Control representative",
-    tag: "New Jersey (Northeast)",
-    photo: tauseefSiddique,
-  },
-  {
-    name: "Aisha Abouganba",
-    role: "National Coordinator",
-    tag: "New Jersey",
-    photo: aishaAbouganba,
-  },
-  {
-    name: "Duaa Ali",
-    role: "Secretary General",
-    tag: "-",
-    photo: duaaAli,
   },
   {
     name: "Aleeza Bhatti",
@@ -144,16 +148,22 @@ export const SHURA: ShuraMember[] = [
     photo: ayraIslam,
   },
   {
-    name: "Dania Ali",
-    role: "Societal Impact; National Shura",
-    tag: "New Jersey",
-    photo: daniaAli,
+    name: "Moaz Ateya",
+    role: "Tarbiyyah rep for leadership development; League Coordinator; Vision 2030 Tarbiyyah Lead",
+    tag: "Houston (South)",
+    photo: moazAteya,
   },
   {
-    name: "Iman Virani",
-    role: "Fundraising; National Shura",
-    tag: "New York",
-    photo: imanVirani,
+    name: "Rayyan Hasan",
+    role: "Tarbiyyah rep for programming, research and scholarships",
+    tag: "Houston (South)",
+    photo: rayyanHasan,
+  },
+  {
+    name: "Farhan Ali",
+    role: "Tarbiyyah rep for study circles and murabbi development; YMLC Lead; Marketing/Merch department representative",
+    tag: "Dallas (South)",
+    photo: farhanAli,
   },
   {
     name: "Mariam Mohtisham",
@@ -162,21 +172,15 @@ export const SHURA: ShuraMember[] = [
     photo: mariamMohtisham,
   },
   {
-    name: "Sarah Siddiqui",
-    role: "Societal Impact; National Shura",
-    tag: "Texas",
-    photo: sarahSiddiqui,
-  },
-  {
-    name: "Sunbul Shaikh",
-    role: "Expansion; National Shura",
-    tag: "New York",
-    photo: sunbulShaikh,
-  },
-  {
     name: "Thameena Shaik",
     role: "Tarbiyyah; National Shura",
     tag: "Texas",
     photo: thameenaSheikh,
+  },
+  {
+    name: "Tauseef Siddique",
+    role: "Council Coordinator, Cloud Lead, and Quality Control representative",
+    tag: "New Jersey (Northeast)",
+    photo: tauseefSiddique,
   },
 ];
