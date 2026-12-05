@@ -11,6 +11,13 @@
 // keeps its inner edge), which is kept as vector geometry. Same glyphs,
 // stroke colour and width, box and view box.
 //
+// It also sets preserveAspectRatio="none", as Figma's solid rows have. The
+// sources leave the default (xMidYMid meet), and WebKit then draws the
+// picture narrower than its box at phone sizes: every tile ended about 27px
+// early, so the gap where the row repeats ("TARBIYYAH." to "BROTHERHOOD")
+// came out about three times the others on iPhone. The box
+// already has the view box's proportions, so elsewhere nothing moves.
+//
 //   node scripts/marquee-outline-clip.mjs
 import { readFileSync, writeFileSync } from "node:fs";
 
@@ -44,7 +51,9 @@ for (const [from, to] of ROWS) {
   const [, x, y, width, height] = box.map(Number);
   const outside = `M${x} ${y}h${width}v${height}h${-width}Z${paths.join("")}`;
 
-  const open = source.match(/<svg[^>]*>/)?.[0];
+  const open = source
+    .match(/<svg[^>]*>/)?.[0]
+    .replace("<svg ", '<svg preserveAspectRatio="none" ');
   const clip = `${open}<defs><g id="glyphs">${glyphs}</g><clipPath id="outside" clipPathUnits="userSpaceOnUse"><path clip-rule="evenodd" d="${outside}"/></clipPath></defs><use href="#glyphs" stroke="${stroke[1]}" stroke-width="${stroke[2]}" clip-path="url(#outside)"/></svg>\n`;
 
   writeFileSync(to, clip);
