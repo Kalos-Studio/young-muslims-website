@@ -18,7 +18,8 @@ type TileContent = {
   title: string;
   body: string;
   image: StaticImageData;
-  /** The title's wrap width, from Figma (174 / 198 / 249 units). */
+  /** The title's wrap width, from Figma (174 / 198 / 249 units; "Run by
+   * the youth" a single line, 235 / 232 / 238 on mobile / tablet / desktop). */
   titleWidth: string;
   /** Where the text block sits: its bottom (and left) inset in Figma. */
   textPosition: string;
@@ -28,8 +29,8 @@ type TileContent = {
  * The four tiles (298 x 482). On mobile they fill the content width at that
  * locked ratio (296 x 479 at 360, 366 x 592 at 430), up to 384 wide, so the
  * photos never change proportion. Each photo is vendored pre-cropped to its Figma frame crop, so it simply covers the tile. Their
- * text sits 37 units above the tile's foot (33 on tile 4), 28 in from the
- * left (27 on mobile, as in the 296-wide mobile tiles; 25 on desktop tile 2).
+ * text sits 37 units above the tile's foot (33 on tile 4), 25 in from the
+ * left (24 on mobile, as in the 296-wide mobile tiles).
  */
 const TILES = {
   people: {
@@ -43,8 +44,8 @@ const TILES = {
     title: "Run by the youth",
     body: "Every NeighborNet, halaqa, and event is led end to end by young people themselves. Not adults running a program for teens. Teens building it for each other. That’s not a detail — it’s the whole model.",
     image: tileYouth,
-    titleWidth: "w-49.5",
-    textPosition: "bottom-9.25 xl:left-6.25",
+    titleWidth: "w-58.75 md:w-58 xl:w-59.5",
+    textPosition: "bottom-9.25",
   },
   become: {
     title: "Become who you're meant to be",
@@ -78,7 +79,7 @@ function Tile({ tile }: { tile: TileContent }) {
         aria-hidden="true"
         className="from-9.5% absolute inset-0 bg-linear-to-b from-transparent to-brand-obsidian/48 to-110%"
       />
-      <div className={cn("absolute left-6.75 md:left-7", tile.textPosition)}>
+      <div className={cn("absolute left-6 md:left-6.25", tile.textPosition)}>
         <h3 className={cn("text-card-title font-semibold", tile.titleWidth)}>
           {tile.title}
         </h3>

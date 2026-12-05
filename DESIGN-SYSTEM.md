@@ -717,7 +717,14 @@ generate:show-you-blob`; edit the script, not its output; reference renders `blo
   edges only move outward, so the outline never dips into the section. The
   marquee rows drift in opposite directions (top and bottom left as the page
   scrolls down, middle right), reaching their Figma places when the section
-  is centred.
+  is centred, each offset snapped to whole device pixels. The outlined
+  middle row is `marquee-row-outline-clip.svg` (built by
+  `scripts/marquee-outline-clip.mjs`): Figma's outside-only Warm Snow
+  stroke under a clip path instead of a `<mask>`, which WebKit rasterised
+  soft at DPR 3 while the plain-path rows stayed sharp. It is set to
+  `preserveAspectRatio="none"` like the solid rows: with the default, WebKit
+  drew it narrower than its box on phones, tripling the "TARBIYYAH." to
+  "BROTHERHOOD" gap where the row repeats.
 - **Height.** Content-driven: heading top / gap to card / space under it are
   51 / 67 / 168 on mobile, 51 / 137 / 216 on tablet and 120 / 108 / 120 on
   desktop, giving a 755 / 848 / 925px section (Figma's frames were 808 / 894
@@ -1468,9 +1475,10 @@ its lettering in `legacy-lettering.tsx`, its monograms in
 - **Lettering:** the landing "show you" rows (its tiles recoloured
   Obsidian; the outlined middle row from
   `marquee-row-outline-obsidian-clip.svg`, built by
-  `scripts/support-legacy-marquee-outline.mjs`: Figma's outside-only stroke
+  `scripts/marquee-outline-clip.mjs`: Figma's outside-only stroke
   under a clip path instead of a `<mask>`, which WebKit rasterised soft at
-  DPR 3 while the plain-path rows stayed sharp; each row's offset snapped
+  DPR 3 while the plain-path rows stayed sharp, and `preserveAspectRatio="none"`
+  as on the landing; each row's offset snapped
   to whole device pixels, its row geometry and `--show-marquee-row-height` /
   `--show-marquee-drift`), behind the video, 318 / 96 / 155 below its top;
   the block sits 7.4928 / 3.0119 / 0 row heights right of the landing's,
@@ -1585,7 +1593,9 @@ bottom wave (drawn by that section, above this one) hangs over its top.
   width at that locked ratio, `aspect-all-about-tile`, up to 384px wide), not links and
   with no hover: photo, Figma's bottom overlay (clear at 9.5% to 48%
   Obsidian at 110%), a `text-card-title` SemiBold title and a `text-body`
-  Medium body in Pure White, positioned per tile as in Figma. Each photo is
+  Medium body in Pure White, positioned per tile as in Figma: 25px in from
+  the left (24 on mobile) on every tile, the body 37px above the foot (33 on
+  tile 4), and "Run by the youth" on one line. Each photo is
   vendored pre-cropped to its Figma frame crop
   (`design-assets/figma/landing-2026/all-about/tile-*.jpg`, 3x where the
   source allows), so it simply covers the tile.
@@ -2985,6 +2995,17 @@ from Sanity (`getBlogContent`, unchanged) merged with the older posts in
   the browser picks a crisp one for the size and DPR; a local image goes
   through Next's optimizer with `sizes` that allow for `object-cover`
   (a 3:2 photo fills a frame taller than its shape at 1.5 x its height).
+  The local covers in `public/images/blog/` are built by
+  `scripts/blog-card-assets.mjs` from the Figma fills' full-resolution
+  originals (`design-assets/figma/blog/cards/sources/`, each named file's
+  SHA-1 its Figma image hash): each card's the original cut to the desktop
+  card's Figma view in height and widened evenly about its centre (to 3:2
+  at most), up to 1134 tall (3x the frame), never enlarged; How to Give a
+  Khutbah's hero (`featured.png`) the region the earlier export framed, at
+  the original's resolution (1643 x 1168, about 1.14 source pixels per
+  1440-screen pixel: the original caps it). Figma's NOISE (monotone black
+  at 24%, 0.5px) is baked in, as the earlier exports had it; the Feed draws
+  no live grain. The hijab and Ramadan heroes are their originals already.
 - **Carousel:** gated on more than one featured post (with one, the hero is
   that slide alone; the carousel's state, timers and controls never
   mount). Then 16px square indicators
