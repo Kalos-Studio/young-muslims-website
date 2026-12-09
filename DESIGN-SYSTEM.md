@@ -517,8 +517,8 @@ CTAs and the end-of-page CTA sections, which keep their own styles. Pass
   underline to seed it) as the text turns Obsidian, the label rolls and the
   arrow slides on to the right (`.ym-cta-arrow--horizontal`). Same timing
   and reduced-motion behaviour.
-- **Static (`StandardButtonStatic`):** for something not yet available
-  (the Store page's "Coming soon"): the label and its resting underline in
+- **Static (`StandardButtonStatic`):** for something not yet available,
+  with the label and its resting underline in
   the tone's colours, as text (`<p>`), no arrow; never focusable, clickable,
   filled or rolled. `srLabel` gives screen readers the whole statement.
 - **Outline ink (`tone="outline-ink"`, with `direction="back"`):** a Feed
@@ -2224,12 +2224,10 @@ hero (Figma 456:3296 desktop, 456:3556 tablet, 456:3698 mobile; hover
   centred, the name in Boldonse Pure White (`text-mobile-display` 32 /
   `text-tablet-display` 40 from `md` / `text-display` 56 from `xl`) and its
   button 20px below (16 from `xl`).
-- **Buttons:** the dark standard button. Brothers: `StandardButton
-tone="dark"` "Enter", to https://www.ymsite.com/ in a new tab. Sisters:
-  their store isn't open, so `StandardButtonStatic tone="dark"` "Coming
-  soon": the same label and Warm Snow underline as text (not a link or a
-  control: it can't be focused or clicked), no arrow, no fill on hover;
-  screen readers hear "The sisters' store is coming soon".
+- **Buttons:** each store uses a dark `StandardButton` labeled "Enter"
+  and opens in a new tab. Brothers links to https://www.ymsite.com/ and
+  Sisters links to https://shop.youngmuslims.com. The accessible names
+  identify the store and announce that the link opens in a new tab.
 - **Hover (a fine pointer):** at rest both photos are black and white (a CSS
   `grayscale` filter on the colour originals, so one photo serves both
   states). Hovering anywhere on a half, or focusing its button, fades its
