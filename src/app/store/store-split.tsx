@@ -2,10 +2,7 @@ import Image, { type StaticImageData } from "next/image";
 import type { ReactNode } from "react";
 
 import { StickyHero } from "@/components/site/sticky-hero";
-import {
-  StandardButton,
-  StandardButtonStatic,
-} from "@/components/ui/standard-button";
+import { StandardButton } from "@/components/ui/standard-button";
 import { cn } from "@/lib/utils";
 
 import brothersPhoto from "../../../design-assets/figma/store/brothers.jpg";
@@ -72,9 +69,7 @@ function Half({
  * Each half's photo is black and white at rest on a fine pointer; hovering
  * anywhere on the half fades it to colour and grows it a little within the
  * half (CSS only, store-split.module.css). Touch screens show the photos in
- * colour. "Enter" (the dark standard button) opens the brothers' store
- * (ymsite.com) in a new tab; the sisters' store isn't open yet, so theirs
- * is the same button's look as text, "Coming soon", not a control.
+ * colour. Each dark "Enter" button opens its store in a new tab.
  */
 export function StoreSplit({ children }: { children: ReactNode }) {
   return (
@@ -109,10 +104,13 @@ export function StoreSplit({ children }: { children: ReactNode }) {
             /* Portrait: drawn as wide as the half (or two thirds its height). */
             sizes="(width >= 48rem) max(50vw, 67vh), max(100vw, 34vh)"
           >
-            <StandardButtonStatic
-              label="Coming soon"
-              srLabel="The sisters’ store is coming soon"
+            <StandardButton
+              href="https://shop.youngmuslims.com"
+              label="Enter"
               tone="dark"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Enter the sisters’ store (opens in a new tab)"
               className="relative w-auto"
             />
           </Half>
