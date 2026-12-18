@@ -69,7 +69,7 @@ so page content and Open Graph tags have to be present in the HTML the server
 sends. Static HTML also gives us the best Largest Contentful Paint.
 
 Interactivity is opted into per component with `"use client"`. Third-party
-widgets such as Fundraise Up and embedded forms are client-side by nature, which
+widgets and embedded forms are client-side by nature, which
 is fine, because nothing inside them needs to be indexed. Avoid putting
 `"use client"` at the top of a page or layout file, which quietly turns the
 whole subtree into a client-rendered app and undoes the above.
@@ -89,8 +89,7 @@ once by `scripts/reverse-geocode-neighbornets.mjs` and are committed in
 
 ### Integrations
 
-- [ ] Fundraise Up. Embed the widget snippet, wire donate links, decide
-      which pages get a donate CTA. No API keys or server work required.
+- [x] Nizam loads in the root layout. The Support hero embeds the Support Page Donation Form (`el_6jxpcdt1`) for the General campaign.
 - [ ] Embedded form platform. Pick the vendor, then embed.
 - [x] Sanity CMS for blog publishing. Editors use [Young Muslims Studio](https://young-muslims-website.sanity.studio/). See [blog editing instructions](studio-young-muslims-website/BLOG-EDITING.md).
 

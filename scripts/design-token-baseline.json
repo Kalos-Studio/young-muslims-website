@@ -52,7 +52,6 @@
   "[\"src/app/landing/highlight-reel-section.tsx\",\"inline-style\",\"style={{ x: rightwardX }}\"]": 1,
   "[\"src/app/landing/highlight-reel-section.tsx\",\"arbitrary-utility\",\"-ml-[600px]\"]": 1,
   "[\"src/app/landing/highlight-reel-section.tsx\",\"arbitrary-utility\",\"md:-ml-[1000px]\"]": 1,
-  "[\"src/components/fundraise-up/donation-form.tsx\",\"inline-style\",\"style={{ display: \\\"none\\\" }}\"]": 1,
   "[\"src/components/site/footer-page-stage.tsx\",\"inline-style\",\"style={{ clipPath: montageClip }}\"]": 1,
   "[\"src/components/site/footer-page-stage.tsx\",\"inline-style\",\"style={{ y: pageY }}\"]": 1,
   "[\"src/components/site/side-nav.tsx\",\"inline-style\",\"style={popupStyle}\"]": 1,

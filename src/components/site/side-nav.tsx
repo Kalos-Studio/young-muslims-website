@@ -69,32 +69,6 @@ export function SideNav() {
     }
   }, []);
 
-  useEffect(() => {
-    if (!open) return;
-
-    // Fundraise Up injects its local test-mode bar after <body> at the maximum
-    // z-index. Hide only that development chrome while the menu owns the top
-    // layer, then restore the exact inline value on close.
-    const testPanel = document.getElementById("test-panel");
-    if (!testPanel) return;
-
-    const previousVisibility = testPanel.style.getPropertyValue("visibility");
-    const previousPriority = testPanel.style.getPropertyPriority("visibility");
-    testPanel.style.setProperty("visibility", "hidden", "important");
-
-    return () => {
-      if (previousVisibility) {
-        testPanel.style.setProperty(
-          "visibility",
-          previousVisibility,
-          previousPriority,
-        );
-      } else {
-        testPanel.style.removeProperty("visibility");
-      }
-    };
-  }, [open]);
-
   const closeMenu = () => setOpen(false);
   const handleOpenChange = (nextOpen: boolean) => {
     if (nextOpen && triggerRef.current) {
