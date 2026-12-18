@@ -367,25 +367,19 @@ A short hero (the default) is finished for being in view whole:
   (Figma's noise is not baked, as on the About hero). `wave="support"`
   (`SupportHeroWave`: its own two blobs, Figma 442:1752, the photo, and
   442:1750, the pale band, each as Figma places it in the hero's BG frame,
-  turned 0.265deg). The overlay holds the copy and the live Fundraise Up
+  turned 0.265deg). The overlay holds the copy and the Nizam
   donation form: desktop, "YOUR SUPPORT / REACHES THE NEXT ONE"
   (`text-landing-display`) and its subline (`text-landing-hero-subtitle`,
   SemiBold, 16 below) in a 631 column at x 89, centred vertically on the
   box (both centred in the hero above the wave's rise),
-  and the form's Warm Snow box (`p-4`, square, as Figma) at the right (112
+  and the form's square Warm Snow box (`py-4 md:px-4`) at the right (112
   from the edge); tablet and phones stacked (72 / 36 apart) and centred, the
   copy (`text-mobile-display`, as the other heroes' tablets: Figma's 34px
-  tablet heading has no token) above the box, the box centred under it. The box hugs
-  the form and is the one visible frame: Fundraise Up's iframe is 100% of
-  the width it is given, 286 to 376px (its cap, inline `!important`), 450
-  tall, with its card 8px inside it, so the iframe sits in a window 12px
-  smaller on every side (clipping any card border away) and the box is that
-  window plus its padding, `max-w-96` (376 - 24 + 32): the iframe at its
-  cap exactly fills it, and narrower screens narrow both. The form inside
-  (fonts, colours, amounts, labels) is set in the Fundraise Up dashboard,
-  not here. Its wave SVG takes no pointer events (the blobs' masked
-  geometry would otherwise cover the form). It holds a form, so it uses
-  `fit`.
+  tablet heading has no token) above the box, the box centred under it. The card
+  uses `max-w-96` and reserves space while Nizam loads. On phones the form
+  provides its own horizontal padding and the card extends into the gutters
+  to fit all six amounts. The wave ignores pointer events and the hero uses
+  `fit` so the form remains reachable on short screens.
 - The Stories hero (`src/app/stories/stories-hero.tsx`; Figma 401:3520 /
   414:316 / 414:791) is the NeighborNets hero's build: the sisters with the
   YM letters, art-directed per breakpoint from the Figma image fill
@@ -573,7 +567,7 @@ underline weight (`--standard-button-underline`, 2px):
 - **Reduced motion:** the Obsidian line switches on and off at once.
 - **Errors** (the Contact form): "* This field is required" under the
   field, `text-article-meta` SemiBold in `system-danger`.
-- The FRU donation form is a third-party iframe and keeps its own fields.
+- The Nizam donation form is a third-party iframe and keeps its own fields.
 
 ## Text reveal
 

@@ -8,10 +8,7 @@ export type Supporter = { place: string; amount: string };
 
 /*
  * PLACEHOLDER: Figma's sample entries (446:1860), not real gifts. Nothing
- * here is live. Swap this for real data (Fundraise Up's REST API, read on
- * the server with a secret key: a recent donation's amount and the donor's
- * region) by passing `supporters` to SupporterFeed; the row takes any
- * number of entries.
+ * here is live. Pass recent gifts via the supporters prop when available.
  */
 const SAMPLE_SUPPORTERS: Supporter[] = [
   { place: "Texas", amount: "$40" },

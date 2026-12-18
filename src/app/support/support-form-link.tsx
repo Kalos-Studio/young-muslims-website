@@ -6,14 +6,8 @@ import { smoothScrollTo } from "@/components/site/smooth-scroll-provider";
 import { StandardButton } from "@/components/ui/standard-button";
 
 /**
- * "Support": a StandardButton back up to the donation form in the hero
- * (#donate, its Warm Snow box). The hero is pinned (StickyHero), so the
- * form's place on the page is read from the hero's own layout, not the
- * pinned box: the page scrolls (Lenis's easing; a jump under reduced
- * motion) to where the box is centred in the viewport, clamped to the hero's
- * runway (0 when the hero fits the viewport; up to its foot-pin when it is
- * taller), so the whole form is in view. From the keyboard it then moves
- * focus into the form. Without script it is a plain link to #donate.
+ * Center the donation card within the sticky hero’s scroll range.
+ * Keyboard users continue at the card’s first action.
  */
 export function SupportFormLink({ className }: { className?: string }) {
   const onClick = (event: MouseEvent<HTMLAnchorElement>) => {
@@ -30,7 +24,8 @@ export function SupportFormLink({ className }: { className?: string }) {
     const centred = boxInHero + boxRect.height / 2 - window.innerHeight / 2;
     const top = heroTop + Math.min(runway, Math.max(0, centred));
     smoothScrollTo(top, () => {
-      if (fromKeyboard) box.querySelector("iframe")?.focus();
+      if (fromKeyboard)
+        box.querySelector<HTMLElement>("iframe, a, button")?.focus();
     });
   };
 

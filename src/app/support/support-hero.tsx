@@ -1,11 +1,11 @@
 import { getImageProps } from "next/image";
-import type { ReactNode } from "react";
+import { createElement, type ReactNode } from "react";
 
-import { FundraiseUpDonationForm } from "@/components/fundraise-up/donation-form";
 import {
   StickyHero,
   stickyHeroMediaClassName,
 } from "@/components/site/sticky-hero";
+import { StandardButton } from "@/components/ui/standard-button";
 import { cn } from "@/lib/utils";
 
 import heroDesktop from "../../../design-assets/figma/support/hero/hero-desktop.jpg";
@@ -52,19 +52,8 @@ function HeroPhoto() {
  * with the sisters by the lake under Figma's 32% Obsidian tint, its own wave
  * (SupportHeroWave) handing off to the page below.
  *
- * Over it, the copy and the live Fundraise Up donation form. Desktop: the
- * copy in a 631 column at the left, centred vertically on the form in its
- * Warm Snow box at the right. Tablet and phones: stacked and centred, the
- * copy above the box, in a 640 column (tablet) or between the 32px gutters
- * (phones); the box hugs the form.
- *
- * The box is our frame, hugging the form inside it: Fundraise Up's, its look
- * set in their dashboard, at most 376 wide (their cap). The iframe is
- * clipped 12px all round (its card's inset and any border), so our box is
- * the one visible frame.
- *
- * The overlay holds a form, so it is taller than short screens: `fit`
- * pins the hero by its foot there, once the whole form has been seen.
+ * The donation card sits beside the copy on desktop and below it on
+ * smaller screens. Keep #donate as the target for both Support links.
  */
 export function SupportHero({ children }: { children: ReactNode }) {
   return (
@@ -100,26 +89,22 @@ export function SupportHero({ children }: { children: ReactNode }) {
               and finds their people — it runs on support like yours.
             </p>
           </div>
-          {/* The box's place: the copy's column when stacked (centred on
-              tablets and phones), the right side from desktop. */}
-          <div className="w-full max-w-160 xl:w-96 xl:max-w-none">
-            {/* The box hugs the form. Fundraise Up's iframe is 100% of the
-                width it is given, between 286 and its 376 cap (inline,
-                !important), and draws its card 8px inside it (bordered,
-                when its dashboard sets a border). The window below is the
-                iframe less 12px on every side, so no card border can show,
-                and the box is that window plus its 16px padding: 384 wide
-                at most (376 - 24 + 32), so the iframe sits at its cap with
-                nothing beside it, and narrower screens narrow both
-                together. If Fundraise Up's cap changes, so must max-w-96. */}
+          <div className="-mx-6 self-stretch sm:mx-0 sm:w-full sm:max-w-160 sm:self-auto xl:w-96 xl:max-w-none">
             <div
               id="donate"
-              className="mx-auto w-full max-w-96 scroll-mt-40 bg-brand-warm-snow p-4 xl:mx-0"
+              className="mx-auto grid min-h-94 w-full max-w-96 scroll-mt-40 content-center bg-brand-warm-snow py-4 text-center text-brand-obsidian md:px-4"
             >
-              <div className="overflow-hidden">
-                <div className="-m-3">
-                  <FundraiseUpDonationForm />
-                </div>
+              {/* Nizam inserts the General campaign iframe here. Keep a
+                  contact option if the embed script is blocked. */}
+              {createElement("nizam-element", {
+                id: "el_6jxpcdt1",
+                class: "peer block min-w-0",
+              })}
+              <div className="hidden peer-empty:block">
+                <StandardButton
+                  href="/contact"
+                  label="Contact us about giving"
+                />
               </div>
             </div>
           </div>

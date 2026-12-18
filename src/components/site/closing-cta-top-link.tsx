@@ -5,12 +5,8 @@ import type { MouseEvent, ReactNode } from "react";
 import { smoothScrollTo } from "./smooth-scroll-provider";
 
 /**
- * A ClosingCta button that takes the reader back to the top of the page
- * it is on (the Support page's "Support us", whose top is the donation
- * form): Lenis's easing (`smoothScrollTo`, a jump under reduced motion).
- * From the keyboard it then moves focus to the page's donation form (its
- * iframe in `#donate`), if there is one, so focus follows the scroll.
- * Without script it is a plain link to `href` (the same page, at its top).
+ * Return to the top and move keyboard focus to the donation card’s
+ * first action. Without JavaScript the link follows href.
  */
 export function ClosingCtaTopLink({
   href,
@@ -26,7 +22,10 @@ export function ClosingCtaTopLink({
     const fromKeyboard = event.detail === 0;
     smoothScrollTo(0, () => {
       if (!fromKeyboard) return;
-      document.querySelector<HTMLElement>("#donate iframe")?.focus();
+      document
+        .getElementById("donate")
+        ?.querySelector<HTMLElement>("iframe, a, button")
+        ?.focus();
     });
   };
 
