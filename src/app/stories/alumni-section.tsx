@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 
 import { StreetCardsMotion } from "../landing/street-cards-motion";
 import street from "../landing/word-on-the-street-section.module.css";
-import { ALUMNI, type Alumnus } from "./alumni";
+import type { TeamListing } from "@/lib/sanity-stories";
 
 /* The landing "Word on the street" cards' blobs, in turn along the row. */
 const BLOBS = [
@@ -27,13 +27,19 @@ const SIZES = "(width >= 48rem) 285px, 133px";
  * overlay and "View ↗": the landing blog cards' hover, their CSS reused
  * as is (word-on-the-street-section.module.css).
  */
-function AlumnusCard({ alumnus, index }: { alumnus: Alumnus; index: number }) {
+function AlumnusCard({
+  alumnus,
+  index,
+}: {
+  alumnus: TeamListing;
+  index: number;
+}) {
   return (
     <li className="md:w-71.25">
       <Link
         href={`/stories/${alumnus.slug}`}
         data-transition-color="royal"
-        aria-label={`${alumnus.name}, ${alumnus.role}, ${alumnus.tag}: read ${alumnus.gender === "sister" ? "her" : "his"} story`}
+        aria-label={`${alumnus.name}, ${alumnus.role}, ${alumnus.tag}: read their story`}
         className={cn(
           "flex items-start gap-6 outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-royal md:block",
           street.card,
@@ -44,7 +50,8 @@ function AlumnusCard({ alumnus, index }: { alumnus: Alumnus; index: number }) {
           className="relative h-32.75 w-33.25 shrink-0 md:h-70.5 md:w-71.25"
         >
           <Image
-            src={alumnus.card}
+            src={alumnus.image}
+            fill
             alt=""
             sizes={SIZES}
             className="absolute inset-0 size-full object-cover"
@@ -108,7 +115,15 @@ function AlumnusCard({ alumnus, index }: { alumnus: Alumnus; index: number }) {
  * Server-rendered; the hover is CSS, and only the cards' staggered entrance
  * (the shared shape motion) runs client-side (StreetCardsMotion).
  */
-export function AlumniSection() {
+export function AlumniSection({
+  alumni,
+  heading,
+  description,
+}: {
+  alumni: TeamListing[];
+  heading: string;
+  description: string;
+}) {
   return (
     <section
       aria-labelledby="alumni-heading"
@@ -120,10 +135,10 @@ export function AlumniSection() {
             id="alumni-heading"
             className="text-mobile-section font-extrabold md:text-landing-section"
           >
-            Or hear from the Young Muslims team.
+            {heading}
           </h2>
           <p className="mt-4 text-body font-medium md:text-article-title xl:text-landing-copy">
-            Learn a bit about where the people that run Young Muslims came from.
+            {description}
           </p>
         </TextReveal>
 
@@ -131,7 +146,7 @@ export function AlumniSection() {
           stagger="--duration-stories-alumni-stagger"
           className="mt-12 flex flex-col gap-10 md:mt-17 md:flex-row md:flex-wrap md:gap-x-10 md:gap-y-14"
         >
-          {ALUMNI.map((alumnus, index) => (
+          {alumni.map((alumnus, index) => (
             <AlumnusCard key={alumnus.slug} alumnus={alumnus} index={index} />
           ))}
         </StreetCardsMotion>

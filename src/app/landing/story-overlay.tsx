@@ -205,8 +205,8 @@ export function StoryOverlay({
  * direction), placed so its face, 30% down, stays clear of the wavy edge.
  */
 function StoryPhoto({ story }: { story: StorySnippet }) {
-  const alt = `${story.name}, ${story.city}`;
-  if (!story.photoDesktop)
+  const alt = story.photoAlt ?? `${story.name}, ${story.city}`;
+  if (!story.photoDesktop || typeof story.photo === "string")
     return (
       <div className={cn("relative", styles.photo)}>
         <Image
@@ -297,20 +297,24 @@ function StoryBody({
           {story.quote}
         </Dialog.Title>
         <div className="flex flex-col gap-3 md:gap-5 xl:max-w-160 xl:flex-1 xl:gap-6 short:gap-3">
-          <p className="text-body font-medium xl:text-landing-copy short:text-body">
-            {story.narrative}
-          </p>
+          {story.narrative && (
+            <p className="text-body font-medium xl:text-landing-copy short:text-body">
+              {story.narrative}
+            </p>
+          )}
           <div className="flex flex-col items-center gap-3 md:items-start md:gap-4 xl:flex-row xl:items-center xl:justify-between short:flex-row short:items-center short:justify-between">
             <p className="text-body font-extrabold xl:text-landing-copy short:text-body">
               — {story.name}, YM {story.city}
             </p>
-            <StandardButton
-              href={`/stories/${story.slug}`}
-              label="View the full story"
-              tone={darkText ? "light" : "dark"}
-              onClick={onNavigate}
-              className="short:w-auto"
-            />
+            {!story.previewOnly && (
+              <StandardButton
+                href={`/stories/${story.slug}`}
+                label="View the full story"
+                tone={darkText ? "light" : "dark"}
+                onClick={onNavigate}
+                className="short:w-auto"
+              />
+            )}
           </div>
         </div>
       </div>

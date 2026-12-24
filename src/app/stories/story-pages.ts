@@ -76,9 +76,9 @@ import yusufTablet from "../../../design-assets/figma/stories/story-page/photos/
 
 /** The hero photo, cropped to each frame (scripts/story-page-assets.mjs). */
 type HeroPhoto = {
-  desktop: StaticImageData;
-  tablet: StaticImageData;
-  mobile: StaticImageData;
+  desktop: StaticImageData | string;
+  tablet: StaticImageData | string;
+  mobile: StaticImageData | string;
 };
 
 /** What every story page has, story or alumni. */
@@ -112,6 +112,7 @@ type StoryPageBase = {
    * indexed.)
    */
   placeholder: boolean;
+  previewOnly?: boolean;
 };
 
 /**
@@ -458,7 +459,3 @@ export const STORY_PAGES: StoryPage[] = [
   ...GALLERY_PEOPLE.map(storyFor),
   ...ALUMNI.map(alumnusPage),
 ];
-
-export function getStoryPage(slug: string) {
-  return STORY_PAGES.find((page) => page.slug === slug);
-}

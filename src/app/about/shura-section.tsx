@@ -1,4 +1,6 @@
 import Image from "next/image";
+import Link from "next/link";
+import { getStoryContent } from "@/lib/sanity-stories";
 
 import { GrainFilter } from "@/components/site/grain-filter";
 import { TeamCardText } from "@/components/site/team-card-text";
@@ -20,10 +22,16 @@ const PLACEHOLDERS = {
 /**
  * One Shura member: the photo (285 x 282 from tablet; 130 square on
  * phones, beside the text) and the shared team card text, its tag in 24%
- * Obsidian. Not a link. A member without a photo shows Figma's Royal or
+ * Obsidian. A member without a photo shows Figma's Royal or
  * Jade block (shura.ts: swap in their photo when YM sends it).
  */
-function MemberCard({ member }: { member: ShuraMember }) {
+function MemberCard({
+  member,
+  storySlug,
+}: {
+  member: ShuraMember;
+  storySlug?: string;
+}) {
   const { photo } = member;
   return (
     <li
@@ -56,13 +64,24 @@ function MemberCard({ member }: { member: ShuraMember }) {
           />
         )}
       </div>
-      <TeamCardText
-        tag={member.tag}
-        name={member.name}
-        role={member.role}
-        tone="muted"
-        className="min-w-0 flex-1 md:mt-6"
-      />
+      <div className="min-w-0 flex-1 md:mt-6">
+        <TeamCardText
+          tag={member.tag}
+          name={member.name}
+          role={member.role}
+          tone="muted"
+        />
+        {storySlug && (
+          <Link
+            href={`/stories/${storySlug}`}
+            aria-label={`Read ${member.name}’s story`}
+            data-transition-color="royal"
+            className="mt-2 inline-block text-nav font-semibold text-brand-royal underline"
+          >
+            Read story
+          </Link>
+        )}
+      </div>
     </li>
   );
 }
@@ -91,7 +110,9 @@ function MemberCard({ member }: { member: ShuraMember }) {
  * Server-rendered; only the entrances and the drift run client-side, and
  * under reduced motion everything is simply there and still.
  */
-export function ShuraSection() {
+export async function ShuraSection() {
+  const { team } = await getStoryContent();
+  const teamSlugs = new Set(team.map(({ slug }) => slug));
   return (
     <section
       aria-labelledby="shura-heading"
@@ -135,9 +156,19 @@ export function ShuraSection() {
           stagger="--duration-about-shura-stagger"
           className="mt-17.75 flex flex-col gap-8.5 md:mx-auto md:mt-22.75 md:grid md:w-fit md:grid-cols-2 md:gap-x-11.5 md:gap-y-22.25 xl:mt-14.5 xl:grid-cols-4 xl:gap-y-20.75"
         >
-          {SHURA.map((member) => (
-            <MemberCard key={member.name} member={member} />
-          ))}
+          {SHURA.map((member) => {
+            const slug = member.name
+              .toLowerCase()
+              .replace(/[^a-z0-9]+/g, "-")
+              .replace(/-$/, "");
+            return (
+              <MemberCard
+                key={member.name}
+                member={member}
+                storySlug={teamSlugs.has(slug) ? slug : undefined}
+              />
+            );
+          })}
         </StreetCardsMotion>
       </div>
     </section>

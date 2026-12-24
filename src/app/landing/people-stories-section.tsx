@@ -3,6 +3,8 @@ import { textRevealUnit } from "@/components/site/text-reveal-unit";
 import { StandardButton } from "@/components/ui/standard-button";
 import { cn } from "@/lib/utils";
 
+import { getStoryContent } from "@/lib/sanity-stories";
+import { STORY_SNIPPETS } from "./story-snippets";
 import { PeopleStoriesField } from "./people-stories-field";
 import styles from "./people-stories-section.module.css";
 
@@ -11,13 +13,31 @@ import styles from "./people-stories-section.module.css";
  * 296:1295): "But a number can't show you what it actually feels like. The
  * people can." and "View Stories" (to /stories), with six floating headshots
  * around it (PeopleStoriesField), each opening its person's story over the
- * page. The stories are placeholders (story-snippets.ts).
+ * page. Published stories override matching snippets.
  *
  * The field follows the frames (360 x 734, 768 x 886, 1440 x 1114), centred
  * and capped at their widths; the background is full-bleed. On mobile three
  * headshots sit above the copy and three below.
  */
-export function PeopleStoriesSection() {
+export async function PeopleStoriesSection() {
+  const { stories, previews } = await getStoryContent();
+  const snippets = STORY_SNIPPETS.map((snippet) => {
+    const story = stories.get(snippet.slug);
+    const preview = previews.get(snippet.slug);
+    if (story?.variant !== "story" || !preview) return snippet;
+
+    return {
+      ...snippet,
+      ...preview,
+      photoDesktop: undefined,
+      name: story.name,
+      city: story.city,
+      quote: story.quote,
+      narrative: story.narrative[0] ?? "",
+      previewOnly: story.previewOnly,
+    };
+  });
+
   return (
     <section
       aria-labelledby="people-stories-heading"
@@ -52,7 +72,7 @@ export function PeopleStoriesSection() {
       {/* The field paints over the copy (it comes later), so it passes
           clicks through: only the headshots themselves take the pointer. */}
       <div className="pointer-events-none relative mx-auto h-183.5 max-w-90 md:h-221.5 md:max-w-192 xl:h-278.5 xl:max-w-360">
-        <PeopleStoriesField />
+        <PeopleStoriesField stories={snippets} />
       </div>
     </section>
   );

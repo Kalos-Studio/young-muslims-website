@@ -19,8 +19,7 @@ import headshotYusuf from "../../../design-assets/figma/landing-2026/stories/hea
 
 /*
  * PLACEHOLDER CONTENT, pending Young Muslims' real stories. Swap freely:
- * the landing stories snippet (people-stories-section.tsx) reads only this
- * array, in this order.
+ * the landing stories snippet uses this array for its six slots and defaults.
  *
  * - `placeholderStory`: true for the four invented stories (Yusuf, Layla,
  *   Bilal, Maryam). Mustafa's and Rahmah's quote and narrative are
@@ -28,8 +27,7 @@ import headshotYusuf from "../../../design-assets/figma/landing-2026/stories/hea
  * - The portraits are real: the six Figma headshot shapes (84:219) and the
  *   story-view photos (Mustafa's and Rahmah's from the Figma story views,
  *   the other four from Figma 575:506, 575:523, 575:540 and 575:571).
- * - `slug` is the full story at /stories/[slug]. Only mustafa-r and rahmah-k
- *   exist yet; the others 404 until the Stories pages are built.
+ * - `slug` identifies the matching story at /stories/[slug].
  */
 export type StorySnippet = {
   slug: string;
@@ -42,7 +40,9 @@ export type StorySnippet = {
   /** The organic headshot shape on the landing page (pre-masked PNG). */
   headshot: StaticImageData;
   /** The story view's full-bleed photo. */
-  photo: StaticImageData;
+  photo: StaticImageData | string;
+  photoAlt?: string;
+  previewOnly?: boolean;
   /**
    * A wider crop for the desktop band (wide and short), with the face 30%
    * down; when absent, `photo` serves every size.

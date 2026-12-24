@@ -20,3 +20,16 @@ For development, run `bun run dev` in this Studio folder, and run the website se
 After changing Studio code or schemas, run `bun run deploy` from this folder while signed into Sanity. `SANITY_STUDIO_APP_ID` identifies the existing hosted Studio, so subsequent deploys update the same URL. Publishing articles does not require this command. This integration does not publish or migrate any existing articles into Sanity.
 
 Validation: run `bunx tsc --noEmit` and `bun run build` here. Run website checks from the parent folder; its TypeScript and ESLint configuration excludes this independent Studio app.
+
+## Managing member stories
+
+In Studio, create a **Member story**. Choose **Community member** for the face gallery or **Young Muslims team** for the team cards on `/stories`.
+
+1. Enter the display name, slug, and attribution. Keep the slug stable after publishing. Use an existing slug to replace that story.
+2. Add the **Preview photo**, its alternative text, and the **Preview quote**. Optionally upload a separate image for the gallery or team card.
+3. Enable **Include a full story** when the headline and story text are ready. With the switch off, the gallery or team card opens a page showing the photo and quote.
+4. Publish and refresh the website. Unpublishing a CMS-only story removes its listing and URL. Unpublishing a story that replaces existing content restores the original.
+
+The six existing homepage previews use published community member stories with matching slugs. A preview-only entry hides the homepage preview’s full-story button. Deploy the updated website and Studio schema to enable this workflow in production.
+
+For a National Shura member, use their lowercase, hyphenated name as the team story slug (for example, `duaa-ali`). The About page links matching team stories from the roster. Use **Stories page** to edit the /stories headings, descriptions, metadata, and photos.
