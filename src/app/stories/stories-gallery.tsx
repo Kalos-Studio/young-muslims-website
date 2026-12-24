@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 
 import watermarkLeft from "../../../design-assets/figma/stories/gallery/watermark-left.svg";
 import watermarkRight from "../../../design-assets/figma/stories/gallery/watermark-right.svg";
-import { GALLERY_PEOPLE } from "./gallery-people";
+import type { GalleryListing } from "@/lib/sanity-stories";
 import { StoriesGalleryField, type FieldFace } from "./stories-gallery-field";
 import styles from "./stories-gallery.module.css";
 
@@ -19,15 +19,24 @@ const FACE_SIZES = "(width >= 80rem) 11rem, (width >= 48rem) 7.5rem, 6rem";
  * chip beside the hovered face. On Warm Snow, after the Stories hero's wave; tighter
  * than Figma above and below the field (the band itself is Figma's).
  */
-export function StoriesGallery() {
-  const faces: FieldFace[] = GALLERY_PEOPLE.map((person) => {
+export function StoriesGallery({
+  people,
+  heading,
+  description,
+}: {
+  people: GalleryListing[];
+  heading: [string, string];
+  description: string;
+}) {
+  const faces: FieldFace[] = people.map((person) => {
     const { props } = getImageProps({
       src: person.image,
+      ...(typeof person.image === "string" && { width: 352, height: 352 }),
       alt: "",
       sizes: FACE_SIZES,
     });
     return {
-      face: person.face,
+      face: person.mask,
       slug: person.slug,
       name: person.name,
       quote: person.quote,
@@ -49,12 +58,11 @@ export function StoriesGallery() {
           className="text-mobile-section font-extrabold outline-none md:text-landing-section"
         >
           {/* Phones break between the sentences (Figma 414:1228). */}
-          <span className="inline-block">Pick someone.</span>{" "}
-          <span className="inline-block">Get their story.</span>
+          <span className="inline-block">{heading[0]}</span>{" "}
+          <span className="inline-block">{heading[1]}</span>
         </h2>
         <p className="text-body font-medium md:text-landing-copy">
-          Every person here found something at Young Muslims worth talking
-          about. Select anyone to see their experience.
+          {description}
         </p>
       </TextReveal>
       <div className="mt-8 md:mt-12 xl:mt-16">

@@ -36,18 +36,35 @@ function Headline({ lines }: { lines: Story["headline"] }) {
   );
 }
 
+function heroImageProps(
+  src: Story["photo"]["desktop"],
+  width: number,
+  height: number,
+) {
+  return typeof src === "string" ? { src, width, height } : { src };
+}
+
 /** The hero photo, art-directed: each frame's crop of it. */
 function HeroPhoto({ story }: { story: Story }) {
   const common = { alt: story.photoAlt, sizes: "100vw" };
   const {
     props: { srcSet: desktop },
-  } = getImageProps({ ...common, src: story.photo.desktop });
+  } = getImageProps({
+    ...common,
+    ...heroImageProps(story.photo.desktop, 1440, 981),
+  });
   const {
     props: { srcSet: tablet },
-  } = getImageProps({ ...common, src: story.photo.tablet });
+  } = getImageProps({
+    ...common,
+    ...heroImageProps(story.photo.tablet, 768, 1024),
+  });
   const {
     props: { srcSet: mobile, ...img },
-  } = getImageProps({ ...common, src: story.photo.mobile });
+  } = getImageProps({
+    ...common,
+    ...heroImageProps(story.photo.mobile, 360, 958),
+  });
   return (
     <picture>
       <source media="(width >= 80rem)" srcSet={desktop} />
@@ -115,7 +132,11 @@ export function StoryPage({ story }: { story: Story }) {
             id="story-title"
             className="font-display text-lead md:w-130 md:text-mobile-display xl:w-162.5 xl:text-landing-section xl:leading-19.25"
           >
-            <Headline lines={story.headline} />
+            {story.previewOnly ? (
+              story.name
+            ) : (
+              <Headline lines={story.headline} />
+            )}
           </TextReveal>
         </div>
 
@@ -134,54 +155,56 @@ export function StoryPage({ story }: { story: Story }) {
         </figure>
       </section>
 
-      <section
-        aria-label={`${story.name}’s story`}
-        className="relative overflow-clip pt-5 pb-27.5 md:pt-13.5 md:pb-29.75 xl:pt-13.75 xl:pb-39"
-      >
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 mx-auto max-w-360"
+      {!story.previewOnly && (
+        <section
+          aria-label={`${story.name}’s story`}
+          className="relative overflow-clip pt-5 pb-27.5 md:pt-13.5 md:pb-29.75 xl:pt-13.75 xl:pb-39"
         >
-          <ScrollDrift
-            token="--story-watermark-drift"
-            fallback={128}
-            className={cn(
-              "absolute -top-10 -left-8 size-99.5 md:-top-18.5 md:-left-41.5 md:size-154.25 xl:top-13.75 xl:-left-4.5 xl:size-138.5",
-              styles.watermark,
-            )}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 mx-auto max-w-360"
           >
-            <Image
-              src={story.gender === "sister" ? markSister : markBrother}
-              alt=""
-              className="size-full"
-            />
-          </ScrollDrift>
-        </div>
-        <div className="relative mx-auto max-w-360 px-8 md:px-16 xl:px-20">
-          <div className="text-body md:text-article-title xl:ml-auto xl:w-152.5 xl:text-landing-copy">
-            <div className="flex flex-col gap-5 font-medium md:gap-5.5 xl:gap-6">
-              {story.narrative.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </div>
-            {story.variant === "story" && (
-              <div className="mt-18 flex flex-col gap-10">
-                <Accordion title={`How ${pronoun} started`}>
-                  <p>{story.started}</p>
-                </Accordion>
-                <div aria-hidden className="h-px bg-border" />
-                <Accordion title="The turning point">
-                  <p>{story.turningPoint}</p>
-                </Accordion>
-                <div aria-hidden className="h-px bg-border" />
-                <Accordion title={`Where ${pronoun} is now`}>
-                  <p>{story.now}</p>
-                </Accordion>
-              </div>
-            )}
+            <ScrollDrift
+              token="--story-watermark-drift"
+              fallback={128}
+              className={cn(
+                "absolute -top-10 -left-8 size-99.5 md:-top-18.5 md:-left-41.5 md:size-154.25 xl:top-13.75 xl:-left-4.5 xl:size-138.5",
+                styles.watermark,
+              )}
+            >
+              <Image
+                src={story.gender === "sister" ? markSister : markBrother}
+                alt=""
+                className="size-full"
+              />
+            </ScrollDrift>
           </div>
-        </div>
-      </section>
+          <div className="relative mx-auto max-w-360 px-8 md:px-16 xl:px-20">
+            <div className="text-body md:text-article-title xl:ml-auto xl:w-152.5 xl:text-landing-copy">
+              <div className="flex flex-col gap-5 font-medium md:gap-5.5 xl:gap-6">
+                {story.narrative.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+              {story.variant === "story" && (
+                <div className="mt-18 flex flex-col gap-10">
+                  <Accordion title={`How ${pronoun} started`}>
+                    <p>{story.started}</p>
+                  </Accordion>
+                  <div aria-hidden className="h-px bg-border" />
+                  <Accordion title="The turning point">
+                    <p>{story.turningPoint}</p>
+                  </Accordion>
+                  <div aria-hidden className="h-px bg-border" />
+                  <Accordion title={`Where ${pronoun} is now`}>
+                    <p>{story.now}</p>
+                  </Accordion>
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
 
       <ClosingCta
         image={ctaPhoto}

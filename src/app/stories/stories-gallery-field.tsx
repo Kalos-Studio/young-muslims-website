@@ -26,7 +26,7 @@ import {
   lensSpan,
   type LensGeometry,
 } from "./gallery-lens";
-import { LATTICE_ORDER, LATTICE_ROW_STEP } from "./gallery-people";
+import { LATTICE_ROW_STEP } from "./gallery-people";
 import styles from "./stories-gallery.module.css";
 
 /** A face as the field draws it: its person and its optimised image. */
@@ -73,7 +73,7 @@ type Cell = { key: string; i: number; j: number; face: number };
 
 /**
  * The Stories gallery's field (DESIGN-SYSTEM.md, "Stories gallery"): an
- * endless honeycomb of the 23 faces through a fisheye lens fixed at the
+ * endless honeycomb of the faces through a fisheye lens fixed at the
  * band's centre (gallery-lens.ts), as on a watch's app grid: a face is full
  * size when it is panned to the middle, and smaller towards the edges. The
  * cursor never moves the lens; dragging the field brings faces through it.
@@ -93,7 +93,7 @@ type Cell = { key: string; i: number; j: number; face: number };
  * - **Faces** are links to `/stories/[slug]` through the page transition,
  *   whose cover takes the face's hover pop colour (`data-transition-color`).
  *   The pool's nodes are hidden from assistive tech and the tab order; the
- *   23 people are a list of links in it, and focusing one pans its nearest
+ *   people are a list of links in it, and focusing one pans its nearest
  *   face to the middle and pops it.
  * - **Hint (fine pointers):** "Drag to explore" by the cursor as it comes
  *   onto the band, until the first drag (see `showHint`).
@@ -131,8 +131,8 @@ export function StoriesGalleryField({
     ];
     const photos = nodes.map((node) => node.querySelector("img")!);
     const pops = nodes.map((node) => node.firstElementChild as HTMLElement);
-    const faceIndex = new Map(faces.map((face, index) => [face.face, index]));
-    const latticeFaces = LATTICE_ORDER.map((id) => faceIndex.get(id) ?? 0);
+    const faceIndex = new Map(faces.map((face, index) => [face.slug, index]));
+
     const reduced = window.matchMedia(REDUCED_MOTION);
     const finePointer = window.matchMedia(FINE_POINTER);
 
@@ -198,8 +198,8 @@ export function StoriesGalleryField({
     /** The face lattice cell (i, j) shows (gallery-people.ts). */
     const faceAt = (i: number, j: number) => {
       const r = j - (i - (i & 1)) / 2;
-      const index = (((i + LATTICE_ROW_STEP * r) % 23) + 23) % 23;
-      return latticeFaces[index];
+      const index = i + LATTICE_ROW_STEP * r;
+      return ((index % faces.length) + faces.length) % faces.length;
     };
 
     /** Gives node n's pop this face's colour (a fresh one with `fresh`). */
@@ -712,14 +712,18 @@ export function StoriesGalleryField({
       const ci = Math.round(-panX / column);
       const cj = Math.round(-panY / row);
       let best: { i: number; j: number; distance: number } | null = null;
-      for (let i = ci - 12; i <= ci + 12; i++)
-        for (let j = cj - 6; j <= cj + 6; j++) {
+      // Search a complete cycle along the axial row so every CMS face is reachable.
+      const radius = Math.ceil(faces.length / 2);
+      for (let i = ci - radius; i <= ci + radius; i++) {
+        const center = cj + Math.floor(i / 2) - Math.floor(ci / 2);
+        for (let j = center - 6; j <= center + 6; j++) {
           if (faceAt(i, j) !== face) continue;
           const x = i * column + panX;
           const y = (j + (i & 1) / 2) * row + panY;
           const distance = Math.hypot(x, y);
           if (!best || distance < best.distance) best = { i, j, distance };
         }
+      }
       if (!best) return;
       panTarget = {
         x: -best.i * column,
@@ -857,12 +861,12 @@ export function StoriesGalleryField({
       ))}
       <ul aria-label="Stories" className="sr-only">
         {faces.map((face) => (
-          <li key={face.face}>
+          <li key={face.slug}>
             {/* The chip, for assistive tech: the quote (or "story
                   coming soon") is part of the link's name. */}
             <a
               href={`/stories/${face.slug}`}
-              data-gallery-link={face.face}
+              data-gallery-link={face.slug}
               aria-label={`${face.name}’s story: ${face.quote ? `“${face.quote}”` : COMING_SOON.toLowerCase()}`}
             >
               {face.name}’s story

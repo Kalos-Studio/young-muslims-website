@@ -17,7 +17,7 @@ import { cn } from "@/lib/utils";
 
 import styles from "./people-stories-section.module.css";
 import { StoryOverlay } from "./story-overlay";
-import { STORY_SNIPPETS, type StorySnippet } from "./story-snippets";
+import type { StorySnippet } from "./story-snippets";
 
 /*
  * Each headshot's place, size, silhouette mask, float phase and drift depth,
@@ -95,7 +95,7 @@ type Active = {
  * Under reduced motion there is no entrance, drift or float, and the pop
  * appears without sliding; the DOM is the same either way.
  */
-export function PeopleStoriesField() {
+export function PeopleStoriesField({ stories }: { stories: StorySnippet[] }) {
   const fieldRef = useRef<HTMLDivElement>(null);
   const colors = useRef(new Map<string, BrandColor>());
   const [active, setActive] = useState<Active | null>(null);
@@ -138,7 +138,7 @@ export function PeopleStoriesField() {
 
   return (
     <div ref={fieldRef} className="pointer-events-none absolute inset-0">
-      {STORY_SNIPPETS.map((story, index) => {
+      {stories.map((story, index) => {
         const layout = LAYOUT[index];
         return (
           <div key={story.slug} className={cn("absolute", layout.className)}>

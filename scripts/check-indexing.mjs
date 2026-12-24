@@ -76,28 +76,22 @@ const check = (label, fn) => {
 try {
   await waitForServer();
 
-  // CMS article pages are rendered on demand. Discover their concrete URLs
-  // from the public listing in both production and preview, not from sitemap
-  // membership (which would miss accidentally omitted/noindex articles).
-  if (unchecked.includes("/blog/[slug]")) {
-    const listing = await fetch(`${base}/blog`);
-    assert.equal(
-      listing.status,
-      200,
-      "Blog listing must load for SEO discovery",
-    );
-    const $blog = load(await listing.text());
-    const articlePaths = [
-      ...new Set(
-        $blog('a[href^="/blog/"]')
-          .toArray()
-          .map((el) => $blog(el).attr("href"))
-          .filter((href) => /^\/blog\/[^/?#]+$/.test(href)),
-      ),
-    ];
-    if (articlePaths.length) {
-      pages.push(...articlePaths);
-      unchecked.splice(unchecked.indexOf("/blog/[slug]"), 1);
+  // Discover on-demand pages through their public listings independently of the sitemap.
+  for (const section of ["/blog", "/stories"]) {
+    const route = section + "/[slug]";
+    if (!unchecked.includes(route)) continue;
+    const listing = await fetch(base + section);
+    assert.equal(listing.status, 200, section + " must load for SEO discovery");
+    const $listing = load(await listing.text());
+    const paths = new Set();
+    $listing("a[href]").each((_, link) => {
+      const href = $listing(link).attr("href");
+      if (href.startsWith(section + "/") && /^\/[^/]+\/[^/?#]+$/.test(href))
+        paths.add(href);
+    });
+    if (paths.size) {
+      pages.push(...paths);
+      unchecked.splice(unchecked.indexOf(route), 1);
     }
   }
 

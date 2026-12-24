@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { StoryPage } from "../story-page";
-import { STORY_PAGES, getStoryPage } from "../story-pages";
+import { getStoryContent } from "@/lib/sanity-stories";
 
 type StoryPageProps = {
   params: Promise<{ slug: string }>;
@@ -18,19 +18,20 @@ function sentence(text: string) {
     );
 }
 
-// One page per gallery face, all generated at build.
-export function generateStaticParams() {
-  return STORY_PAGES.map((story) => ({ slug: story.slug }));
-}
-
-export const dynamicParams = false;
-
 export async function generateMetadata({
   params,
 }: StoryPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const story = getStoryPage(slug);
+  const { stories } = await getStoryContent();
+  const story = stories.get(slug);
   if (!story) return { title: "Story not found" };
+  if (story.previewOnly)
+    return {
+      title: story.name,
+      description: story.quote,
+      alternates: { canonical: `/stories/${slug}` },
+      robots: { index: false, follow: true },
+    };
   if (story.placeholder)
     return {
       title: `${story.name}: Story coming soon`,
@@ -38,8 +39,9 @@ export async function generateMetadata({
       alternates: { canonical: `/stories/${slug}` },
       robots: { index: false, follow: true },
     };
+  const headline = story.headline.join(" ");
   return {
-    title: `${story.name}: ${sentence(story.headline.join(" "))}`,
+    title: `${story.name}: ${headline === headline.toUpperCase() ? sentence(headline) : headline}`,
     description: story.quote,
     alternates: { canonical: `/stories/${slug}` },
   };
@@ -47,7 +49,8 @@ export async function generateMetadata({
 
 export default async function Page({ params }: StoryPageProps) {
   const { slug } = await params;
-  const story = getStoryPage(slug);
+  const { stories } = await getStoryContent();
+  const story = stories.get(slug);
   if (!story) notFound();
   return <StoryPage story={story} />;
 }

@@ -79,7 +79,7 @@ const BUTTON =
  * The closing call to action above the footer (Figma 270:301, tablet
  * 280:788, mobile 297:1442), shared by every page with its own photo.
  *
- * - `image` / `alt`: the page's photo (a static import) and its alt text.
+ * - `image` / `alt`: the page's photo (a static import or remote URL) and its alt text.
  * - `imageFocus`: how to frame the photo: `"center"` (the default) or
  *   `"low"`, for a tall photo whose subject sits low in it (CSS module).
  * - `overHero`: the section is clear above the shape's wavy top (no Warm
@@ -117,7 +117,7 @@ export function ClosingCta({
   getInvolvedHref = "/contact",
   supportHref = "/support",
 }: {
-  image: StaticImageData;
+  image: StaticImageData | string;
   alt: string;
   imageFocus?: "center" | "low";
   artDirection?: { tablet: StaticImageData; mobile: StaticImageData };
@@ -165,7 +165,7 @@ export function ClosingCta({
               imageFocus === "low" ? styles.focusLowBox : "absolute inset-0"
             }
           >
-            {artDirection ? (
+            {artDirection && typeof image !== "string" ? (
               <ArtDirectedPhoto
                 image={image}
                 artDirection={artDirection}

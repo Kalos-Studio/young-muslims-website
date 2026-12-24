@@ -11,9 +11,29 @@ export default defineConfig({
   projectId,
   dataset,
 
-  plugins: [structureTool(), visionTool()],
+  plugins: [
+    structureTool({
+      structure: (S) =>
+        S.list()
+          .title('Content')
+          .items([
+            S.listItem()
+              .title('Stories page')
+              .id('storiesPage')
+              .child(S.document().schemaType('storiesPage').documentId('storiesPage')),
+            ...S.documentTypeListItems().filter((item) => item.getId() !== 'storiesPage'),
+          ]),
+    }),
+    visionTool(),
+  ],
+
+  document: {
+    actions: (actions, {schemaType}) =>
+      schemaType === 'storiesPage' ? actions.filter(({action}) => action !== 'duplicate') : actions,
+  },
 
   schema: {
     types: schemaTypes,
+    templates: (templates) => templates.filter(({schemaType}) => schemaType !== 'storiesPage'),
   },
 })
