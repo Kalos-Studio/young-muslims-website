@@ -16,7 +16,12 @@ const nextConfig: NextConfig = {
   env: { SITE_INDEXABLE_RESOLVED: String(isSiteIndexable) },
   async headers() {
     return isSiteIndexable
-      ? []
+      ? [
+          {
+            source: "/e/:id",
+            headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+          },
+        ]
       : [
           {
             source: "/:path*",
