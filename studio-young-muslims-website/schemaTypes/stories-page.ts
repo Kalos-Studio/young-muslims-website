@@ -28,7 +28,7 @@ export const storiesPage = defineType({
   title: 'Stories page',
   type: 'document',
   description:
-    'Edit /stories. Empty fields use the website defaults. Edit individual profiles under Member story.',
+    'Edit /stories. Empty fields use the website defaults. Edit gallery profiles under Community stories and leadership profiles under Member story.',
   groups: [
     {name: 'hero', title: 'Hero', default: true},
     {name: 'gallery', title: 'Gallery'},

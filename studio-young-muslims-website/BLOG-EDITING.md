@@ -23,7 +23,7 @@ Validation: run `bunx tsc --noEmit` and `bun run build` here. Run website checks
 
 ## Managing member stories
 
-In Studio, create a **Member story**. Choose **Community member** for the face gallery or **Young Muslims team** for the team cards on `/stories`.
+Open **Stories page → Community stories** for the face gallery or **Member story** for leadership cards. New entries default to the selected section. Changing **Story type** moves the entry between lists.
 
 1. Enter the display name, slug, and attribution. Keep the slug stable after publishing. Use an existing slug to replace that story.
 2. Add the **Preview photo**, its alternative text, and the **Preview quote**. Optionally upload a separate image for the gallery or team card.
@@ -32,4 +32,4 @@ In Studio, create a **Member story**. Choose **Community member** for the face g
 
 The six existing homepage previews use published community member stories with matching slugs. A preview-only entry hides the homepage preview’s full-story button. Deploy the updated website and Studio schema to enable this workflow in production.
 
-For a National Shura member, use their lowercase, hyphenated name as the team story slug (for example, `duaa-ali`). The About page links matching team stories from the roster. Use **Stories page** to edit the /stories headings, descriptions, metadata, and photos.
+For a National Shura member, use their lowercase, hyphenated name as the team story slug (for example, `duaa-ali`). The About page links matching team stories from the roster. Use **Stories page → Page settings** to edit the /stories headings, descriptions, metadata, and photos.
