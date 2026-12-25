@@ -61,7 +61,7 @@ async function fetchStories() {
   );
   url.searchParams.set("query", query);
   url.searchParams.set("perspective", "published");
-  const response = await fetch(url, { cache: "no-store" });
+  const response = await fetch(url, { next: { revalidate: 60 } });
   if (!response.ok)
     throw new Error(
       `Unable to load Sanity member stories (${response.status})`,
@@ -121,6 +121,14 @@ export const getStoryContent = cache(async () => {
     const hero = heroImage ?? listingImage;
     const crop = listingImage ?? heroImage;
     const sister = gender === "sister";
+    // This tall original predates Studio face hotspots. Prefer any editor override.
+    const portraitSource =
+      hero &&
+      !hero.hotspot &&
+      hero.asset?._ref ===
+        "image-66b533bd1c37985d20bc763c851a7ca1dfb1e1c2-598x1761-jpg"
+        ? { ...hero, hotspot: { x: 0.4, y: 0.26, width: 0.26, height: 0.2 } }
+        : hero;
     const logo = sister ? yms : ymb;
     const logoBackground = hero
       ? undefined
@@ -141,6 +149,10 @@ export const getStoryContent = cache(async () => {
         tablet: hero ? sanityImageUrl(hero, 768, 1024) : logo,
         mobile: hero ? sanityImageUrl(hero, 360, 958) : logo,
       },
+      portrait:
+        sister && portraitSource
+          ? sanityImageUrl(portraitSource, 520, 520)
+          : undefined,
       photoAlt: hero
         ? heroImage?.alt || name
         : sister

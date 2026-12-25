@@ -35,8 +35,7 @@ export const getBlogContent = cache(async () => {
   );
   url.searchParams.set("query", query);
   url.searchParams.set("perspective", "published");
-  // Fetch on each visit so Publish/Unpublish takes effect without a rebuild.
-  const response = await fetch(url, { cache: "no-store" });
+  const response = await fetch(url, { next: { revalidate: 60 } });
   if (!response.ok)
     throw new Error(`Unable to load Sanity blog posts (${response.status})`);
   const { result } = (await response.json()) as { result: SanityPost[] };
