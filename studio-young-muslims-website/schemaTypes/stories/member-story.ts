@@ -101,11 +101,11 @@ export const memberStory = defineType({
     }),
     defineField({
       name: 'heroImage',
-      title: 'Preview photo',
+      title: 'Preview photo (optional)',
       type: 'image',
       options: {hotspot: true},
       description:
-        'Shown with the preview quote and reused on full stories. Set the hotspot over the subject to guide cropping.',
+        'Used for the story and preview. If left blank, the card photo is used. With neither photo, Sister uses the YMS logo and Brother uses YMB.',
       fields: [
         defineField({
           name: 'alt',
@@ -114,7 +114,7 @@ export const memberStory = defineType({
           validation: (rule) => rule.required(),
         }),
       ],
-      validation: (rule) => rule.required().assetRequired(),
+      validation: (rule) => rule.assetRequired(),
     }),
     defineField({
       name: 'listingImage',
@@ -122,7 +122,7 @@ export const memberStory = defineType({
       type: 'image',
       options: {hotspot: true},
       description:
-        'Optional. The gallery automatically shapes the photo. Set the hotspot on the face. The preview photo is used if this is empty.',
+        'Optional. Set the hotspot on the face. Without a preview photo, this image also appears on the story page.',
       validation: (rule) => rule.assetRequired(),
     }),
     defineField({

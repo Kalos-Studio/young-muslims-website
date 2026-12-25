@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 
 import { StreetCardsMotion } from "../landing/street-cards-motion";
 import street from "../landing/word-on-the-street-section.module.css";
-import type { TeamListing } from "@/lib/sanity-stories";
+import type { TeamListing } from "@/lib/sanity/stories";
 
 /* The landing "Word on the street" cards' blobs, in turn along the row. */
 const BLOBS = [
@@ -54,7 +54,13 @@ function AlumnusCard({
             fill
             alt=""
             sizes={SIZES}
-            className="absolute inset-0 size-full object-cover"
+            className={cn(
+              "absolute inset-0 size-full",
+              alumnus.logoBackground
+                ? "object-contain p-8 md:p-16"
+                : "object-cover",
+              alumnus.logoBackground,
+            )}
           />
           <div
             aria-hidden="true"

@@ -1,7 +1,7 @@
 import { cache } from "react";
 import type { PortableTextBlock } from "@portabletext/react";
-import { blogPosts, featuredPosts, type BlogPost } from "./blog";
-import { sanityProjectId, sanityDataset } from "./sanity-config";
+import { blogPosts, featuredPosts, type BlogPost } from "../blog";
+import { sanityProjectId, sanityDataset } from "./config";
 
 export type CmsBlogPost = BlogPost & {
   featured?: boolean;

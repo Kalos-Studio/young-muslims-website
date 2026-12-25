@@ -3,16 +3,19 @@ import { cache } from "react";
 import type { SanityImageObject } from "@sanity/image-url";
 import type { StaticImageData } from "next/image";
 
+import ymb from "../../../design-assets/logos/ymblogo.png";
+import yms from "../../../design-assets/logos/ymslogo.png";
 import { ALUMNI } from "@/app/stories/alumni";
 import { GALLERY_PEOPLE, LATTICE_ORDER } from "@/app/stories/gallery-people";
 import { STORY_PAGES, type StoryPage } from "@/app/stories/story-pages";
-import { sanityDataset, sanityProjectId } from "./sanity-config";
-import { sanityImageUrl } from "./sanity-image";
+import { sanityDataset, sanityProjectId } from "./config";
+import { sanityImageUrl } from "./image";
 
 type StoryListing = {
   slug: string;
   name: string;
   image: StaticImageData | string;
+  logoBackground?: string;
 };
 export type GalleryListing = StoryListing & {
   mask: string;
@@ -30,7 +33,7 @@ type SanityStory = {
   fullStory: boolean | null;
   quote: string;
   narrative: string[] | null;
-  heroImage: SanityImageObject & { alt: string };
+  heroImage: (SanityImageObject & { alt: string }) | null;
   listingImage: SanityImageObject | null;
 } & (
   | {
@@ -43,12 +46,12 @@ type SanityStory = {
   | { variant: "alumni"; role: string; tag: string }
 );
 
-const query = `*[_type == "memberStory" && defined(slug.current) && defined(heroImage.asset)
+const query = `*[_type == "memberStory" && defined(slug.current)
   && (variant == "story" || variant == "alumni")]
   | order(_createdAt asc, _id asc) {
     "slug": slug.current, name, variant, gender, headlineFirst, headlineLast, quote,
     fullStory, narrative, city, started, turningPoint, now, role, tag,
-    heroImage {asset, crop, hotspot, alt},
+    "heroImage": select(defined(heroImage.asset) => heroImage {asset, crop, hotspot, alt}),
     "listingImage": select(defined(listingImage.asset) => listingImage {asset, crop, hotspot})
   }`;
 
@@ -80,7 +83,14 @@ export const getStoryContent = cache(async () => {
       { slug, name, image, mask: face, quote, attribution },
     ]),
   );
-  const previews = new Map<string, { photo: string; photoAlt: string }>();
+  const previews = new Map<
+    string,
+    {
+      photo: StaticImageData | string;
+      photoAlt: string;
+      logoBackground?: string;
+    }
+  >();
   const team = new Map<string, TeamListing>(
     ALUMNI.map(({ slug, name, card, role, tag }) => [
       slug,
@@ -108,7 +118,17 @@ export const getStoryContent = cache(async () => {
     const headline: StoryPage["headline"] =
       hasFullStory && first && last ? [first, last] : [name, ""];
 
+    const hero = heroImage ?? listingImage;
+    const crop = listingImage ?? heroImage;
+    const sister = gender === "sister";
+    const logo = sister ? yms : ymb;
+    const logoBackground = hero
+      ? undefined
+      : sister
+        ? "bg-brand-jade"
+        : "bg-brand-royal";
     const common = {
+      logoBackground,
       slug,
       name,
       gender,
@@ -117,19 +137,23 @@ export const getStoryContent = cache(async () => {
       headline,
       previewOnly: !hasFullStory,
       photo: {
-        desktop: sanityImageUrl(heroImage, 1440, 981),
-        tablet: sanityImageUrl(heroImage, 768, 1024),
-        mobile: sanityImageUrl(heroImage, 360, 958),
+        desktop: hero ? sanityImageUrl(hero, 1440, 981) : logo,
+        tablet: hero ? sanityImageUrl(hero, 768, 1024) : logo,
+        mobile: hero ? sanityImageUrl(hero, 360, 958) : logo,
       },
-      photoAlt: heroImage.alt,
+      photoAlt: hero
+        ? heroImage?.alt || name
+        : sister
+          ? "Young Muslims Sisters logo"
+          : "Young Muslims Brothers logo",
       band: existing?.band ?? (1 as const),
       placeholder: false,
     };
     previews.set(slug, {
       photo: common.photo.desktop,
-      photoAlt: heroImage.alt,
+      photoAlt: common.photoAlt,
+      logoBackground,
     });
-    const crop = listingImage ?? heroImage;
     if (document.variant === "alumni") {
       const { role, tag } = document;
       team.set(slug, {
@@ -137,7 +161,8 @@ export const getStoryContent = cache(async () => {
         name,
         role,
         tag,
-        image: sanityImageUrl(crop, 570, 564),
+        image: crop ? sanityImageUrl(crop, 570, 564) : logo,
+        logoBackground,
       });
       gallery.delete(slug);
       stories.set(slug, {
@@ -158,7 +183,8 @@ export const getStoryContent = cache(async () => {
         mask,
         quote,
         attribution,
-        image: sanityImageUrl(crop, 352, 352),
+        image: crop ? sanityImageUrl(crop, 352, 352) : logo,
+        logoBackground,
       });
       team.delete(slug);
       stories.set(slug, {
@@ -184,7 +210,9 @@ export const getStoryContent = cache(async () => {
   return {
     stories,
     previews,
-    gallery: [...orderedGallery.values()],
+    gallery: [...orderedGallery.values()].sort(
+      (a, b) => Number(previews.has(b.slug)) - Number(previews.has(a.slug)),
+    ),
     team: [...team.values()],
   };
 });

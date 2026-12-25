@@ -2,7 +2,7 @@ import { unstable_rethrow } from "next/navigation";
 import type { SanityImageObject } from "@sanity/image-url";
 import { cache } from "react";
 
-import { sanityDataset, sanityProjectId } from "./sanity-config";
+import { sanityDataset, sanityProjectId } from "./config";
 
 const defaults = {
   heroHeading: "THIS IS YOUNG MUSLIMS",

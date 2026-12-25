@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { getStoryContent } from "@/lib/sanity-stories";
+import { getStoryContent } from "@/lib/sanity/stories";
 
 import { GrainFilter } from "@/components/site/grain-filter";
 import { TeamCardText } from "@/components/site/team-card-text";

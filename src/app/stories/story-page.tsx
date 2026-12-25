@@ -46,6 +46,22 @@ function heroImageProps(
 
 /** The hero photo, art-directed: each frame's crop of it. */
 function HeroPhoto({ story }: { story: Story }) {
+  if (story.logoBackground) {
+    return (
+      <div
+        className={cn(
+          "flex size-full items-center justify-center md:justify-start",
+          story.logoBackground,
+        )}
+      >
+        <Image
+          src={story.photo.desktop}
+          alt={story.photoAlt}
+          className="h-auto w-36.5 md:ml-22 md:w-51 xl:ml-36 xl:w-74.75"
+        />
+      </div>
+    );
+  }
   const common = { alt: story.photoAlt, sizes: "100vw" };
   const {
     props: { srcSet: desktop },

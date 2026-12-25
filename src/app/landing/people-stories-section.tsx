@@ -3,7 +3,7 @@ import { textRevealUnit } from "@/components/site/text-reveal-unit";
 import { StandardButton } from "@/components/ui/standard-button";
 import { cn } from "@/lib/utils";
 
-import { getStoryContent } from "@/lib/sanity-stories";
+import { getStoryContent } from "@/lib/sanity/stories";
 import { STORY_SNIPPETS } from "./story-snippets";
 import { PeopleStoriesField } from "./people-stories-field";
 import styles from "./people-stories-section.module.css";

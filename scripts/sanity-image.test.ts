@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { sanityImageUrl } from "../src/lib/sanity-image";
-import { sanityProjectId, sanityDataset } from "../src/lib/sanity-config";
+import { sanityImageUrl } from "../src/lib/sanity/image";
+import { sanityProjectId, sanityDataset } from "../src/lib/sanity/config";
 
 const image = { asset: { _ref: "image-abc123-2000x1000-jpg" } };
 

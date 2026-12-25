@@ -2,7 +2,7 @@ import {
   createImageUrlBuilder,
   type SanityImageObject,
 } from "@sanity/image-url";
-import { sanityProjectId, sanityDataset } from "./sanity-config";
+import { sanityProjectId, sanityDataset } from "./config";
 
 const builder = createImageUrlBuilder({
   projectId: sanityProjectId,

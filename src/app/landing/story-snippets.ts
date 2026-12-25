@@ -43,6 +43,7 @@ export type StorySnippet = {
   photo: StaticImageData | string;
   photoAlt?: string;
   previewOnly?: boolean;
+  logoBackground?: string;
   /**
    * A wider crop for the desktop band (wide and short), with the face 30%
    * down; when absent, `photo` serves every size.

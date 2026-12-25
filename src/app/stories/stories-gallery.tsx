@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 
 import watermarkLeft from "../../../design-assets/figma/stories/gallery/watermark-left.svg";
 import watermarkRight from "../../../design-assets/figma/stories/gallery/watermark-right.svg";
-import type { GalleryListing } from "@/lib/sanity-stories";
+import type { GalleryListing } from "@/lib/sanity/stories";
 import { StoriesGalleryField, type FieldFace } from "./stories-gallery-field";
 import styles from "./stories-gallery.module.css";
 
@@ -37,7 +37,8 @@ export function StoriesGallery({
     });
     return {
       face: person.mask,
-      maskPhoto: typeof person.image === "string",
+      maskPhoto: typeof person.image === "string" || !!person.logoBackground,
+      logoBackground: person.logoBackground,
       slug: person.slug,
       name: person.name,
       quote: person.quote,

@@ -7,7 +7,7 @@ import { TextReveal } from "@/components/site/text-reveal";
 import { MaterialIcon } from "@/components/ui/material-icon";
 import { StandardButton } from "@/components/ui/standard-button";
 import { isBlogPostIndexable } from "@/lib/blog";
-import { getBlogContent } from "@/lib/sanity-blog";
+import { getBlogContent } from "@/lib/sanity/blog";
 import { cn } from "@/lib/utils";
 
 import ctaPhoto from "../../../../design-assets/figma/blog/article/cta-brothers-beach.jpg";

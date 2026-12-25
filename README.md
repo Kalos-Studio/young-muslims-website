@@ -91,9 +91,14 @@ once by `scripts/reverse-geocode-neighbornets.mjs` and are committed in
 
 - [x] Nizam loads in the root layout. The Support hero embeds the Support Page Donation Form (`el_6jxpcdt1`) for the General campaign.
 - [ ] Embedded form platform. Pick the vendor, then embed.
-- [x] Sanity CMS for blog publishing. Editors use [Young Muslims Studio](https://young-muslims-website.sanity.studio/). See [blog editing instructions](studio-young-muslims-website/BLOG-EDITING.md).
+- [x] Sanity CMS for blog posts and stories. Editors use [Young Muslims Studio](https://young-muslims-website.sanity.studio/). See [blog editing instructions](studio-young-muslims-website/BLOG-EDITING.md) and [story editing instructions](studio-young-muslims-website/STORIES-EDITING.md).
 
 ### Sanity configuration
+
+- [Stories pages and gallery](src/app/stories/) render the listing and individual stories.
+- [Website Sanity integration](src/lib/sanity/) reads published content for Stories, About, the homepage, the blog and the sitemap.
+- [Studio story schemas](studio-young-muslims-website/schemaTypes/stories/) define editor fields and validation.
+- [Brand logos](design-assets/logos/) supply the YMB and YMS images for stories without photos.
 
 The website reads `NEXT_PUBLIC_SANITY_PROJECT_ID` and `NEXT_PUBLIC_SANITY_DATASET`
 from its environment. Studio uses `SANITY_STUDIO_PROJECT_ID` and
