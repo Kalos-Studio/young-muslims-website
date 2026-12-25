@@ -1,3 +1,4 @@
+import {CopyEventLink} from './schemaTypes/event-page'
 import {defineConfig} from 'sanity'
 import {structureTool} from 'sanity/structure'
 import {visionTool} from '@sanity/vision'
@@ -52,8 +53,12 @@ export default defineConfig({
                   .filter('_type == "memberStory" && variant == "alumni"')
                   .initialValueTemplates([S.initialValueTemplateItem('leadershipStory')]),
               ),
+            S.documentTypeListItem('eventPage').title('Event Pages'),
             ...S.documentTypeListItems().filter(
-              (item) => item.getId() !== 'storiesPage' && item.getId() !== 'memberStory',
+              (item) =>
+                item.getId() !== 'eventPage' &&
+                item.getId() !== 'storiesPage' &&
+                item.getId() !== 'memberStory',
             ),
           ]),
     }),
@@ -62,7 +67,11 @@ export default defineConfig({
 
   document: {
     actions: (actions, {schemaType}) =>
-      schemaType === 'storiesPage' ? actions.filter(({action}) => action !== 'duplicate') : actions,
+      schemaType === 'eventPage'
+        ? [...actions, CopyEventLink]
+        : schemaType === 'storiesPage'
+          ? actions.filter(({action}) => action !== 'duplicate')
+          : actions,
   },
 
   schema: {

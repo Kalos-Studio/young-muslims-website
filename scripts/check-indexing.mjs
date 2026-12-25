@@ -95,6 +95,17 @@ try {
     }
   }
 
+  // Probe the route-wide header without discovering or logging real event links.
+  const eventIndex = unchecked.indexOf("/e/[id]");
+  if (eventIndex !== -1) {
+    const probe = await fetch(base + "/e/seo-check-missing-event");
+    check("/e/[id]", () => {
+      assert.match(probe.headers.get("x-robots-tag") ?? "", /\bnoindex\b/i);
+      assert(probe.status < 500, "Event lookup failed");
+    });
+    unchecked.splice(eventIndex, 1);
+  }
+
   for (const route of unchecked)
     failures.push(
       `${route}: dynamic route has no prerendered pages to check; add generateStaticParams or extend this script`,
