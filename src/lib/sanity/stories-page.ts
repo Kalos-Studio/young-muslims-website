@@ -41,7 +41,7 @@ export const getStoriesPageContent = cache(async () => {
     );
     url.searchParams.set("query", query);
     url.searchParams.set("perspective", "published");
-    const response = await fetch(url, { cache: "no-store" });
+    const response = await fetch(url, { next: { revalidate: 60 } });
     if (!response.ok) {
       throw new Error(
         `Unable to load Sanity Stories page (${response.status})`,

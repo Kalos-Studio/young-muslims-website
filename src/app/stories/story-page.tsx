@@ -114,6 +114,7 @@ function HeroPhoto({ story }: { story: Story }) {
  * - The closing CTA with this page's photo; the site footer follows.
  */
 export function StoryPage({ story }: { story: Story }) {
+  const portrait = story.gender === "sister" && !story.logoBackground;
   const pronoun = story.gender === "sister" ? "she" : "he";
   return (
     <main
@@ -125,14 +126,53 @@ export function StoryPage({ story }: { story: Story }) {
         className="relative h-239.5 overflow-clip md:h-256 xl:h-245.25"
       >
         <div className={cn("absolute inset-0", styles.band, BANDS[story.band])}>
-          <ScrollDrift
-            token="--story-hero-drift"
-            fallback={96}
-            className={styles.photo}
-          >
-            <HeroPhoto story={story} />
-          </ScrollDrift>
-          <div aria-hidden className={cn("absolute inset-0", styles.shade)} />
+          {portrait ? (
+            <div className="absolute inset-0 bg-brand-obsidian">
+              <div className="absolute inset-x-0 top-90 mx-auto size-90 max-w-full md:top-96 md:right-auto md:flex md:h-130 md:w-4/7 md:justify-center xl:top-90">
+                <div className="relative size-full max-w-130">
+                  <Image
+                    src={story.portrait ?? story.photo.tablet}
+                    alt={story.photoAlt}
+                    fill
+                    sizes="(min-width: 768px) 520px, 360px"
+                    loading="eager"
+                    fetchPriority="high"
+                    className="object-cover"
+                  />
+                  <div
+                    aria-hidden
+                    className="absolute inset-y-0 right-0 w-1/3 bg-linear-to-l from-brand-obsidian to-transparent"
+                  />
+                  <div
+                    aria-hidden
+                    className="absolute inset-y-0 left-0 w-1/6 bg-linear-to-r from-brand-obsidian to-transparent"
+                  />
+                  <div
+                    aria-hidden
+                    className="absolute inset-x-0 top-0 h-1/6 bg-linear-to-b from-brand-obsidian to-transparent"
+                  />
+                  <div
+                    aria-hidden
+                    className="absolute inset-x-0 bottom-0 h-1/4 bg-linear-to-t from-brand-obsidian to-transparent"
+                  />
+                </div>
+              </div>
+            </div>
+          ) : (
+            <>
+              <ScrollDrift
+                token="--story-hero-drift"
+                fallback={96}
+                className={styles.photo}
+              >
+                <HeroPhoto story={story} />
+              </ScrollDrift>
+              <div
+                aria-hidden
+                className={cn("absolute inset-0", styles.shade)}
+              />
+            </>
+          )}
         </div>
 
         <div className="relative mx-auto flex max-w-360 flex-col items-start gap-5.75 px-8 pt-30.5 md:gap-10 md:px-16 md:pt-36.75 xl:flex-row xl:justify-between xl:px-20 xl:pt-40.5">

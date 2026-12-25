@@ -98,6 +98,7 @@ type StoryPageBase = {
   attribution: string;
   /** The narrative's paragraphs. */
   narrative: string[];
+  portrait?: string;
   photo: HeroPhoto;
   photoAlt: string;
   /**
