@@ -164,6 +164,13 @@
   pointer-events: none;
 }
 
+.photo,
+.pop {
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+}
+
 /* The hover pop (the landing stories snippet's): the face's own silhouette
    (its mask class below), `--stories-pop-size` of the face, behind it in a
    random brand colour; it slides out from `--stories-pop-from-scale` on
@@ -173,9 +180,6 @@
   inset: calc((100% - var(--stories-pop-size)) / 2);
   opacity: 0;
   transform: scale(var(--stories-pop-from-scale));
-  mask-size: contain;
-  mask-repeat: no-repeat;
-  mask-position: center;
   pointer-events: none;
   transition:
     transform var(--duration-stories-pop) var(--ease-stories),

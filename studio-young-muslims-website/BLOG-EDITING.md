@@ -25,9 +25,9 @@ Validation: run `bunx tsc --noEmit` and `bun run build` here. Run website checks
 
 In Studio, create a **Member story**. Choose **Community member** for the face gallery or **Young Muslims team** for the team cards on `/stories`.
 
-1. Enter the display name, slug, and attribution. Keep the slug stable after publishing. Use an existing slug to replace that story.
+1. Choose the story type and Sister or brother. Enter the display name and slug. YM city is optional for community stories. Leadership stories require Team role and NeighborNet. Keep the slug stable after publishing. Use an existing slug to replace that story.
 2. Add the **Preview photo**, its alternative text, and the **Preview quote**. Optionally upload a separate image for the gallery or team card.
-3. Enable **Include a full story** when the headline and story text are ready. With the switch off, the gallery or team card opens a page showing the photo and quote.
+3. Enable **Include a full story** to add both headline lines and at least one story paragraph. Full community stories also require How they started, The turning point, and Where they are now. With the switch off, the gallery or team card opens a page showing the photo and quote.
 4. Publish and refresh the website. Unpublishing a CMS-only story removes its listing and URL. Unpublishing a story that replaces existing content restores the original.
 
 The six existing homepage previews use published community member stories with matching slugs. A preview-only entry hides the homepage preview’s full-story button. Deploy the updated website and Studio schema to enable this workflow in production.

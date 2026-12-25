@@ -205,7 +205,9 @@ export function StoryOverlay({
  * direction), placed so its face, 30% down, stays clear of the wavy edge.
  */
 function StoryPhoto({ story }: { story: StorySnippet }) {
-  const alt = story.photoAlt ?? `${story.name}, ${story.city}`;
+  const alt =
+    story.photoAlt ??
+    (story.city ? `${story.name}, ${story.city}` : story.name);
   if (!story.photoDesktop || typeof story.photo === "string")
     return (
       <div className={cn("relative", styles.photo)}>
@@ -304,7 +306,8 @@ function StoryBody({
           )}
           <div className="flex flex-col items-center gap-3 md:items-start md:gap-4 xl:flex-row xl:items-center xl:justify-between short:flex-row short:items-center short:justify-between">
             <p className="text-body font-extrabold xl:text-landing-copy short:text-body">
-              — {story.name}, YM {story.city}
+              — {story.name}
+              {story.city && `, YM ${story.city}`}
             </p>
             {!story.previewOnly && (
               <StandardButton

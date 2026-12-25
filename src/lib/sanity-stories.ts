@@ -35,7 +35,7 @@ type SanityStory = {
 } & (
   | {
       variant: "story";
-      city: string;
+      city: string | null;
       started: string | null;
       turningPoint: string | null;
       now: string | null;
@@ -146,7 +146,9 @@ export const getStoryContent = cache(async () => {
         attribution: `${name}, ${role}, ${tag}`,
       });
     } else {
-      const { city, started, turningPoint, now } = document;
+      const { started, turningPoint, now } = document;
+      const city = document.city?.trim() ?? "";
+      const attribution = city ? `${name}, YM ${city}` : name;
       const mask =
         gallery.get(slug)?.mask ??
         GALLERY_PEOPLE[gallery.size % GALLERY_PEOPLE.length].face;
@@ -155,14 +157,14 @@ export const getStoryContent = cache(async () => {
         name,
         mask,
         quote,
-        attribution: `${name}, YM ${city}`,
+        attribution,
         image: sanityImageUrl(crop, 352, 352),
       });
       team.delete(slug);
       stories.set(slug, {
         ...common,
         variant: "story",
-        attribution: `${name}, YM ${city}`,
+        attribution,
         city,
         started: started ?? "",
         turningPoint: turningPoint ?? "",
