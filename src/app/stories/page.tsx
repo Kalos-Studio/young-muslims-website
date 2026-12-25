@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
-import { sanityImageUrl } from "@/lib/sanity-image";
-import { getStoriesPageContent } from "@/lib/sanity-stories-page";
-import { getStoryContent } from "@/lib/sanity-stories";
+import { sanityImageUrl } from "@/lib/sanity/image";
+import { getStoriesPageContent } from "@/lib/sanity/stories-page";
+import { getStoryContent } from "@/lib/sanity/stories";
 import { ClosingCta } from "@/components/site/closing-cta";
 
 import ctaPhoto from "../../../design-assets/figma/stories/cta-celebrating.webp";

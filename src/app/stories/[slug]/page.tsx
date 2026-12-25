@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { StoryPage } from "../story-page";
-import { getStoryContent } from "@/lib/sanity-stories";
+import { getStoryContent } from "@/lib/sanity/stories";
 
 type StoryPageProps = {
   params: Promise<{ slug: string }>;

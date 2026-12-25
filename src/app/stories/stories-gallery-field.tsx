@@ -32,6 +32,7 @@ import styles from "./stories-gallery.module.css";
 /** A face as the field draws it: its person and its optimised image. */
 export type FieldFace = {
   maskPhoto: boolean;
+  logoBackground?: string;
   face: string;
   slug: string;
   name: string;
@@ -196,8 +197,17 @@ export function StoriesGalleryField({
     /** Runs after every layout (the quote chip, once it is set up). */
     let afterLayout = () => {};
 
-    /** The face lattice cell (i, j) shows (gallery-people.ts). */
+    // Keep the first screen populated with quotes, even when the lattice
+    // has more visible cells than stories. Retain those assignments on pan
+    // so photos stay put and keyboard focus uses the same map as dragging.
+    const opening = new Map<string, number>();
+    const withQuotes = faces.flatMap((face, index) =>
+      face.quote?.trim() ? [index] : [],
+    );
+
     const faceAt = (i: number, j: number) => {
+      const initial = opening.get(`${i},${j}`);
+      if (initial !== undefined) return initial;
       const r = j - (i - (i & 1)) / 2;
       const index = i + LATTICE_ROW_STEP * r;
       return ((index % faces.length) + faces.length) % faces.length;
@@ -236,7 +246,12 @@ export function StoriesGalleryField({
       const mask = MASKS[`mask${person.face}`];
       pops[n].classList.add(mask);
       // Local PNGs are already cut out. Reset the mask when a slot changes hands.
-      photo.className = cn(styles.photo, person.maskPhoto && mask);
+      photo.className = cn(
+        styles.photo,
+        person.maskPhoto && mask,
+        person.logoBackground,
+        person.logoBackground && "p-6 md:p-8",
+      );
       node.href = `/stories/${person.slug}`;
       nodeFace[n] = face;
       const color = colors.get(face);
@@ -289,6 +304,13 @@ export function StoriesGalleryField({
           const key = `${i},${j}`;
           wanted.set(key, { key, i, j, face: faceAt(i, j), ...drawn });
         }
+      }
+      if (!opening.size && withQuotes.length && width && height) {
+        const cells = [...wanted.values()].sort((a, b) => b.scale - a.scale);
+        cells.forEach((cell, index) => {
+          cell.face = withQuotes[index % withQuotes.length];
+          opening.set(cell.key, cell.face);
+        });
       }
       // Cells that left give their nodes back first.
       for (let n = 0; n < nodes.length; n++) {

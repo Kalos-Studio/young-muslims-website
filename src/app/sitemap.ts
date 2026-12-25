@@ -1,9 +1,9 @@
 import type { MetadataRoute } from "next";
-import { getBlogContent } from "@/lib/sanity-blog";
+import { getBlogContent } from "@/lib/sanity/blog";
 import { isBlogPostIndexable } from "@/lib/blog";
 import { indexablePaths, isSiteIndexable, SITE_ORIGIN } from "@/lib/seo";
 
-import { getStoryContent } from "@/lib/sanity-stories";
+import { getStoryContent } from "@/lib/sanity/stories";
 
 // List only pages that search engines may index. Placeholder and preview-only stories and
 // excerpt-only posts declare noindex, so listing them would send mixed signals.

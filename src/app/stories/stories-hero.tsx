@@ -6,8 +6,8 @@ import {
   StickyHero,
   stickyHeroMediaClassName,
 } from "@/components/site/sticky-hero";
-import { sanityImageUrl } from "@/lib/sanity-image";
-import type { StoriesPagePhoto } from "@/lib/sanity-stories-page";
+import { sanityImageUrl } from "@/lib/sanity/image";
+import type { StoriesPagePhoto } from "@/lib/sanity/stories-page";
 import { cn } from "@/lib/utils";
 
 import heroDesktop from "../../../design-assets/figma/stories/hero/hero-desktop.jpg";

@@ -216,7 +216,12 @@ function StoryPhoto({ story }: { story: StorySnippet }) {
           alt={alt}
           fill
           sizes="100vw"
-          className="object-cover object-top"
+          className={cn(
+            story.logoBackground
+              ? "object-contain p-8"
+              : "object-cover object-top",
+            story.logoBackground,
+          )}
         />
       </div>
     );

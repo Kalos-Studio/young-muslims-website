@@ -5,7 +5,7 @@ import { StickyHero } from "@/components/site/sticky-hero";
 
 import ymatxRailing from "../../../design-assets/figma/landing-2026/cta/ymatx-railing.jpg";
 import { BlogInteractions } from "./blog-interactions";
-import { getBlogContent } from "@/lib/sanity-blog";
+import { getBlogContent } from "@/lib/sanity/blog";
 import { FeaturedBlogCarousel } from "./featured-blog-carousel";
 
 export const metadata: Metadata = {

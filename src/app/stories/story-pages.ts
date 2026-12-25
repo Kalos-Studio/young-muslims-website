@@ -113,6 +113,7 @@ type StoryPageBase = {
    */
   placeholder: boolean;
   previewOnly?: boolean;
+  logoBackground?: string;
 };
 
 /**

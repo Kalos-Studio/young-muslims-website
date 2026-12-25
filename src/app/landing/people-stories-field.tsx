@@ -195,10 +195,17 @@ export function PeopleStoriesField({ stories }: { stories: StorySnippet[] }) {
                       )}
                     />
                     <Image
-                      src={story.headshot}
+                      src={story.logoBackground ? story.photo : story.headshot}
                       alt=""
                       sizes="(width >= 80rem) 300px, (width >= 48rem) 200px, 150px"
-                      className="relative block h-auto w-full"
+                      className={cn(
+                        "relative block h-auto w-full",
+                        story.logoBackground && [
+                          layout.mask,
+                          story.logoBackground,
+                          "p-6",
+                        ],
+                      )}
                     />
                   </button>
                 </div>

@@ -3,7 +3,7 @@
 import Image, { type ImageLoader, type ImageProps } from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { SanityImageObject } from "@sanity/image-url";
-import { sanityImageUrl } from "@/lib/sanity-image";
+import { sanityImageUrl } from "@/lib/sanity/image";
 
 type Props = ImageProps & {
   coverImage?: SanityImageObject;

@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 import { isSiteIndexable } from "./src/lib/seo";
-import { sanityProjectId, sanityDataset } from "./src/lib/sanity-config";
+import { sanityProjectId, sanityDataset } from "./src/lib/sanity/config";
 
 const nextConfig: NextConfig = {
   images: {
