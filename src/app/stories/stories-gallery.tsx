@@ -37,6 +37,7 @@ export function StoriesGallery({
     });
     return {
       face: person.mask,
+      maskPhoto: typeof person.image === "string",
       slug: person.slug,
       name: person.name,
       quote: person.quote,

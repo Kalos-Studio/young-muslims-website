@@ -83,7 +83,13 @@ export const memberStory = defineType({
       },
       validation: (rule) => rule.required(),
     }),
-    variantText('city', 'YM city (without the YM prefix)', false, 'string'),
+    defineField({
+      name: 'city',
+      title: 'YM city',
+      type: 'string',
+      description: 'Optional. Omit the YM prefix. Leave blank to show just the display name.',
+      hidden: ({document}) => isTeam(document?.variant),
+    }),
     variantText('role', 'Team role', true, 'string'),
     variantText('tag', 'NeighborNet (include the YM prefix)', true, 'string'),
     defineField({
@@ -116,7 +122,7 @@ export const memberStory = defineType({
       type: 'image',
       options: {hotspot: true},
       description:
-        'Optional. For the face gallery, use a headshot with a transparent background for the existing cutout effect. The preview photo is used if this is empty.',
+        'Optional. The gallery automatically shapes the photo. Set the hotspot on the face. The preview photo is used if this is empty.',
       validation: (rule) => rule.assetRequired(),
     }),
     defineField({

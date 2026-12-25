@@ -31,6 +31,7 @@ import styles from "./stories-gallery.module.css";
 
 /** A face as the field draws it: its person and its optimised image. */
 export type FieldFace = {
+  maskPhoto: boolean;
   face: string;
   slug: string;
   name: string;
@@ -232,7 +233,10 @@ export function StoriesGalleryField({
       photo.src = person.src;
       if (previous >= 0)
         pops[n].classList.remove(MASKS[`mask${faces[previous].face}`]);
-      pops[n].classList.add(MASKS[`mask${person.face}`]);
+      const mask = MASKS[`mask${person.face}`];
+      pops[n].classList.add(mask);
+      // Local PNGs are already cut out. Reset the mask when a slot changes hands.
+      photo.className = cn(styles.photo, person.maskPhoto && mask);
       node.href = `/stories/${person.slug}`;
       nodeFace[n] = face;
       const color = colors.get(face);
