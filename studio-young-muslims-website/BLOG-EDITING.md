@@ -17,6 +17,6 @@ Existing resource posts remain in `src/lib/blog.ts` in the website until they ar
 
 For development, run `bun run dev` in this Studio folder, and run the website separately from the parent folder. All environments still use the production dataset by default; a separate development dataset has not been created.
 
-After changing Studio code or schemas, run `bun run deploy` from this folder while signed into Sanity. `SANITY_STUDIO_APP_ID` identifies the existing hosted Studio, so subsequent deploys update the same URL. Publishing articles does not require this command. This integration does not publish or migrate any existing articles into Sanity.
+Merge Studio changes into main to trigger the automatic release described in [the Studio README](README.md#automatic-releases). `SANITY_STUDIO_APP_ID` identifies the existing hosted Studio, so subsequent deploys update the same URL. Publishing articles does not require this command. This integration does not publish or migrate any existing articles into Sanity.
 
 Validation: run `bunx tsc --noEmit` and `bun run build` here. Run website checks from the parent folder; its TypeScript and ESLint configuration excludes this independent Studio app.
