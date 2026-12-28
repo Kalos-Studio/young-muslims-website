@@ -38,3 +38,13 @@ test("early closure, invalid deadlines and unsupported links fail closed", () =>
     assert.equal(registrationLink({ ...event, ...change }, cutoff - 1), null);
   }
 });
+test("a form with no deadline stays open until manually closed", () => {
+  const link = registrationLink({ formUrl: url });
+  assert.deepEqual(link, { url, deadline: null });
+  assert.match(
+    renderToStaticMarkup(createElement(Registration, { link })),
+    /iframe/,
+  );
+  assert.equal(registrationLink({ formUrl: url, closed: true }), null);
+  assert.equal(registrationLink({}), null);
+});

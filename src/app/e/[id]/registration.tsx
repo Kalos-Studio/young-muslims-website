@@ -5,20 +5,21 @@ export function Registration({
   link,
   message,
 }: {
-  link: { url: string; deadline: number } | null;
+  link: { url: string; deadline: number | null } | null;
   message?: string;
 }) {
   const [expired, setExpired] = useState(false);
   useEffect(() => {
-    if (!link) return;
+    const deadline = link?.deadline;
+    if (deadline == null) return;
     let timer: number;
-    function check() {
+    const check = () => {
       window.clearTimeout(timer);
       const remaining = deadline - Date.now();
       if (remaining <= 0) setExpired(true);
       else timer = window.setTimeout(check, Math.min(remaining, 2147483647));
-    }
-    const { deadline } = link;
+    };
+
     check();
     document.addEventListener("visibilitychange", check);
     return () => {

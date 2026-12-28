@@ -1,13 +1,16 @@
+import type { PortableTextBlock } from "@portabletext/react";
 import { sanityDataset, sanityProjectId } from "./config";
 
 type EventPage = {
-  title: string;
+  title?: string;
+  details?: PortableTextBlock[];
+  photoSize?: "small" | "medium" | "full";
   description?: string;
-  photo: { url: string; width: number; height: number; alt: string };
-  deadline: string;
+  photo?: { url: string; width: number; height: number; alt?: string };
+  deadline?: string;
   closed?: boolean;
   closedMessage?: string;
-  formUrl: string;
+  formUrl?: string;
 };
 
 export async function getEvent(id: string): Promise<EventPage | null> {
@@ -19,8 +22,9 @@ export async function getEvent(id: string): Promise<EventPage | null> {
   url.searchParams.set("$id", JSON.stringify(id));
   url.searchParams.set(
     "query",
-    `*[_type=="eventPage" && _id==$id && defined(photo.asset)][0]{
- title,description,deadline,closed,closedMessage,formUrl,
+    `*[_type=="eventPage" && (_id==$id || slug.current==$id)]
+    | order((_id == $id) desc, _createdAt asc)[0]{
+ title,details,description,photoSize,deadline,closed,closedMessage,formUrl,
  photo{alt,"url":asset->url,"width":asset->metadata.dimensions.width,"height":asset->metadata.dimensions.height}
  }`,
   );
@@ -28,5 +32,5 @@ export async function getEvent(id: string): Promise<EventPage | null> {
   if (!response.ok)
     throw new Error(`Unable to load event (${response.status})`);
   const { result } = await response.json();
-  return result?.photo?.url ? result : null;
+  return result ?? null;
 }
