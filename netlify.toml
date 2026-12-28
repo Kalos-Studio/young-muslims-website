@@ -5,7 +5,8 @@
 # CI cannot drift from local.
 
 [build]
-  command = "bun run build"
+  # Publish the Studio tree ID with the website for the Studio release workflow.
+  command = "git rev-parse HEAD:studio-young-muslims-website > public/studio-version.txt && bun run build"
   publish = ".next"
 
 [build.environment]
