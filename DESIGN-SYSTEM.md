@@ -1479,15 +1479,10 @@ its lettering in `legacy-lettering.tsx`, its monograms in
   as the frames place it. Scroll-linked like the landing's: top and bottom
   rows left, the middle right, half the drift either side of their Figma
   places, reached with the video's block centred. Reduced motion: at rest.
-- **Video:** a placeholder (`VideoPlaceholder`) until Young Muslims supply
-  the film: the poster (Figma's fill, `design-assets/figma/support/legacy/
-legacy-poster.jpg`) under Obsidian at 40% (Figma's black; there is no
-  black token), Material `play_arrow` at 100, and "COMING SOON"
-  (`text-article-meta` / `text-body`, ExtraBold) over the title
-  (`text-landing-copy` / `text-lead` / `text-mobile-display`, SemiBold),
-  18 / 30 / 40 in from the bottom left. 833 x 529 centred on desktop, 624 x
-  396 at the column's left on tablet (as Figma), the column's width x 397
-  on phones. Not a control. Swap in the real video in the same box.
+- **Video:** the landing page's highlight reel (`ShowYouReel`), including
+  its poster, controls and reduced-motion behavior. The Support frame stays
+  833 x 529 centred on desktop, 624 x 396 at the column's left on tablet
+  and the column's width x 397 on phones.
 - **Monograms:** the "YM" mark (Royal) top right and the round "ym" mark
   (Jade) bottom left, at 4%, 311 / 243 px, in the 1440 column, drifting
   with the scroll (`ScrollDrift`, `--support-legacy-mark-drift`, 64 either

@@ -23,7 +23,7 @@ import styles from "./show-you-section.module.css";
  * The encodes and poster come from the 4K master (see
  * design-assets/video-source/README.md): 1280px for phones, 1920px otherwise.
  */
-export function ShowYouReel() {
+export function ShowYouReel({ className }: { className?: string }) {
   const cardRef = useRef<HTMLDivElement>(null);
   const followerRef = useRef<HTMLSpanElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -72,6 +72,7 @@ export function ShowYouReel() {
         // Playing: frosted glass behind the video's letterbox bands.
         "data-playing:bg-show-reel-glass-fallback data-playing:backdrop-blur-show-reel supports-backdrop-filter:data-playing:bg-show-reel-glass",
         styles.reel,
+        className,
       )}
     >
       {playing ? (
