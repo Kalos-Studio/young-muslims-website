@@ -1,11 +1,8 @@
-import Image from "next/image";
-
+import { ShowYouReel } from "@/app/landing/show-you-reel";
 import { ScrollDrift } from "@/components/site/scroll-drift";
 import { TextReveal } from "@/components/site/text-reveal";
-import { MaterialIcon } from "@/components/ui/material-icon";
 import { cn } from "@/lib/utils";
 
-import poster from "../../../design-assets/figma/support/legacy/legacy-poster.jpg";
 import { LegacyLettering } from "./legacy-lettering";
 import { YM_MARK, YM_ROUND_MARK } from "./legacy-monograms";
 import styles from "./legacy-section.module.css";
@@ -19,8 +16,8 @@ import { SupportFormLink } from "./support-form-link";
  * The heading (TextReveal) and a "Support" button back up to the hero's
  * donation form (SupportFormLink); under them, the video's block: the
  * landing's three rows of lettering drifting with the scroll behind it
- * (LegacyLettering), and the video itself, for now a placeholder (see
- * VideoPlaceholder). Behind everything, the two YM monograms at 4%, Royal
+ * (LegacyLettering), and the same highlight reel as the landing page.
+ * Behind everything, the two YM monograms at 4%, Royal
  * top right and Jade bottom left, drifting with the scroll (ScrollDrift).
  *
  * Vertical rhythm (mobile / tablet / desktop), tightened from Figma's: the
@@ -101,46 +98,9 @@ export function LegacySection() {
       <div className="relative mt-12 md:mt-16 xl:mt-20">
         <LegacyLettering />
         <div className="relative mx-auto max-w-360 px-8 md:px-16 xl:px-0">
-          <VideoPlaceholder />
+          <ShowYouReel className="h-99.25 md:h-99 md:w-156 xl:mx-auto xl:h-132.25 xl:w-208.25" />
         </div>
       </div>
     </section>
-  );
-}
-
-/**
- * PLACEHOLDER for the film "This is Young Muslims: A Legacy for
- * Generations" (Figma 446:2033), until Young Muslims supply it: the poster
- * (the crowd at a gathering) under Figma's 40% dark overlay, the play mark
- * centred, and "COMING SOON" over the title at the bottom left. It is not a
- * control (nothing plays yet). Swap it for the real video, keeping this box
- * and its sizes: 833 x 529 centred on desktop, 624 x 396 at the column's
- * left on tablet, the column's width x 397 on phones.
- */
-function VideoPlaceholder() {
-  return (
-    <figure className="relative h-99.25 w-full overflow-hidden bg-brand-obsidian md:h-99 md:w-156 xl:mx-auto xl:h-132.25 xl:w-208.25">
-      <Image
-        src={poster}
-        alt="Hundreds of young Muslims gathered around a circle of friends in a conference hall"
-        sizes="(width >= 80rem) 833px, (width >= 48rem) 624px, 100vw"
-        className="absolute inset-0 size-full object-cover"
-      />
-      <div aria-hidden className="absolute inset-0 bg-brand-obsidian/40" />
-      <MaterialIcon
-        aria-hidden
-        name="play_arrow"
-        size={100}
-        className="absolute top-1/2 left-1/2 -translate-1/2 text-brand-pure-white"
-      />
-      <figcaption className="absolute bottom-5.75 left-4.5 flex flex-col gap-1.5 pr-4.5 text-brand-pure-white md:bottom-7.25 md:left-7.5 xl:bottom-10 xl:left-10 xl:gap-2">
-        <span className="text-article-meta font-extrabold xl:text-body">
-          COMING SOON
-        </span>
-        <span className="text-landing-copy font-semibold md:text-lead xl:text-mobile-display">
-          This is Young Muslims: A Legacy for Generations
-        </span>
-      </figcaption>
-    </figure>
   );
 }
