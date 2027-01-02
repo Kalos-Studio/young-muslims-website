@@ -41,7 +41,7 @@ const QUESTIONS: { question: string; answer: AnswerRun[][] }[] = [
     question: "What is Young Muslims (YM)?",
     answer: [
       [
-        "Young Muslims (YM) is a national Muslim youth organization, run by youth for youth since 1995. Brothers and sisters ages 13 to 25 meet in local weekly groups called NeighborNets to build friendships, learn about Islam, and serve their communities.",
+        "Young Muslims (YM) is a national Muslim youth organization, run by youth for youth since 1995. Brothers and sisters ages 13 to 25 meet every week in local NeighborNets to build friendships, learn about Islam, and serve their communities.",
       ],
       [
         "There are more than 200 NeighborNets across 26 states, along with retreats, conferences, and events.",
@@ -60,10 +60,10 @@ const QUESTIONS: { question: string; answer: AnswerRun[][] }[] = [
     ],
   },
   {
-    question: "How do I find a Muslim youth group near me?",
+    question: "How do I find a NeighborNet near me?",
     answer: [
       [
-        "Search your city or state on our NeighborNet map to see where Young Muslims meets near you. Brothers and sisters have separate groups, and both are on the map.",
+        "Search your city or state on our NeighborNet map to see where Young Muslims meets near you. Brothers and sisters have separate NeighborNets, and both are on the map.",
       ],
       [
         FIND_A_NEIGHBORNET,
@@ -93,7 +93,7 @@ const QUESTIONS: { question: string; answer: AnswerRun[][] }[] = [
     question: "How do I make Muslim friends?",
     answer: [
       [
-        "Go where Muslims your age meet regularly, and keep going back. Friendships come from seeing the same people every week, so a weekly group, your MSA, or volunteering at your masjid will do more than a one-time event.",
+        "Go where Muslims your age meet regularly, and keep going back. Friendships come from seeing the same people every week, so a weekly NeighborNet, your MSA, or volunteering at your masjid will do more than a one-time event.",
       ],
       [
         "If you’ve felt left out or disconnected from your community, you’re not the only one. It’s one of the biggest issues young Muslims tell us about, and it’s why NeighborNets meet every week. ",
@@ -147,15 +147,15 @@ const QUESTIONS: { question: string; answer: AnswerRun[][] }[] = [
     ],
   },
   {
-    question: "How do I start a Muslim youth group?",
+    question: "How do I start a NeighborNet?",
     answer: [
       [
         "Email ",
         EXPANSION_EMAIL,
-        " and our expansion team will connect you with nearby leadership and the resources to start a NeighborNet. It doesn’t take long to begin. We just ask that founders take keeping it going seriously.",
+        " and our expansion team will connect you with nearby leadership and the resources you need. It doesn’t take long to begin. We just ask that founders take keeping it going seriously.",
       ],
       [
-        "You don’t have to be affiliated with a masjid. Some NeighborNets are their masjid’s official youth group, and others meet wherever works best for them.",
+        "You don’t have to be affiliated with a masjid. Some NeighborNets are connected to their local masjid, and others meet wherever works best for them.",
       ],
     ],
   },
