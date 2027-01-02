@@ -1,7 +1,9 @@
-import { Fragment, type ReactNode } from "react";
+import Link from "next/link";
+import { Fragment } from "react";
 
 import { Accordion } from "@/components/site/accordion";
 import { CenteredSticky } from "@/components/site/centered-sticky";
+import { JsonLd } from "@/components/site/json-ld";
 import { ScrollDrift } from "@/components/site/scroll-drift";
 import { TextReveal } from "@/components/site/text-reveal";
 import { textRevealUnit } from "@/components/site/text-reveal-unit";
@@ -15,107 +17,191 @@ import { StandardButton } from "@/components/ui/standard-button";
 const SHAPE =
   "M390.472 1151.6C472.77 1146.76 555.31 1163.47 629.137 1200.19C818.423 1294.39 1044.42 1255 1186.43 1057.89C1238.39 985.813 1308.74 930.523 1390.88 896.784C1750.33 749.074 1654.8 102.055 1056.36 117.391C975.517 119.49 896.688 101.006 825.04 63.5539C81.1263 -324.851 -363.931 1195.76 390.472 1151.6Z";
 
-/* The questions and answers, verbatim from Figma (608:3798). */
-const QUESTIONS: { question: string; answer: ReactNode }[] = [
+/** A run of an answer: text, or a link (an internal path or a mailto). */
+type AnswerRun = string | { label: string; href: string };
+
+const FIND_A_NEIGHBORNET = {
+  label: "Find a NeighborNet near you",
+  href: "/neighbornets",
+};
+const EXPANSION_EMAIL = {
+  label: "expansion@ymsite.com",
+  href: "mailto:expansion@ymsite.com",
+};
+
+/*
+ * The questions and answers, each answer a list of paragraphs. Questions are
+ * worded the way people search for them, and every answer opens with a direct
+ * reply, so a search engine can quote it on its own. "How do I make Muslim
+ * friends?" to "How do young Muslims become leaders?" answer the issues youth
+ * and organizers raised most when YM surveyed them.
+ */
+const QUESTIONS: { question: string; answer: AnswerRun[][] }[] = [
   {
-    question: "What is Young Muslims?",
-    answer: (
-      <>
-        <p>
-          Young Muslims (YM) is a pioneering national youth organization that
-          has been on the youth scene since the early 90’s. We have established
-          a well organized network of local youth groups that we call
-          NeighborNets (which means the network of neighbors) across the United
-          States.
-        </p>
-        <p>
-          Each NeighborNet is a dynamic youth group which attempts to build a
-          solid understanding of the principles of Islam amongst its members by
-          helping them put these principles into practice. By providing the
-          youth with an Islamic atmosphere where they can form bonds of
-          brotherhood with their peers, they become comfortable with Islam and
-          its teachings. We stress the importance of knowing, understanding, and
-          fulfilling our individual and collective obligations as Muslims.
-        </p>
-        <p>
-          The most fundamental aspect of YM is the Neighbornet. This is a weekly
-          gathering of brothers who come together to discuss relevant issues in
-          society, generally, learn about Islam, and just enjoy a Muslim
-          atmosphere. Within each Neighbornet, we have a halaqa led by a YM
-          member about different important topics. This is where YM members get
-          the basic knowledge they need. We try to supplement these halaqas with
-          activities and dinner to promote the safe space and brotherhood
-          atmosphere that today’s youth are desperately seeking.
-        </p>
-      </>
-    ),
+    question: "What is Young Muslims (YM)?",
+    answer: [
+      [
+        "Young Muslims (YM) is a national Muslim youth organization, run by youth for youth since 1995. Brothers and sisters ages 13 to 25 meet in local weekly groups called NeighborNets to build friendships, learn about Islam, and serve their communities.",
+      ],
+      [
+        "There are more than 200 NeighborNets across 26 states, along with retreats, conferences, and events.",
+      ],
+    ],
   },
   {
-    question: "How old do I have to be to join Young Muslims?",
-    answer: <p>Our age range is between 13 to 25 years old.</p>,
+    question: "What happens at a NeighborNet?",
+    answer: [
+      [
+        "A NeighborNet is a weekly hangout with other Muslims your age. Expect good company, food, and sports or games, and often a halaqa: a relaxed talk about Islam and what’s going on in your life.",
+      ],
+      [
+        "It’s led by youth, and it’s not a class. Come once and see how it feels.",
+      ],
+    ],
   },
   {
-    question: "How do I start a Young Muslims Neighbornet?",
-    answer: (
-      <p>
-        If you are interested in starting a Neighbornet, please send an email to
-        our expansion team at{" "}
-        <a
-          href="mailto:expansion@ymsite.com"
-          className="font-extrabold underline outline-none focus-visible:ring-2 focus-visible:ring-brand-obsidian focus-visible:ring-offset-2 focus-visible:ring-offset-brand-warm-snow"
-        >
-          expansion@ymsite.com
-        </a>
-        . From there, we will connect you with any local leadership that is
-        close by and other resources you may need.
-      </p>
-    ),
+    question: "How do I find a Muslim youth group near me?",
+    answer: [
+      [
+        "Search your city or state on our NeighborNet map to see where Young Muslims meets near you. Brothers and sisters have separate groups, and both are on the map.",
+      ],
+      [
+        FIND_A_NEIGHBORNET,
+        ". Nothing close by? Email ",
+        EXPANSION_EMAIL,
+        " and we’ll help you start one.",
+      ],
+    ],
   },
   {
-    question:
-      "Does a Young Muslims Group have to be affiliated with a specific Masjid?",
-    answer: (
-      <p>
-        No it is not necessary. There are YM Neighbornets which are the official
-        youth groups of their local masajid but this is not a requirement to
-        join. Meetings do not even have to necessarily take place in a Masjid.
-        Whatever location best suits the growth and development of the
-        Neighbornet should be chosen.
-      </p>
-    ),
+    question: "Who can join Young Muslims, and does it cost anything?",
+    answer: [
+      [
+        "Any Muslim between 13 and 25 can join, and there are no membership fees. YM has a Brothers wing and a Sisters wing, and local gatherings are not mixed.",
+      ],
+    ],
   },
   {
-    question: "Where is Young Muslims?",
-    answer: (
-      <p>
-        Currently, we have official Sub-Regions in New Jersey, New York, Dallas,
-        Houston, Florida, and Chicago, but we also have Expansion Units
-        throughout the country and are actively seeking to expand further.
-      </p>
-    ),
+    question: "Do I need to know a lot about Islam to join?",
+    answer: [
+      [
+        "No. You’re welcome wherever you are in your deen, whether you grew up in the masjid or are just starting to ask questions. Nobody has it all figured out, and learning together is the point.",
+      ],
+    ],
   },
   {
-    question: "How long does it take to get started?",
-    answer: (
-      <p>
-        It does not take long at all. We just ask that the founders of a
-        NeighborNet take the responsibility of maintaining the NeighborNet very
-        seriously.
-      </p>
-    ),
+    question: "How do I make Muslim friends?",
+    answer: [
+      [
+        "Go where Muslims your age meet regularly, and keep going back. Friendships come from seeing the same people every week, so a weekly group, your MSA, or volunteering at your masjid will do more than a one-time event.",
+      ],
+      [
+        "If you’ve felt left out or disconnected from your community, you’re not the only one. It’s one of the biggest issues young Muslims tell us about, and it’s why NeighborNets meet every week. ",
+        FIND_A_NEIGHBORNET,
+        ".",
+      ],
+    ],
   },
   {
-    question: "Are there any membership fees?",
-    answer: <p>No, there are no fees to join Young Muslims.</p>,
+    question: "How can I be confident in my Muslim identity?",
+    answer: [
+      [
+        "Confidence grows when you understand what you believe and have people beside you who live it too. Learn the why behind your deen, ask your questions out loud, and spend time with friends who make being Muslim feel normal.",
+      ],
+      [
+        "A NeighborNet gives you both: a place to talk honestly about school, work, and faith, and people who get it.",
+      ],
+    ],
+  },
+  {
+    question: "How do I balance deen and dunya?",
+    answer: [
+      [
+        "Start with your five daily prayers and plan school, work, and friends around them. Then add one small habit at a time, like a page of Qur’an a day, and keep it steady. The Prophet ﷺ taught that the deeds most beloved to Allah are the most consistent, even if they are small.",
+      ],
+      [
+        "It’s easier with company. Friends who pray, study, and have fun the halal way make it simpler to say no to everything else.",
+      ],
+    ],
+  },
+  {
+    question: "How do I break phone addiction or other bad habits?",
+    answer: [
+      [
+        "Be honest about the habit, make it harder to reach, and replace it with something better. Keep your phone out of your bedroom, set app limits, fill the time you usually slip with people or a sport, and tell one person you trust so you’re not fighting it alone.",
+      ],
+      [
+        "If you slip, make tawbah and start again. Struggling doesn’t make you a bad Muslim. If a habit is taking over your life, talk to a parent, an imam, or a counselor.",
+      ],
+    ],
+  },
+  {
+    question: "How do young Muslims become leaders?",
+    answer: [
+      [
+        "By being trusted with something real. In YM, youth lead halaqas, organize events, and mentor someone younger, often for the first time, with room to try, stumble, and grow.",
+      ],
+      [
+        "You don’t need experience or a title. Show up consistently, then ask your NeighborNet how you can help.",
+      ],
+    ],
+  },
+  {
+    question: "How do I start a Muslim youth group?",
+    answer: [
+      [
+        "Email ",
+        EXPANSION_EMAIL,
+        " and our expansion team will connect you with nearby leadership and the resources to start a NeighborNet. It doesn’t take long to begin. We just ask that founders take keeping it going seriously.",
+      ],
+      [
+        "You don’t have to be affiliated with a masjid. Some NeighborNets are their masjid’s official youth group, and others meet wherever works best for them.",
+      ],
+    ],
   },
 ];
+
+/** The same questions and answers as structured data, in plain text. */
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: QUESTIONS.map(({ question, answer }) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: answer
+        .map((runs) =>
+          runs
+            .map((run) => (typeof run === "string" ? run : run.label))
+            .join(""),
+        )
+        .join(" "),
+    },
+  })),
+};
+
+const LINK =
+  "font-extrabold underline outline-none focus-visible:ring-2 focus-visible:ring-brand-obsidian focus-visible:ring-offset-2 focus-visible:ring-offset-brand-warm-snow";
+
+function AnswerLink({ label, href }: { label: string; href: string }) {
+  return href.startsWith("/") ? (
+    <Link href={href} className={LINK}>
+      {label}
+    </Link>
+  ) : (
+    <a href={href} className={LINK}>
+      {label}
+    </a>
+  );
+}
 
 /**
  * The About page's FAQ, after the partners (Figma 608:3743;
  * DESIGN-SYSTEM.md, "About FAQ"), `#faq` (the Contact page links here).
  *
  * Two columns from tablet: on the left the heading, a line and a "Contact
- * us" button (TextReveal); on the right seven
+ * us" button (TextReveal); on the right the
  * accordions, all closed at first, with dividers between. The left column
  * is `position: sticky` (never fixed: the footer's Easter egg transforms
  * the page) at the viewport's vertical centre (CenteredSticky, as the
@@ -136,6 +222,7 @@ export function FaqSection() {
       aria-labelledby="faq-heading"
       className="relative scroll-mt-20 overflow-clip bg-brand-warm-snow text-brand-obsidian md:scroll-mt-24.25"
     >
+      <JsonLd data={faqJsonLd} />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 mx-auto max-w-360"
@@ -179,7 +266,17 @@ export function FaqSection() {
               {index > 0 && <div aria-hidden className="h-px bg-border" />}
               <Accordion title={question} defaultOpen={false}>
                 <div className="flex flex-col gap-5 md:gap-5.5 xl:gap-6">
-                  {answer}
+                  {answer.map((runs, paragraph) => (
+                    <p key={paragraph}>
+                      {runs.map((run, i) =>
+                        typeof run === "string" ? (
+                          run
+                        ) : (
+                          <AnswerLink key={i} {...run} />
+                        ),
+                      )}
+                    </p>
+                  ))}
                 </div>
               </Accordion>
             </Fragment>

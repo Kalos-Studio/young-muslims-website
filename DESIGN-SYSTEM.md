@@ -1368,12 +1368,14 @@ capped at 1440, 80 / 64 / 32 side insets.
   shape, stay beside the questions while the reader scrolls through open
   answers, and are released as the list ends (the grid's bottom). Phones
   stack the two, header first, 48 apart, nothing pinned.
-- **Right:** seven accordions, all closed at first (questions and answers
-  verbatim from Figma), 40 apart with 1px `bg-border` dividers between.
+- **Right:** eleven accordions, all closed at first (YM's own questions and
+  answers, which replaced Figma's seven; also output as `FAQPage` JSON-LD
+  from the same list), 40 apart with 1px `bg-border` dividers between.
   Questions Bold and answers Medium, both `text-body` / `text-article-title`
   / `text-landing-copy` (Figma's 20px on desktop), each answer 24 below its
-  question, paragraphs a blank line apart (20 / 22 / 24). The expansion
-  address is a `mailto:` link, ExtraBold and underlined. The accordion's
+  question, paragraphs a blank line apart (20 / 22 / 24). Links in
+  answers (the expansion address, `/neighbornets`) are ExtraBold and
+  underlined. The accordion's
   behaviour is the story pages' (button with `aria-expanded` /
   `aria-controls`, Enter and Space, eased height and chevron over
   `--duration-story-accordion`, closed bodies `inert`; instant under
