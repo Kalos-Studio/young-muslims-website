@@ -20,31 +20,55 @@ const SHAPE =
 /** A run of an answer: text, or a link (an internal path or a mailto). */
 type AnswerRun = string | { label: string; href: string };
 
-const FIND_A_NEIGHBORNET = {
-  label: "Find a NeighborNet near you",
-  href: "/neighbornets",
-};
 const EXPANSION_EMAIL = {
   label: "expansion@ymsite.com",
   href: "mailto:expansion@ymsite.com",
 };
 
 /*
- * The questions and answers, each answer a list of paragraphs. Questions are
- * worded the way people search for them, and every answer opens with a direct
- * reply, so a search engine can quote it on its own. "How do I make Muslim
- * friends?" to "How do young Muslims become leaders?" answer the issues youth
- * and organizers raised most when YM surveyed them.
+ * The questions and answers, each answer a list of paragraphs, drawn from
+ * YM's "YM as a Service" handbook (Project Postman, 2026) and centred on how
+ * YM differs from a masjid youth group. YM is never itself called a youth
+ * group: its local gatherings are NeighborNets. Every answer opens with a
+ * direct reply, so a search engine can quote it on its own.
  */
 const QUESTIONS: { question: string; answer: AnswerRun[][] }[] = [
   {
     question: "What is Young Muslims (YM)?",
     answer: [
       [
-        "Young Muslims (YM) is a national Muslim youth organization, run by youth for youth since 1995. Brothers and sisters ages 13 to 25 meet every week in local NeighborNets to build friendships, learn about Islam, and serve their communities.",
+        "Young Muslims (YM) is a national organization that empowers Muslim youth through companionship, mentorship, education, and service, all for the pleasure of Allah (SWT). Brothers and sisters ages 13 to 25 meet every week in local NeighborNets, more than 200 of them across the country.",
+      ],
+    ],
+  },
+  {
+    question: "How is YM different from a masjid youth group?",
+    answer: [
+      [
+        "A masjid youth group usually serves one community and runs under its masjid. YM is an independent, youth-led national organization. Its NeighborNets meet every week, rain or shine, and share one mission, one structure, and one network.",
       ],
       [
-        "There are more than 200 NeighborNets across 26 states, along with retreats, conferences, and events.",
+        "The goal is bigger than a good program, too. YM develops young people who practice their deen, lead others, and keep serving Islam long after they’ve aged out.",
+      ],
+    ],
+  },
+  {
+    question: "Is a NeighborNet part of a masjid?",
+    answer: [
+      [
+        "No. NeighborNets are independent and don’t have to be affiliated with a masjid, but they work closely with them. Many meet at or near one, build relationships with its imam and board, and encourage their members to pray there all week.",
+      ],
+      ["Bringing youth to the masjid is at the heart of what we do."],
+    ],
+  },
+  {
+    question: "Our masjid already has a youth group. Why have a NeighborNet?",
+    answer: [
+      [
+        "Because the two can strengthen each other. A NeighborNet adds a consistent weekly hangout, mentorship from peers, and a national network of leaders, retreats, and conferences. It can also reach youth who don’t come to masjid programs yet.",
+      ],
+      [
+        "Every community is different, so we start by learning what yours needs. Sometimes the best fit is working with the group you already have, or meeting on a different day.",
       ],
     ],
   },
@@ -52,110 +76,99 @@ const QUESTIONS: { question: string; answer: AnswerRun[][] }[] = [
     question: "What happens at a NeighborNet?",
     answer: [
       [
-        "A NeighborNet is a weekly hangout with other Muslims your age. Expect good company, food, and sports or games, and often a halaqa: a relaxed talk about Islam and what’s going on in your life.",
+        "A NeighborNet is a weekly hangout built around an activity, a halaqa, salah, and often food. One week it’s basketball and ice cream. Another, it’s board games or crafts.",
       ],
       [
-        "It’s led by youth, and it’s not a class. Come once and see how it feels.",
-      ],
-    ],
-  },
-  {
-    question: "How do I find a NeighborNet near me?",
-    answer: [
-      [
-        "Search your city or state on our NeighborNet map to see where Young Muslims meets near you. Brothers and sisters have separate NeighborNets, and both are on the map.",
-      ],
-      [
-        FIND_A_NEIGHBORNET,
-        ". Nothing close by? Email ",
-        EXPANSION_EMAIL,
-        " and we’ll help you start one.",
+        "It’s something you come to for its own sake, not an add-on to Jummah or Sunday school. And invitations are personal: expect a call from a friend, not just a flyer.",
       ],
     ],
   },
   {
-    question: "Who can join Young Muslims, and does it cost anything?",
+    question: "How is a YM halaqa different from a masjid halaqa or khutbah?",
     answer: [
       [
-        "Any Muslim between 13 and 25 can join, and there are no membership fees. YM has a Brothers wing and a Sisters wing, and local gatherings are not mixed.",
+        "A YM halaqa is a conversation, not a lecture. It’s a short reminder led by someone your age, where everyone can share their own reflections and stories.",
+      ],
+      [
+        "Topics are meant to raise your iman and speak to real life, like the stories of the Prophets, the Akhirah, or dealing with addiction. For detailed fiqh questions, we point you to scholars.",
       ],
     ],
   },
   {
-    question: "Do I need to know a lot about Islam to join?",
+    question: "Who runs a NeighborNet?",
     answer: [
       [
-        "No. You’re welcome wherever you are in your deen, whether you grew up in the masjid or are just starting to ask questions. Nobody has it all figured out, and learning together is the point.",
+        "Youth do. Each NeighborNet is led by a coordinator and a small core team who plan the week, give halaqas, and look out for their members. YM leaders age out at 26, so every team is always raising the next one.",
+      ],
+      [
+        "They aren’t on their own. Leaders learn in a weekly study circle with a murabbi, a mentor such as a local scholar or former YM leader, and have regional and national leadership behind them.",
       ],
     ],
   },
   {
-    question: "How do I make Muslim friends?",
+    question: "What does YM offer beyond the weekly meetup?",
     answer: [
       [
-        "Go where Muslims your age meet regularly, and keep going back. Friendships come from seeing the same people every week, so a weekly NeighborNet, your MSA, or volunteering at your masjid will do more than a one-time event.",
+        "Mentorship and personal growth. A few hours a week can open the door to change, and the friendships outside of NeighborNet are what carry it forward.",
       ],
       [
-        "If you’ve felt left out or disconnected from your community, you’re not the only one. It’s one of the biggest issues young Muslims tell us about, and it’s why NeighborNets meet every week. ",
-        FIND_A_NEIGHBORNET,
+        "Members can grow into planning events, giving halaqas, and leading. Leaders follow a personal development plan covering their five daily prayers, Qur’an, adhkar, and reading. There are also retreats, conferences, and service projects.",
+      ],
+    ],
+  },
+  {
+    question: "Does YM follow a particular group within Islam?",
+    answer: [
+      [
+        "YM is rooted in Ahl as-Sunnah wal-Jama’ah and doesn’t divide itself into groups within it. Our focus is on what brings us together: the five pillars, good character, and serving our communities.",
+      ],
+      [
+        "You don’t need to have it all figured out to come. Wherever you are in your deen, you’re welcome.",
+      ],
+    ],
+  },
+  {
+    question: "Who can join, and does it cost anything?",
+    answer: [
+      [
+        "Any Muslim between 13 and 25 can join, and there are no membership fees. Brothers and sisters have separate NeighborNets.",
+      ],
+      [
+        "If food or an activity costs money and that’s a concern, tell your NeighborNet’s coordinator. Cost should never keep you from coming.",
+      ],
+    ],
+  },
+  {
+    question: "Where is Young Muslims?",
+    answer: [
+      [
+        "Young Muslims has more than 200 NeighborNets across the United States, organized into official sub-regions:",
+      ],
+      [
+        "Northeast and Mid-Atlantic: New Jersey (North, Central, and South), New York (East and West), Connecticut, Massachusetts and Rhode Island, Pennsylvania, and the DMV (DC, Maryland, and Virginia).",
+      ],
+      ["Southeast: Georgia and Florida."],
+      ["Texas: Dallas (East and West) and Houston."],
+      ["Midwest: Chicago."],
+      [
+        "We’re also growing in places like California, Kentucky, and Minnesota. ",
+        { label: "See every NeighborNet on the map", href: "/neighbornets" },
         ".",
       ],
     ],
   },
   {
-    question: "How can I be confident in my Muslim identity?",
+    question: "How do I find or start a NeighborNet?",
     answer: [
       [
-        "Confidence grows when you understand what you believe and have people beside you who live it too. Learn the why behind your deen, ask your questions out loud, and spend time with friends who make being Muslim feel normal.",
+        "Search your city or state on our map to ",
+        { label: "find a NeighborNet near you", href: "/neighbornets" },
+        ".",
       ],
       [
-        "A NeighborNet gives you both: a place to talk honestly about school, work, and faith, and people who get it.",
-      ],
-    ],
-  },
-  {
-    question: "How do I balance deen and dunya?",
-    answer: [
-      [
-        "Start with your five daily prayers and plan school, work, and friends around them. Then add one small habit at a time, like a page of Qur’an a day, and keep it steady. The Prophet ﷺ taught that the deeds most beloved to Allah are the most consistent, even if they are small.",
-      ],
-      [
-        "It’s easier with company. Friends who pray, study, and have fun the halal way make it simpler to say no to everything else.",
-      ],
-    ],
-  },
-  {
-    question: "How do I break phone addiction or other bad habits?",
-    answer: [
-      [
-        "Be honest about the habit, make it harder to reach, and replace it with something better. Keep your phone out of your bedroom, set app limits, fill the time you usually slip with people or a sport, and tell one person you trust so you’re not fighting it alone.",
-      ],
-      [
-        "If you slip, make tawbah and start again. Struggling doesn’t make you a bad Muslim. If a habit is taking over your life, talk to a parent, an imam, or a counselor.",
-      ],
-    ],
-  },
-  {
-    question: "How do young Muslims become leaders?",
-    answer: [
-      [
-        "By being trusted with something real. In YM, youth lead halaqas, organize events, and mentor someone younger, often for the first time, with room to try, stumble, and grow.",
-      ],
-      [
-        "You don’t need experience or a title. Show up consistently, then ask your NeighborNet how you can help.",
-      ],
-    ],
-  },
-  {
-    question: "How do I start a NeighborNet?",
-    answer: [
-      [
-        "Email ",
+        "Nothing close by? Email ",
         EXPANSION_EMAIL,
-        " and our expansion team will connect you with nearby leadership and the resources you need. It doesn’t take long to begin. We just ask that founders take keeping it going seriously.",
-      ],
-      [
-        "You don’t have to be affiliated with a masjid. Some NeighborNets are connected to their local masjid, and others meet wherever works best for them.",
+        ". Our expansion team will help you understand your community’s needs, plan your first gathering, and build a team.",
       ],
     ],
   },

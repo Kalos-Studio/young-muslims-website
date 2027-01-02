@@ -1368,7 +1368,7 @@ capped at 1440, 80 / 64 / 32 side insets.
   shape, stay beside the questions while the reader scrolls through open
   answers, and are released as the list ends (the grid's bottom). Phones
   stack the two, header first, 48 apart, nothing pinned.
-- **Right:** eleven accordions, all closed at first (YM's own questions and
+- **Right:** twelve accordions, all closed at first (YM's own questions and
   answers, which replaced Figma's seven; also output as `FAQPage` JSON-LD
   from the same list), 40 apart with 1px `bg-border` dividers between.
   Questions Bold and answers Medium, both `text-body` / `text-article-title`
